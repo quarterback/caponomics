@@ -1,6 +1,6 @@
 // Real ballots: Portland's November 2024 council contests, converted from the
 // county's cast vote records by scripts/convert_cvr.py. The files live in
-// public/data and load only when a district is chosen.
+// static/data and load only when a district is chosen.
 
 import type { Ballot, Candidate, Profile } from './types'
 
@@ -50,7 +50,7 @@ export function profileFromReal(set: RealSet, file: RealFile): Profile {
 }
 
 export async function loadReal(set: RealSet): Promise<Profile> {
-  const res = await fetch(`./${set.file}`)
+  const res = await fetch(`/${set.file}`)
   if (!res.ok) throw new Error(`Could not load ${set.file}`)
   return profileFromReal(set, (await res.json()) as RealFile)
 }

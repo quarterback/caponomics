@@ -12,14 +12,15 @@ Live at **https://ballot.capbuffet.com/** (Vercel project with root directory `b
 
 ```bash
 npm install
-npm run dev        # dev server (Vite)
-npm run build      # static build → dist/
+npm run dev        # dev server
+npm run build      # static build in dist/
 npm test           # engine unit tests (Vitest)
+npm run check      # type check
 ```
 
-Fully client-side (React + TypeScript + Vite), same toolchain and theme as Cap Buffet. This folder is
-self-contained, so it can be lifted into its own repository or deployed by pointing Vercel/Netlify's
-root directory at `ballot-buffet/`.
+A client-side SvelteKit app with the static adapter, on the same design system as Cap Buffet
+(`src/lib/ds/`, copied unchanged from the repo root). This folder is self-contained, so it can be
+lifted into its own repository or deployed by pointing Vercel or Netlify at `ballot-buffet/`.
 
 ## What you can change
 
@@ -57,7 +58,7 @@ district loads when you choose it. The Portland preset elects the certified winn
 To add another contest, download its cast vote record from the county and run:
 
 ```bash
-python3 scripts/convert_cvr.py <cvr.csv> public/data/<name>.json "<display name>"
+python3 scripts/convert_cvr.py <cvr.csv> static/data/<name>.json "<display name>"
 ```
 
 Then add an entry to `REAL_SETS` in `src/engine/real.ts`. The script header explains how ballots

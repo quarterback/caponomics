@@ -10,7 +10,7 @@ import { SYSTEMS } from '../systems'
 const load = (n: number) => {
   const set = REAL_SETS[n - 1]!
   // Resolved from this file, so the test passes whichever folder it is run from.
-  const path = resolve(dirname(fileURLToPath(import.meta.url)), '../../../public', set.file)
+  const path = resolve(dirname(fileURLToPath(import.meta.url)), '../../../static', set.file)
   return profileFromReal(set, JSON.parse(readFileSync(path, 'utf8')) as RealFile)
 }
 const portland = SYSTEMS.find((s) => s.id === 'portland')!
