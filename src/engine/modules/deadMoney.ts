@@ -1,7 +1,7 @@
 import type { CapModuleDef } from '../module'
 import { num, str, bool } from '../params'
 
-/** A scenario knob for dead money — salary still owed to players no longer
+/** A scenario knob for dead money: salary still owed to players no longer
  *  contributing. Without a transaction layer we can't *derive* it from cuts, so
  *  this injects a configurable dead-money charge per team, with a toggle for the
  *  central design question: does this cap system count dead money against the

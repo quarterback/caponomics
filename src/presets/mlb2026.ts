@@ -1,9 +1,9 @@
 import { m, preset } from './_util'
 
-// The hero preset — the 2026 MLB cap/floor proposal made concrete. Baseball has
+// The hero preset: the 2026 MLB cap/floor proposal made concrete. Baseball has
 // no cap today, so this is the "what if MLB had one" canvas. Numbers follow the
 // proposal's shape (soft cap + hard ceiling + floor + graduated tax + a
-// Cornerstone re-sign advantage). Tune freely — it's a calculator, not a rulebook.
+// Cornerstone re-sign advantage). Tune freely: it's a calculator, not a rulebook.
 export const mlb2026 = preset('mlb-2026', 'MLB 2026 Proposal', 'baseball', [
   m('revenuePool', { leagueRevenue: 12_000_000_000, playerSharePct: 48 }),
   m('capFormula', { mode: 'fixed', fixedCap: 240_000_000 }),

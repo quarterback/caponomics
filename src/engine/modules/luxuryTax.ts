@@ -3,7 +3,7 @@ import { fmtMoney } from '../format'
 import { num, objList, str } from '../params'
 
 /** Priced overage above a threshold: marginal brackets + an optional repeater
- *  surcharge. A tax is a *price*, not illegality — so this never sets legal=false;
+ *  surcharge. A tax is a *price*, not illegality: so this never sets legal=false;
  *  it emits a money readout + penalty. */
 export const luxuryTax: CapModuleDef = {
   kind: 'luxuryTax',

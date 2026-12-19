@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// caponomics expansion engine — shared types
+// caponomics expansion engine: shared types
 //
 // An ExpansionModel is to an expansion draft what a Ruleset is to a cap system:
 // an ordered stack of small, string-keyed rule modules plus meta. Deliberately
-// there is NO pick-resolution step — this side of the tool is a rules
+// there is NO pick-resolution step: this side of the tool is a rules
 // constructor ("what are the variables, mix and match them"), not a draft
 // simulator. Modules therefore describe themselves in plain language instead of
 // evaluating a roster.
@@ -22,7 +22,7 @@ export type ExpansionCategory =
   | 'financial'
   | 'special'
 
-/** The invented expansion-draft model — plain JSON, same as a Ruleset. */
+/** The invented expansion-draft model: plain JSON, same as a Ruleset. */
 export interface ExpansionModel {
   schemaVersion: number
   id: string

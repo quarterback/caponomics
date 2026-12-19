@@ -3,7 +3,7 @@ import { fmtMoney } from '../format'
 import { num, str } from '../params'
 
 /** A composition constraint: cap spending on a position group (e.g. ≤X% of the
- *  cap on pitchers, or on QBs). A different *shape* of cap — it forces roster
+ *  cap on pitchers, or on QBs). A different *shape* of cap: it forces roster
  *  balance rather than limiting total spend. Positions are matched against each
  *  player's `pos`. */
 export const positionCap: CapModuleDef = {

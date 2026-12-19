@@ -1,4 +1,4 @@
-// The module registry — the "add one entry = invent a mechanic" seam.
+// The module registry: the "add one entry = invent a mechanic" seam.
 import type { CapModuleDef } from './module'
 import * as M from './modules'
 

@@ -1,4 +1,4 @@
-// ExpansionModel (de)serialization — same defensive posture as the ruleset
+// ExpansionModel (de)serialization: same defensive posture as the ruleset
 // serializer: drop unknown kinds, coerce params against each rule's schema.
 
 import { coerceParams } from '../serialize'
@@ -14,7 +14,7 @@ export function serializeModel(m: ExpansionModel): string {
 
 function coerceInstance(inst: ModuleInstance): ModuleInstance | null {
   const def = EXPANSION_MAP[inst.kind]
-  if (!def) return null // unknown kind — drop it
+  if (!def) return null // unknown kind: drop it
   return {
     id: typeof inst.id === 'string' ? inst.id : `${inst.kind}-${Math.abs(hash(JSON.stringify(inst)))}`,
     kind: inst.kind,
@@ -57,7 +57,7 @@ export function deserializeModel(input: string | unknown): ExpansionModel {
   }
 }
 
-// ─── URL-hash sharing (#x=<base64>) — parallel to the ruleset's #r= ──────────
+// ─── URL-hash sharing (#x=<base64>): parallel to the ruleset's #r= ──────────
 
 export function encodeModelToHash(m: ExpansionModel): string {
   return btoa(unescape(encodeURIComponent(JSON.stringify(m))))

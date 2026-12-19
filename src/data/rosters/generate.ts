@@ -1,6 +1,6 @@
 // Deterministic roster generator. Real team names + realistic payroll spreads,
 // seeded so results are stable across renders (no Math.random at eval time in a
-// way that changes between loads — the seed is fixed per team). Player names are
+// way that changes between loads: the seed is fixed per team). Player names are
 // plausible-but-fictional for the depth chart; the point is cap outcomes, not a
 // transfer-accurate roster.
 import type { StarInput, TeamInput } from './build'
@@ -128,7 +128,7 @@ export const NWSL_OPTS: GenOpts = {
   starCount: 7,
   weights: [0.24, 0.2, 0.16, 0.13, 0.11, 0.09, 0.07],
 }
-// European football: annual wage bills, no cap — the point is testing an
+// European football: annual wage bills, no cap: the point is testing an
 // invented cap against them.
 export const SOCCER_OPTS: GenOpts = {
   rosterSize: 25,
@@ -160,7 +160,7 @@ export const IPL_OPTS: GenOpts = {
   starCount: 8,
   weights: [0.2, 0.17, 0.14, 0.12, 0.1, 0.1, 0.09, 0.08],
 }
-// KBO (Korea) baseball — a soft cap on top-40 salaries, in won.
+// KBO (Korea) baseball: a soft cap on top-40 salaries, in won.
 export const KBO_OPTS: GenOpts = {
   rosterSize: 28,
   minSalary: 30_000_000,
@@ -168,7 +168,7 @@ export const KBO_OPTS: GenOpts = {
   starCount: 10,
   weights: [0.15, 0.13, 0.12, 0.11, 0.1, 0.09, 0.08, 0.08, 0.07, 0.07],
 }
-// NPB (Japan) baseball — no cap, in yen.
+// NPB (Japan) baseball: no cap, in yen.
 export const NPB_OPTS: GenOpts = {
   rosterSize: 28,
   minSalary: 8_000_000,

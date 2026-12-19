@@ -1,4 +1,4 @@
-// League-wide roll-up of a ComplianceReport — the heart of the tool: how does a
+// League-wide roll-up of a ComplianceReport: the heart of the tool: how does a
 // cap system play out across an ENTIRE league, and what penalties land?
 import type { ComplianceReport, Money, TeamYearReport } from './types'
 
@@ -35,10 +35,10 @@ export interface LeagueSummary {
   payrollMax: Money
   payrollTotal: Money
   payrollAvg: Money
-  /** Coefficient of variation of payroll (spread ÷ mean) — a competitive-balance
+  /** Coefficient of variation of payroll (spread ÷ mean): a competitive-balance
    *  proxy. Lower = more even. */
   payrollCV: number
-  /** Ratio of the biggest payroll to the smallest — how lopsided spending is. */
+  /** Ratio of the biggest payroll to the smallest: how lopsided spending is. */
   disparityRatio: number
 }
 

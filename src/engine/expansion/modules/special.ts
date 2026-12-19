@@ -73,7 +73,7 @@ export const pickRights: ExpansionModuleDef = {
   },
 }
 
-/** Freeform rule — the "add your own ideas" escape hatch, mirroring the cap
+/** Freeform rule: the "add your own ideas" escape hatch, mirroring the cap
  *  side's passThrough module. */
 export const houseRule: ExpansionModuleDef = {
   kind: 'houseRule',

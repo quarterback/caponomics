@@ -1,7 +1,7 @@
 import { m, preset } from './_util'
 
 // Real cap systems for the smaller leagues, so each is meaningful on load.
-// Numbers are currency-agnostic — the league you test against supplies the
+// Numbers are currency-agnostic: the league you test against supplies the
 // currency for display.
 
 export const wnba = preset('wnba', 'WNBA', 'basketball', [
@@ -41,7 +41,7 @@ export const ipl = preset('ipl', 'IPL (auction purse)', 'cricket', [
   }),
 ], 'INR')
 
-// KBO (Korea) — a soft cap on the top-40 salaries (~₩11.4B) with escalating
+// KBO (Korea): a soft cap on the top-40 salaries (~₩11.4B) with escalating
 // penalties: 50% of the overage the first year, then 100%/150% + a 9-spot
 // first-round draft drop on repeat years. Single-year here: 50% tax + the draft
 // drop, with a note on the escalation.
@@ -66,7 +66,7 @@ export const kbo = preset('kbo', 'KBO (soft cap)', 'baseball', [
   }),
 ], 'KRW')
 
-// NPB (Japan) — no salary cap at all. Its real constraint is the foreign-player
+// NPB (Japan): no salary cap at all. Its real constraint is the foreign-player
 // limit (max 4 active), a roster-composition rule not yet modeled.
 export const npb = preset('npb', 'NPB (no cap)', 'baseball', [
   m('minimumSalary', { mode: 'flat', flat: 4_400_000 }),

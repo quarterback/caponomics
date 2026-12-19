@@ -28,7 +28,7 @@ export function currencySymbol(cur: Currency = 'USD'): string {
 
 export const CURRENCY_LIST: Currency[] = ['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'INR', 'JPY', 'KRW']
 
-// Approximate USD value of one unit of each currency. Illustrative — the tool is
+// Approximate USD value of one unit of each currency. Illustrative: the tool is
 // scale-agnostic, so these just make cross-currency comparisons roughly sane.
 const USD_PER: Record<Currency, number> = {
   USD: 1,
@@ -88,7 +88,7 @@ export function fmtMoney(v: number, cur: Currency = 'USD'): string {
   return `${sign}${s}${n.toLocaleString('en-US')}`
 }
 
-/** Exact amount with grouping — for rows where precision matters. */
+/** Exact amount with grouping, for rows where precision matters. */
 export function fmtMoneyExact(v: number, cur: Currency = 'USD'): string {
   const def = CURRENCIES[cur] ?? CURRENCIES.USD
   const sign = v < 0 ? '-' : ''

@@ -1,7 +1,7 @@
 import { m, preset } from './_util'
 
 // The ACTUAL current MLB system (as opposed to the 2026 cap/floor proposal): no
-// cap, no floor — a Competitive Balance Tax on payroll above a threshold, with
+// cap, no floor: a Competitive Balance Tax on payroll above a threshold, with
 // escalating surcharge tiers and a top "Cohen tax" tier that also moves the
 // team's top draft pick back 10 spots. Rates shown are first-time-payor;
 // consecutive-year payors escalate.
@@ -13,7 +13,7 @@ export const mlbCbt = preset('mlb-cbt', 'MLB Luxury Tax (current CBT)', 'basebal
       { upTo: 20_000_000, rate: 20 }, // base → +$20M
       { upTo: 40_000_000, rate: 32 }, // +$20M → +$40M (20% + 12% surcharge)
       { upTo: 60_000_000, rate: 62.5 }, // +$40M → +$60M (20% + 42.5%)
-      { upTo: 0, rate: 80 }, // +$60M and up — the "Cohen tax" (20% + 60%)
+      { upTo: 0, rate: 80 }, // +$60M and up: the "Cohen tax" (20% + 60%)
     ],
   }),
   m('draftPickPenalty', {

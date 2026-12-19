@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────
-// Cup format engine — shared types
+// Cup format engine: shared types
 //
 // A CupModel is to an in-season cup what an ExpansionModel is to an expansion
 // draft: an ordered stack of small, string-keyed rule modules. The tool holds

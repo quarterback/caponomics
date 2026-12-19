@@ -1,4 +1,4 @@
-// Expansion-draft model presets — the historical drafts, weighted to recent
+// Expansion-draft model presets: the historical drafts, weighted to recent
 // ones, each expressed as a stack of the same mix-and-match rule modules a
 // user can build from scratch. That they're *just presets* is the proof the
 // constructor is real (same argument as the cap presets).
@@ -20,7 +20,7 @@ function model(id: string, name: string, sport: string, teamsAdded: number, modu
   return { schemaVersion: 1, id, name, sport, currency: 'USD', teamsAdded, ...(newTeams ? { newTeams } : {}), modules }
 }
 
-// ─── NBA 2029 — Seattle and Las Vegas ───────────────────────────────────────
+// ─── NBA 2029: Seattle and Las Vegas ───────────────────────────────────────
 // The two teams the league expects to add for 2029-30, set up with the NBA's
 // standing two-team rules from 1995 so people can swap in rules from other
 // leagues. The league's reported 2029 proposal leans on draft picks, which this
@@ -38,7 +38,7 @@ const nba2029 = model('exp-nba-2029', 'NBA 2029: Seattle and Las Vegas', 'basket
   }),
 ], ['Seattle', 'Las Vegas'])
 
-// ─── NHL 2021 — Seattle Kraken (rules identical to Vegas 2017) ───────────────
+// ─── NHL 2021: Seattle Kraken (rules identical to Vegas 2017) ───────────────
 // The modern reference model: positional protection choice, activity-tested
 // exposure, a cap-percentage window, and the novel pre-draft FA window. The
 // Vegas/Seattle divergence was behavioral (side deals), not structural.
@@ -64,7 +64,7 @@ const nhlKraken = model('exp-nhl-2021', 'NHL 2021: Seattle Kraken', 'hockey', 1,
   x('sideDeals', { allowed: true }),
 ], ['Seattle'])
 
-// ─── WNBA 2024 — Golden State Valkyries ──────────────────────────────────────
+// ─── WNBA 2024: Golden State Valkyries ──────────────────────────────────────
 const wnba2024 = model('exp-wnba-2024', 'WNBA 2024: Golden State', 'basketball', 1, [
   x('protectionScheme', { mode: 'flat', flatCount: 6 }),
   x('selectionQuota', { perTeam: 'exactly', count: 1 }),
@@ -75,7 +75,7 @@ const wnba2024 = model('exp-wnba-2024', 'WNBA 2024: Golden State', 'basketball',
   }),
 ], ['Golden State'])
 
-// ─── WNBA 2026 — Toronto Tempo & Portland Fire ───────────────────────────────
+// ─── WNBA 2026: Toronto Tempo & Portland Fire ───────────────────────────────
 // The two-team template: tighter protection, a per-team loss cap, and two
 // alternating rounds from one shared pool.
 const wnba2026 = model('exp-wnba-2026', 'WNBA 2026: Toronto and Portland', 'basketball', 2, [
@@ -87,7 +87,7 @@ const wnba2026 = model('exp-wnba-2026', 'WNBA 2026: Toronto and Portland', 'bask
   x('specialStatusRules', { maxSpecial: 1, cappedStatus: 'pending unrestricted free agent' }),
 ], ['Toronto', 'Portland'])
 
-// ─── NBA — standing rules (last used: Charlotte, 2004) ───────────────────────
+// ─── NBA: standing rules (last used: Charlotte, 2004) ───────────────────────
 const nba2004 = model('exp-nba-2004', 'NBA 2004: Charlotte', 'basketball', 1, [
   x('protectionScheme', { mode: 'flat', flatCount: 8 }),
   x('exposureMinimums', { quotas: [{ pos: 'player', count: 1 }], underContract: false, minGames: 0, minGamesTwoSeasons: 0 }),
@@ -101,7 +101,7 @@ const nba2004 = model('exp-nba-2004', 'NBA 2004: Charlotte', 'basketball', 1, [
   x('expansionCapRamp', { year1Pct: 66, year2Pct: 75 }),
 ], ['Charlotte'])
 
-// ─── NFL 2002 — Houston Texans ───────────────────────────────────────────────
+// ─── NFL 2002: Houston Texans ───────────────────────────────────────────────
 const nfl2002 = model('exp-nfl-2002', 'NFL 2002: Houston', 'football', 1, [
   x('protectionScheme', { mode: 'flat', flatCount: 42 }),
   x('youngPlayerExemption', { maxYears: 2, unsignedPicks: false }),
@@ -116,7 +116,7 @@ const nfl2002 = model('exp-nfl-2002', 'NFL 2002: Houston', 'football', 1, [
   }),
 ], ['Houston'])
 
-// ─── MLS — modern format (San Diego 2024; unchanged since 2016) ──────────────
+// ─── MLS: modern format (San Diego 2024; unchanged since 2016) ──────────────
 const mls2024 = model('exp-mls-2024', 'MLS 2024: San Diego', 'soccer', 1, [
   x('protectionScheme', { mode: 'flat', flatCount: 12 }),
   x('autoProtect', { criteria: 'Generation Adidas players and Homegrown players aged 25 or younger', consumesSlot: false }),
@@ -127,7 +127,7 @@ const mls2024 = model('exp-mls-2024', 'MLS 2024: San Diego', 'soccer', 1, [
   x('pickRights', { tradable: true, renegotiation: true, noTradeBack: false }),
 ], ['San Diego'])
 
-// ─── MLB 1997 — Arizona & Tampa Bay ──────────────────────────────────────────
+// ─── MLB 1997: Arizona & Tampa Bay ──────────────────────────────────────────
 // The multi-round accordion: two teams, three rounds, re-protection between.
 const mlb1997 = model('exp-mlb-1997', 'MLB 1997: Arizona and Tampa Bay', 'baseball', 2, [
   x('protectionScheme', { mode: 'flat', flatCount: 15 }),
@@ -138,8 +138,8 @@ const mlb1997 = model('exp-mlb-1997', 'MLB 1997: Arizona and Tampa Bay', 'baseba
   x('multiTeamFormat', { pool: 'shared', firstPickRotates: true }),
 ], ['Arizona', 'Tampa Bay'])
 
-// ─── MLB 1992 — Colorado & Florida ───────────────────────────────────────────
-// Same accordion template five years earlier — the first time both leagues'
+// ─── MLB 1992: Colorado & Florida ───────────────────────────────────────────
+// Same accordion template five years earlier: the first time both leagues'
 // teams were pooled into one expansion draft.
 const mlb1992 = model('exp-mlb-1992', 'MLB 1992: Colorado and Florida', 'baseball', 2, [
   x('protectionScheme', { mode: 'flat', flatCount: 15 }),
@@ -153,7 +153,7 @@ const mlb1992 = model('exp-mlb-1992', 'MLB 1992: Colorado and Florida', 'basebal
   }),
 ], ['Colorado', 'Florida'])
 
-// ─── NBA 1995 — Toronto & Vancouver ──────────────────────────────────────────
+// ─── NBA 1995: Toronto & Vancouver ──────────────────────────────────────────
 // The NBA's shared-pool two-team draft: protect 8, each incumbent loses at
 // most one, the two new teams alternate picks.
 const nba1995 = model('exp-nba-1995', 'NBA 1995: Toronto and Vancouver', 'basketball', 2, [
@@ -169,9 +169,9 @@ const nba1995 = model('exp-nba-1995', 'NBA 1995: Toronto and Vancouver', 'basket
   }),
 ], ['Toronto', 'Vancouver'])
 
-// ─── NBA 1988–89 — Charlotte, Miami, Orlando, Minnesota ─────────────────────
+// ─── NBA 1988–89: Charlotte, Miami, Orlando, Minnesota ─────────────────────
 // The staggered wave: four teams over two consecutive years, run as two
-// separate two-team drafts with lists re-protected in between — the
+// separate two-team drafts with lists re-protected in between: the
 // sequential alternative to a shared pool.
 const nba1988 = model('exp-nba-1988', 'NBA 1988-89: the four-team wave', 'basketball', 4, [
   x('protectionScheme', { mode: 'flat', flatCount: 8 }),
@@ -184,7 +184,7 @@ const nba1988 = model('exp-nba-1988', 'NBA 1988-89: the four-team wave', 'basket
   }),
 ], ['Charlotte', 'Miami', 'Orlando', 'Minnesota'])
 
-// ─── caponomics originals — proof of mix-and-match ───────────────────────────
+// ─── caponomics originals: proof of mix-and-match ───────────────────────────
 // The Hydra Protocol: an invented maximal-chaos model. Two teams, thin
 // protection, a snake draft with escalating re-protection, and compensation
 // that makes losing players survivable.
@@ -203,7 +203,7 @@ const hydra = model('exp-hydra', 'Hydra Protocol (an original)', 'any', 2, [
   }),
 ])
 
-// The Mercy Draft: an invented gentle model — heavy protection, one pick per
+// The Mercy Draft: an invented gentle model: heavy protection, one pick per
 // team, big compensation, and a pre-draft window so nobody is blindsided.
 const mercy = model('exp-mercy', 'Mercy Draft (an original)', 'any', 1, [
   x('protectionScheme', { mode: 'flat', flatCount: 20 }),

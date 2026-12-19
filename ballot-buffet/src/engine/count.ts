@@ -2,11 +2,11 @@
 //   runCount(profile, system, seats) → CountResult
 //
 // Four method families share one result shape:
-//   stv   — sequential Gregory-family STV with swappable quota / surplus /
+//   stv  : sequential Gregory-family STV with swappable quota / surplus /
 //           elimination / completion rules, plus optional "reset" seats
-//   meek  — Meek or Warren keep-value STV
-//   mcpc  — Mandate-Constrained Proportional Consent (committee optimisation)
-//   sntv  — first-choice plurality baseline
+//   meek : Meek or Warren keep-value STV
+//   mcpc : Mandate-Constrained Proportional Consent (committee optimisation)
+//   sntv : first-choice plurality baseline
 //
 // Ties are broken deterministically (fewest first choices, then ballot order)
 // so a count is reproducible. Portland breaks ties by lot.
@@ -223,7 +223,7 @@ function stvCount(ballots: Ballot[], ids: string[], system: System, seats: numbe
       break
     }
 
-    // 2. Transfer surpluses (all at once, or largest first — one per round).
+    // 2. Transfer surpluses (all at once, or largest first: one per round).
     if (pending.length) {
       pending.sort((a, b) => t[b]! - t[a]!)
       const now = system.surplusOrder === 'simultaneous' ? pending : [pending[0]!]

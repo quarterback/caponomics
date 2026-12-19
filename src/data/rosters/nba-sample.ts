@@ -31,9 +31,9 @@ const generatedTeams = (
 ).map(([id, name, target], i) => genTeam(id, name, target, 8200 + i * 137, NBA_OPTS))
 
 // Three teams to show the apron ladder against the NBA-2026 preset:
-//  • Celtics — over BOTH aprons (tax + frozen pick, but legal: no hard cap)
-//  • Knicks  — over the first apron only
-//  • Jazz    — below the salary floor
+//  • Celtics: over BOTH aprons (tax + frozen pick, but legal: no hard cap)
+//  • Knicks : over the first apron only
+//  • Jazz   : below the salary floor
 // Salaries kept under each player's max tier so the demo isolates apron behavior,
 // not max-contract violations. Illustrative figures.
 export const nbaSample = buildLeague({

@@ -1,4 +1,4 @@
-// Ballot profiles — the "rosters" of this tool. Hand-built teaching cases plus
+// Ballot profiles: the "rosters" of this tool. Hand-built teaching cases plus
 // a seeded generator for Portland-shaped districts.
 
 import { FIRST_NAMES, SURNAMES } from './names'

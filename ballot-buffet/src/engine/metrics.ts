@@ -1,4 +1,4 @@
-// Readouts computed from the ballots + the winning set — independent of how
+// Readouts computed from the ballots + the winning set: independent of how
 // the count got there, so every system is judged on the same yardsticks.
 
 import { cleanBallots, pairwise } from './count'
@@ -26,7 +26,7 @@ export interface CampRow {
 
 export interface Metrics {
   support: CandidateSupport[]
-  /** Smallest top-3 support among winners — the weakest mandate seated. */
+  /** Smallest top-3 support among winners: the weakest mandate seated. */
   minMandate: number
   weakest: string | null
   /** Voters whose first choice won. */

@@ -1,12 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // The evaluation pipeline. evaluateRuleset(league, ruleset) → ComplianceReport.
 //
-// Per team, per season-year, in three phases — phase-first, then Ruleset order
+// Per team, per season-year, in three phases: phase-first, then Ruleset order
 // within a phase (so "Ruleset = ordered list" stays true while thresholds still
 // see the cap value):
-//   1. environment — revenuePool → capFormula populate env.capValue
-//   2. charge      — engine base charges first, then contributes() modules
-//   3. validate    — each validate() reads the finished sheet → ModuleResult
+//   1. environment: revenuePool → capFormula populate env.capValue
+//   2. charge     : engine base charges first, then contributes() modules
+//   3. validate   : each validate() reads the finished sheet → ModuleResult
 //
 // Combination: legal = AND(all modules); reasons/penalties/readouts concatenated
 // in Ruleset order.

@@ -2,7 +2,7 @@ import { buildLeague } from './build'
 import { genTeam, NHL_OPTS } from './generate'
 
 // Full 32-team NHL, generated. Tight band between the ~$68M floor and ~$92.4M
-// ceiling, so most teams sit close to the cap — a good stress test for floors.
+// ceiling, so most teams sit close to the cap: a good stress test for floors.
 const teams = (
   [
     ['BOS', 'Boston Bruins', 90_000_000],

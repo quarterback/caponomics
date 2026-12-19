@@ -6,7 +6,7 @@ import { m, preset } from './_util'
 export const nba2026 = preset('nba-2026', 'NBA 2026', 'basketball', [
   m('revenuePool', { leagueRevenue: 11_700_000_000, playerSharePct: 51 }),
   m('capFormula', { mode: 'fixed', fixedCap: 154_600_000 }),
-  // No hard cap — it's a soft-cap league.
+  // No hard cap: it's a soft-cap league.
   m('salaryFloor', { mode: 'percentOfCap', percent: 90, penalty: 'payShortfall' }),
   m('luxuryTax', {
     thresholdMode: 'fixed',

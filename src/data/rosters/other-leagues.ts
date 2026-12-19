@@ -1,7 +1,7 @@
 import { buildLeague } from './build'
 import { genTeam, CFL_OPTS, ALEAGUE_OPTS, IPL_OPTS, KBO_OPTS, NPB_OPTS } from './generate'
 
-// CFL — a hard salary cap around CA$5.4M per team.
+// CFL: a hard salary cap around CA$5.4M per team.
 const cflTeams = (
   [
     ['BC', 'BC Lions', 5_300_000],
@@ -25,7 +25,7 @@ export const cflLeague = buildLeague({
   teams: cflTeams,
 })
 
-// A-League (Australia) — a salary cap around AU$2.55M plus marquee exceptions, so
+// A-League (Australia): a salary cap around AU$2.55M plus marquee exceptions, so
 // the biggest clubs run well over.
 const aleagueTeams = (
   [
@@ -54,7 +54,7 @@ export const aLeague = buildLeague({
   teams: aleagueTeams,
 })
 
-// IPL cricket — an auction purse (~₹120 crore) rather than a wage cap. Squad
+// IPL cricket: an auction purse (~₹120 crore) rather than a wage cap. Squad
 // spend in rupees; salaries render in crore.
 const iplTeams = (
   [
@@ -80,7 +80,7 @@ export const iplLeague = buildLeague({
   teams: iplTeams,
 })
 
-// KBO (Korea) — soft cap on top-40 salaries (~₩11.4B). Targets in won; some
+// KBO (Korea): soft cap on top-40 salaries (~₩11.4B). Targets in won; some
 // clubs run over the cap.
 const kboTeams = (
   [
@@ -106,7 +106,7 @@ export const kboLeague = buildLeague({
   teams: kboTeams,
 })
 
-// NPB (Japan) — no salary cap. Targets are estimated payrolls in yen.
+// NPB (Japan): no salary cap. Targets are estimated payrolls in yen.
 const npbTeams = (
   [
     ['YOG', 'Yomiuri Giants', 6_500_000_000],

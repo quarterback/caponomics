@@ -1,4 +1,4 @@
-// The expansion-rule registry — same "add one entry = invent a rule" seam as
+// The expansion-rule registry: same "add one entry = invent a rule" seam as
 // the cap side's MODULE_CATALOG.
 import type { ModuleInstance } from '../types'
 import type { ExpansionModuleDef } from './types'

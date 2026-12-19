@@ -1,7 +1,7 @@
 import { buildLeague } from './build'
 import { genTeam, MLB_OPTS } from './generate'
 
-// The rest of the league — real names, generated depth, payroll targets chosen
+// The rest of the league: real names, generated depth, payroll targets chosen
 // to spread across the cap (contenders over, small markets under the floor).
 const generatedTeams = (
   [
@@ -29,10 +29,10 @@ const generatedTeams = (
 ).map(([id, name, target], i) => genTeam(id, name, target, 4100 + i * 131, MLB_OPTS))
 
 // Four teams tuned to exercise the MLB-2026 preset against a real spread:
-//  • Dodgers  — over the $300M hard cap + top tax tier; Ohtani above the 16% max
-//  • Yankees  — in the tax, but legal (under the hard cap, no max violation)
-//  • Rays     — below the $100M floor
-//  • Athletics— below the floor and right at the roster minimum
+//  • Dodgers : over the $300M hard cap + top tax tier; Ohtani above the 16% max
+//  • Yankees : in the tax, but legal (under the hard cap, no max violation)
+//  • Rays    : below the $100M floor
+//  • Athletics:  below the floor and right at the roster minimum
 // Illustrative salaries (not official). It's a calculator, not a prescription.
 export const mlbSample = buildLeague({
   id: 'mlb-sample',

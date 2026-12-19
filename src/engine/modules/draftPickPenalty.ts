@@ -3,7 +3,7 @@ import { fmtMoney } from '../format'
 import { num, str } from '../params'
 import { ASSET_PENALTY_EFFECTS } from '../../data/enums'
 
-/** Links spending to an asset penalty — e.g. the NBA second-apron pick freeze.
+/** Links spending to an asset penalty: e.g. the NBA second-apron pick freeze.
  *  Informational in MVP (there are no transactions to restrict yet): when the
  *  trigger is met it surfaces an asset penalty, not illegality. */
 export const draftPickPenalty: CapModuleDef = {

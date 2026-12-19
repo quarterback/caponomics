@@ -3,7 +3,7 @@ import { fmtMoney } from '../format'
 import { num, str } from '../params'
 
 /** A workaround, the "discount" transform: each team's N biggest salaries count
- *  only a fixed *budget charge* against the cap, not their full pay — the MLS
+ *  only a fixed *budget charge* against the cap, not their full pay: the MLS
  *  Designated Player rule. The player's real salary comes off the cap; a flat
  *  charge goes on. Applied league-wide as a policy. */
 export const designatedPlayer: CapModuleDef = {
@@ -28,7 +28,7 @@ export const designatedPlayer: CapModuleDef = {
       .slice(0, count)
     const added = []
     for (const c of top) {
-      if (c.amount <= budget) continue // no benefit — leave it counting in full
+      if (c.amount <= budget) continue // no benefit: leave it counting in full
       c.countsTowardCap = false
       c.note = 'dp-full'
       added.push({

@@ -341,10 +341,10 @@
 
 <Sheet bind:open={aboutOpen} title="About Cap Buffet">
   <div class="about">
-    <p>Cap Buffet builds a salary cap system out of rules and runs it against every team in a league. It shows which teams are over a cap, under a floor or paying tax, and why.</p>
-    <p>It reports what a set of rules does and takes no side on whether the rules are good.</p>
-    <p>Payrolls come from published sources, named under the league picker with the date they were pulled. Leagues without a sourced payroll yet are marked as estimates.</p>
-    <p>Cap hits come straight from the payroll data. Transactions such as trades, signing bonuses and buyouts aren’t modeled yet.</p>
+    <p>Cap Buffet builds salary cap systems from rules and tests them on every team in a league. It shows which teams break the rules and why.</p>
+    <p>Cap Buffet is a calculator. It reports what your rules do. It does not judge them.</p>
+    <p>Payroll figures come from published sources. Each league lists its source and the date the figures were pulled. Leagues without a sourced payroll are marked as estimates.</p>
+    <p>Cap hits come from the payroll data. The tool does not model trades, signing bonuses or buyouts yet.</p>
     <p class="credit">Type: Unbounded (SIL Open Font License) and PP Neue Montreal Mono by Pangram Pangram. Icons: <a href="https://phosphoricons.com">Phosphor Icons</a> (MIT License).</p>
   </div>
 </Sheet>

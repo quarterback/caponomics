@@ -43,7 +43,7 @@ export function coerceParams(schema: ParamField[], params: Record<string, unknow
 
 function coerceInstance(inst: ModuleInstance): ModuleInstance | null {
   const def = MODULE_MAP[inst.kind]
-  if (!def) return null // unknown kind — drop it
+  if (!def) return null // unknown kind: drop it
   return {
     id: typeof inst.id === 'string' ? inst.id : `${inst.kind}-${Math.abs(hash(JSON.stringify(inst)))}`,
     kind: inst.kind,

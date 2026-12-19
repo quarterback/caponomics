@@ -19,7 +19,7 @@ export interface RosterOption {
 }
 
 /** Every full league you can test a cap system against. Any league runs against
- *  any ruleset — the point is to see how a cap plays out across a whole league,
+ *  any ruleset: the point is to see how a cap plays out across a whole league,
  *  at any scale or currency. */
 export const ROSTERS: RosterOption[] = [
   { id: 'mlb-sample', label: 'MLB · 30', group: 'North America', league: mlbSample },

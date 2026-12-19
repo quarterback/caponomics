@@ -16,7 +16,7 @@ function taxOwed(t: TeamYearReport): number {
 describe('MLB-2026 preset × MLB sample (headline acceptance)', () => {
   const report = evaluateRuleset(mlbSample, PRESET_MAP['mlb-2026']!)
 
-  it('Dodgers are illegal — over the hard cap and top tax tier', () => {
+  it('Dodgers are illegal: over the hard cap and top tax tier', () => {
     const lad = team(report, 'LAD')
     expect(lad.legal).toBe(false)
     expect(lad.reasons.some((r) => r.module === 'hardCap' && r.severity === 'error')).toBe(true)
@@ -29,7 +29,7 @@ describe('MLB-2026 preset × MLB sample (headline acceptance)', () => {
     expect(taxOwed(nyy)).toBeGreaterThan(0)
   })
 
-  it('Rays and Athletics are illegal — below the floor', () => {
+  it('Rays and Athletics are illegal: below the floor', () => {
     for (const id of ['TB', 'ATH']) {
       const t = team(report, id)
       expect(t.legal, `${id} should be below floor`).toBe(false)

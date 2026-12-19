@@ -1,5 +1,5 @@
 <div class="about">
-  <p>Ballot Buffet counts ranked-choice ballots under different rules. Two counts that both call themselves single transferable vote can seat different people. Choose a set of rules and a set of ballots to see who wins.</p>
+  <p>Ballot Buffet counts ranked-choice ballots under different counting methods. Two methods that both call themselves single transferable vote can seat different winners. Pick a method and a set of ballots to see who wins.</p>
   <h3>Rules</h3>
   <p>The threshold, how a winner’s extra votes move on, who is removed, what a moved ballot is worth, and what happens when candidates run out before seats do. Portland’s 2024 count is one setting of those rules. The other systems change one or two of them.</p>
   <h3>Ballots</h3>
@@ -9,7 +9,7 @@
   <h3>Portland law</h3>
   <p>Each rule says where Portland law sets it. Section 3-102 of the charter requires single transferable vote, a threshold tied to the number of seats, extra votes moving to next choices, and removal of the lowest candidates. City Code 2.08.030 sets the arithmetic, and the council can change it by ordinance. These are one reading of those texts. They aren’t legal advice.</p>
   <h3>Limits</h3>
-  <p>The generated ballots are synthetic. Ballot Buffet breaks ties by a fixed rule. Portland draws lots.</p>
+  <p>The practice ballots in the tool are generated, not real votes. Ties are broken by a fixed rule. In the Portland ballot set, ties are broken by drawing lots.</p>
   <p class="credit">Type: Unbounded (SIL Open Font License) and PP Neue Montreal Mono by Pangram Pangram. Icons: <a href="https://phosphoricons.com">Phosphor Icons</a> (MIT License).</p>
 </div>
 

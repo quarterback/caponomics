@@ -1,7 +1,7 @@
 import { buildLeague } from './build'
 import { genTeam, SOCCER_OPTS } from './generate'
 
-// European football: annual gross wage bills. No cap exists — the point is to
+// European football: annual gross wage bills. No cap exists: the point is to
 // invent one and see who it would catch. Figures are illustrative.
 function league(id: string, name: string, currency: 'GBP' | 'EUR', seedBase: number, teams: [string, string, number][]) {
   return buildLeague({

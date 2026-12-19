@@ -1,7 +1,7 @@
 import { buildLeague } from './build'
 import { genTeam, WNBA_OPTS, PWHL_OPTS } from './generate'
 
-// WNBA — hard team cap ~$1.5M. Small numbers; a good scale test.
+// WNBA: hard team cap ~$1.5M. Small numbers; a good scale test.
 const wnbaTeams = (
   [
     ['ATL', 'Atlanta Dream', 1_460_000],
@@ -29,7 +29,7 @@ export const wnbaLeague = buildLeague({
   teams: wnbaTeams,
 })
 
-// PWHL — a young women's hockey league with a simple hard team-salary cap.
+// PWHL: a young women's hockey league with a simple hard team-salary cap.
 const pwhlTeams = (
   [
     ['BOS', 'Boston Fleet', 1_480_000],

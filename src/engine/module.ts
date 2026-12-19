@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// The CapModuleDef interface — the extensibility spine.
+// The CapModuleDef interface: the extensibility spine.
 //
 // One small module object per mechanic, registered in a flat catalog keyed by a
 // string `kind` (see catalog.ts). Inventing a mechanic = add one module + one
@@ -67,7 +67,7 @@ export interface EvalContext {
   scratch: Record<string, unknown>
 }
 
-// ─── Param schema — drives schema-generated forms (zero bespoke UI per module) ─
+// ─── Param schema: drives schema-generated forms (zero bespoke UI per module) ─
 
 export interface ParamFieldBase {
   key: string

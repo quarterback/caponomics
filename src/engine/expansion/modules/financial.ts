@@ -57,7 +57,7 @@ export const compensation: ExpansionModuleDef = {
 }
 
 /** A smaller cap for the new team's first seasons (NBA: 66% in year one, 75%
- *  in year two). Bridges to the cap tab — the ramp is a cap-system fact. */
+ *  in year two). Bridges to the cap tab: the ramp is a cap-system fact. */
 export const expansionCapRamp: ExpansionModuleDef = {
   kind: 'expansionCapRamp',
   label: 'Expansion cap ramp',

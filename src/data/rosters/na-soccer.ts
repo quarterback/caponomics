@@ -1,7 +1,7 @@
 import { buildLeague } from './build'
 import { genTeam, MLS_OPTS, NWSL_OPTS } from './generate'
 
-// MLS — a salary budget plus allocation money and Designated Players, so total
+// MLS: a salary budget plus allocation money and Designated Players, so total
 // roster spend varies wildly. Targets are total wage bills (USD).
 const mlsTeams = (
   [
@@ -47,7 +47,7 @@ export const mlsLeague = buildLeague({
   teams: mlsTeams,
 })
 
-// NWSL — salary cap plus allocation money. Targets are total spend (USD).
+// NWSL: salary cap plus allocation money. Targets are total spend (USD).
 const nwslTeams = (
   [
     ['ANG', 'Angel City FC', 4_400_000],

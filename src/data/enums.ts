@@ -2,7 +2,7 @@
 // different values, not writing code).
 
 /** Restrictions an apron (or spending line) can impose. In MVP these are
- *  informational — they constrain *transactions*, which don't exist yet — so the
+ *  informational: they constrain *transactions*, which don't exist yet: so the
  *  apron module surfaces them as warnings/readouts, not hard illegality. */
 export const APRON_RESTRICTIONS = [
   { value: 'noSignAndTrade', label: 'No sign-and-trade in' },

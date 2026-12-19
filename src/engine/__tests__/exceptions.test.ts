@@ -19,7 +19,7 @@ describe('over-cap exception (raise the ceiling)', () => {
   })
 
   it('does nothing in a soft-cap system (no hard line to extend)', () => {
-    // luxuryTax only — an exception shouldn't change the tax owed.
+    // luxuryTax only: an exception shouldn't change the tax owed.
     const base = ruleset([mod('luxuryTax', { thresholdMode: 'fixed', threshold: 100_000_000 })])
     const withExc = ruleset([
       mod('exception', { mode: 'fixed', amount: 15_000_000 }),

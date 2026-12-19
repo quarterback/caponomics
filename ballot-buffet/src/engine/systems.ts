@@ -1,7 +1,7 @@
 // Counting-system presets + the charter-fit reading.
 //
 // Every real or proposed system is *just a preset* over the same handful of
-// rule slots — that is the whole point of the tool.
+// rule slots: that is the whole point of the tool.
 
 import type { System } from './types'
 
@@ -104,7 +104,7 @@ export const PORTLAND = BASE
 // transferable vote; a threshold tied to the number of seats (the lowest that
 // can't elect too many); surplus votes transferring to next-ranked candidates;
 // and successive elimination of the lowest-polling candidates. City Code
-// 2.08.030 — changeable by Council ordinance — holds the arithmetic: the exact
+// 2.08.030: changeable by Council ordinance: holds the arithmetic: the exact
 // Droop formula, weighted-inclusive transfer values truncated to four decimals,
 // simultaneous surpluses, ties by lot, and the last-candidates-standing rule.
 

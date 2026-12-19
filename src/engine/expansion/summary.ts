@@ -1,6 +1,6 @@
 // Render an ExpansionModel as a rulebook: category-grouped plain-language
 // lines from every enabled rule, plus roster-free "at a glance" stats. This is
-// the expansion side's whole output — there is no draft resolution.
+// the expansion side's whole output: there is no draft resolution.
 
 import { num, objList, str } from '../params'
 import { EXPANSION_MAP } from './catalog'

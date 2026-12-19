@@ -58,7 +58,7 @@ function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, '')
 }
 
-/** Look up a player id by (teamId, name substring) — handy for presets that need
+/** Look up a player id by (teamId, name substring): handy for presets that need
  *  to designate a cornerstone by name rather than a generated id. */
 export function findPlayerId(league: League, teamId: string, nameContains: string): string | undefined {
   const t = league.teams.find((x) => x.id === teamId)

@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// caponomics engine — shared state types
+// caponomics engine: shared state types
 //
 // Everything is framework-agnostic and pure. The engine takes a League (rosters)
 // and a Ruleset (an invented cap system) and returns a ComplianceReport.
 //
-// Money is stored as INTEGER dollars — never floats — so marginal-bracket math is
+// Money is stored as INTEGER dollars: never floats: so marginal-bracket math is
 // exact. Financials are scale-agnostic: a "cap" can be $300,000,000 or $40.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -31,7 +31,7 @@ export interface Player {
   name: string
   /** Free-form position label (sport-agnostic): 'SP', 'QB', 'PG', 'C', 'F'… */
   pos: string
-  /** Years of service — drives min salary / max tiers where a rule uses it. */
+  /** Years of service: drives min salary / max tiers where a rule uses it. */
   serviceYears: number
 }
 
@@ -45,7 +45,7 @@ export interface Contract {
   salaryByYear: Record<LeagueYear, Money>
   signingBonus?: Money
   guarantees?: Record<LeagueYear, Money>
-  /** 'NTC' | 'NMC' | 'optOut' … — reserved for the transaction sandbox. */
+  /** 'NTC' | 'NMC' | 'optOut' …: reserved for the transaction sandbox. */
   clauses?: string[]
   acquiredVia?: 'draft' | 'freeAgency' | 'trade' | 'waiver' | 'extension'
 }
@@ -73,7 +73,7 @@ export interface League {
   seasonYears: LeagueYear[]
 }
 
-// ─── Ruleset (the invented cap system — plain JSON) ─────────────────────────
+// ─── Ruleset (the invented cap system: plain JSON) ─────────────────────────
 
 /** One configured mechanic in a ruleset. `kind` must exist in MODULE_MAP.
  *  Multiple instances of the same kind are allowed (e.g. two aprons). */

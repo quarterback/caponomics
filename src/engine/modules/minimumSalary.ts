@@ -3,7 +3,7 @@ import { fmtMoney } from '../format'
 import { num, objList, str } from '../params'
 import type { Reason } from '../types'
 
-/** No contract may pay below a minimum — flat, or a step function of service. */
+/** No contract may pay below a minimum: flat, or a step function of service. */
 export const minimumSalary: CapModuleDef = {
   kind: 'minimumSalary',
   label: 'Minimum salary',

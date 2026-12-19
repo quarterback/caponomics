@@ -3,7 +3,7 @@ import { fmtMoney } from '../format'
 import { num } from '../params'
 
 /** A workaround, not a rule: each team may EXCLUDE its N largest salaries from
- *  the cap (the player is still paid — the money just stops counting). Models the
+ *  the cap (the player is still paid: the money just stops counting). Models the
  *  NBA's one-time amnesty and, more generally, any "one free pass" carve-out.
  *  Applied league-wide as a policy: it drops each team's top-N cap hits. */
 export const amnesty: CapModuleDef = {

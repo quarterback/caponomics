@@ -5,7 +5,7 @@ import { APRON_RESTRICTIONS } from '../../data/enums'
 
 /** A restriction line above the tax. In MVP the restrictions constrain
  *  *transactions* (which don't exist yet), so being over an apron is surfaced as
- *  a warning + the active restriction set — not hard illegality. */
+ *  a warning + the active restriction set: not hard illegality. */
 export const apron: CapModuleDef = {
   kind: 'apron',
   label: 'Apron',
