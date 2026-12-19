@@ -345,6 +345,7 @@
     <p>It reports what a set of rules does and takes no side on whether the rules are good.</p>
     <p>Payrolls come from published sources, named under the league picker with the date they were pulled. Leagues without a sourced payroll yet are marked as estimates.</p>
     <p>Cap hits come straight from the payroll data. Transactions such as trades, signing bonuses and buyouts aren’t modeled yet.</p>
+    <p class="credit">Type: Unbounded (SIL Open Font License) and PP Neue Montreal Mono by Pangram Pangram. Icons: <a href="https://phosphoricons.com">Phosphor Icons</a> (MIT License).</p>
   </div>
 </Sheet>
 
