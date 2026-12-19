@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "seriea",
+  "name": "Serie A \u2014 20 clubs",
+  "sport": "soccer",
+  "currency": "EUR",
+  "season": "2026-27",
+  "asOf": "2025-08-01",
+  "sources": [
+    {
+      "label": "Carry-forward wage-bill estimates from caponomics app bundle (Capology-style figures)",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "European leagues have no cap; values are annual wage-bill estimates. Refresh from Capology or club financial reports."
+    }
+  ],
+  "teams": [
+    {
+      "id": "JUV",
+      "name": "Juventus",
+      "payroll": 200000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "INT",
+      "name": "Inter",
+      "payroll": 190000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MIL",
+      "name": "AC Milan",
+      "payroll": 180000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "NAP",
+      "name": "Napoli",
+      "payroll": 170000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "ROM",
+      "name": "Roma",
+      "payroll": 150000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LAZ",
+      "name": "Lazio",
+      "payroll": 110000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "ATA",
+      "name": "Atalanta",
+      "payroll": 100000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "FIO",
+      "name": "Fiorentina",
+      "payroll": 90000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "TOR",
+      "name": "Torino",
+      "payroll": 70000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BOL",
+      "name": "Bologna",
+      "payroll": 80000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "UDI",
+      "name": "Udinese",
+      "payroll": 60000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "GEN",
+      "name": "Genoa",
+      "payroll": 58000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MON",
+      "name": "Monza",
+      "payroll": 50000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "CAG",
+      "name": "Cagliari",
+      "payroll": 50000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "VER",
+      "name": "Hellas Verona",
+      "payroll": 52000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LEC",
+      "name": "Lecce",
+      "payroll": 46000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "PAR",
+      "name": "Parma",
+      "payroll": 50000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "COM",
+      "name": "Como",
+      "payroll": 55000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "PIS",
+      "name": "Pisa",
+      "payroll": 42000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SAS",
+      "name": "Sassuolo",
+      "payroll": 58000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}

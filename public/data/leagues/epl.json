@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "epl",
+  "name": "Premier League \u2014 20 clubs",
+  "sport": "soccer",
+  "currency": "EUR",
+  "season": "2026-27",
+  "asOf": "2025-08-01",
+  "sources": [
+    {
+      "label": "Carry-forward wage-bill estimates from caponomics app bundle (Capology-style figures)",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "European leagues have no cap; values are annual wage-bill estimates. Refresh from Capology or club financial reports."
+    }
+  ],
+  "teams": [
+    {
+      "id": "MCI",
+      "name": "Manchester City",
+      "payroll": 400000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "ARS",
+      "name": "Arsenal",
+      "payroll": 380000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LIV",
+      "name": "Liverpool",
+      "payroll": 360000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "CHE",
+      "name": "Chelsea",
+      "payroll": 340000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MUN",
+      "name": "Manchester United",
+      "payroll": 330000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "TOT",
+      "name": "Tottenham",
+      "payroll": 280000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "NEW",
+      "name": "Newcastle",
+      "payroll": 240000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "AVL",
+      "name": "Aston Villa",
+      "payroll": 220000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "WHU",
+      "name": "West Ham",
+      "payroll": 180000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BHA",
+      "name": "Brighton",
+      "payroll": 160000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "CRY",
+      "name": "Crystal Palace",
+      "payroll": 140000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "FUL",
+      "name": "Fulham",
+      "payroll": 130000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BOU",
+      "name": "Bournemouth",
+      "payroll": 120000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BRE",
+      "name": "Brentford",
+      "payroll": 110000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "WOL",
+      "name": "Wolves",
+      "payroll": 100000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "EVE",
+      "name": "Everton",
+      "payroll": 150000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "NFO",
+      "name": "Nottingham Forest",
+      "payroll": 130000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LEE",
+      "name": "Leeds United",
+      "payroll": 90000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BUR",
+      "name": "Burnley",
+      "payroll": 80000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SUN",
+      "name": "Sunderland",
+      "payroll": 80000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}

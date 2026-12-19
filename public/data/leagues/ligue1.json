@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "ligue1",
+  "name": "Ligue 1 \u2014 18 clubs",
+  "sport": "soccer",
+  "currency": "EUR",
+  "season": "2026-27",
+  "asOf": "2025-08-01",
+  "sources": [
+    {
+      "label": "Carry-forward wage-bill estimates from caponomics app bundle (Capology-style figures)",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "European leagues have no cap; values are annual wage-bill estimates. Refresh from Capology or club financial reports."
+    }
+  ],
+  "teams": [
+    {
+      "id": "PSG",
+      "name": "Paris Saint-Germain",
+      "payroll": 400000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "OM",
+      "name": "Marseille",
+      "payroll": 180000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MON",
+      "name": "Monaco",
+      "payroll": 160000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "OL",
+      "name": "Lyon",
+      "payroll": 140000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LOSC",
+      "name": "Lille",
+      "payroll": 120000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "NIC",
+      "name": "Nice",
+      "payroll": 110000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "REN",
+      "name": "Rennes",
+      "payroll": 105000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LEN",
+      "name": "Lens",
+      "payroll": 90000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "STR",
+      "name": "Strasbourg",
+      "payroll": 70000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "NAN",
+      "name": "Nantes",
+      "payroll": 65000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "TOU",
+      "name": "Toulouse",
+      "payroll": 60000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BRE",
+      "name": "Brest",
+      "payroll": 58000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "AUX",
+      "name": "Auxerre",
+      "payroll": 50000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LHA",
+      "name": "Le Havre",
+      "payroll": 46000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "ANG",
+      "name": "Angers",
+      "payroll": 45000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MET",
+      "name": "Metz",
+      "payroll": 44000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LOR",
+      "name": "Lorient",
+      "payroll": 48000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "PAR",
+      "name": "Paris FC",
+      "payroll": 52000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}

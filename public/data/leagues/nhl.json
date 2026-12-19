@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "id": "nhl",
+  "name": "NHL \u2014 all 32 teams",
+  "sport": "hockey",
+  "currency": "USD",
+  "season": "2026-27",
+  "asOf": "2026-12-19",
+  "sources": [
+    {
+      "label": "PuckPedia Team Salary Cap Details",
+      "url": "https://puckpedia.com/teams",
+      "retrieved": "2026-12-19",
+      "note": "Projected cap hit for 2026-27. Values above the $104M ceiling reflect LTIR relief, which the engine should treat as in-compliance via an exception module."
+    }
+  ],
+  "rosterRules": {
+    "maxRoster": 23,
+    "maxContracts": 50,
+    "minimumSalary": 775000,
+    "minimumSalaryNote": "Confirm 2026-27 minimum under the 2025 CBA extension; $775K was the rate through 2025-26."
+  },
+  "teams": [
+    {
+      "id": "VGK",
+      "name": "Vegas Golden Knights",
+      "payroll": 112994496,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "TOR",
+      "name": "Toronto Maple Leafs",
+      "payroll": 111085621,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "NYR",
+      "name": "New York Rangers",
+      "payroll": 109881072,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "NJD",
+      "name": "New Jersey Devils",
+      "payroll": 107444244,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "DAL",
+      "name": "Dallas Stars",
+      "payroll": 107056564,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "FLA",
+      "name": "Florida Panthers",
+      "payroll": 105373046,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "COL",
+      "name": "Colorado Avalanche",
+      "payroll": 105293722,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "MTL",
+      "name": "Montreal Canadiens",
+      "payroll": 104640698,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "WSH",
+      "name": "Washington Capitals",
+      "payroll": 104167089,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "CBJ",
+      "name": "Columbus Blue Jackets",
+      "payroll": 103663018,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota Wild",
+      "payroll": 103212238,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "ANA",
+      "name": "Anaheim Ducks",
+      "payroll": 103005634,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "NYI",
+      "name": "New York Islanders",
+      "payroll": 102934004,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "TBL",
+      "name": "Tampa Bay Lightning",
+      "payroll": 102540570,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "LAK",
+      "name": "Los Angeles Kings",
+      "payroll": 102466237,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "STL",
+      "name": "St. Louis Blues",
+      "payroll": 102258068,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "CHI",
+      "name": "Chicago Blackhawks",
+      "payroll": 102226902,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "EDM",
+      "name": "Edmonton Oilers",
+      "payroll": 102001599,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "BUF",
+      "name": "Buffalo Sabres",
+      "payroll": 101998208,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "OTT",
+      "name": "Ottawa Senators",
+      "payroll": 101455619,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "SJS",
+      "name": "San Jose Sharks",
+      "payroll": 101347111,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "UTA",
+      "name": "Utah Mammoth",
+      "payroll": 100394710,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "BOS",
+      "name": "Boston Bruins",
+      "payroll": 99574973,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "PIT",
+      "name": "Pittsburgh Penguins",
+      "payroll": 96816810,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "CAR",
+      "name": "Carolina Hurricanes",
+      "payroll": 96671331,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "WPG",
+      "name": "Winnipeg Jets",
+      "payroll": 95426482,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "NSH",
+      "name": "Nashville Predators",
+      "payroll": 93939606,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "PHI",
+      "name": "Philadelphia Flyers",
+      "payroll": 92159453,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "CGY",
+      "name": "Calgary Flames",
+      "payroll": 91196633,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "VAN",
+      "name": "Vancouver Canucks",
+      "payroll": 89609532,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "DET",
+      "name": "Detroit Red Wings",
+      "payroll": 89475188,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "SEA",
+      "name": "Seattle Kraken",
+      "payroll": 88727799,
+      "payrollType": "projectedCapHit",
+      "status": "verified",
+      "fillTo": 23,
+      "stars": []
+    }
+  ]
+}

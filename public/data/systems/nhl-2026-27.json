@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "nhl-2026-27",
+  "name": "NHL 2026-27",
+  "sport": "hockey",
+  "currency": "USD",
+  "seasonYears": [
+    2026
+  ],
+  "asOf": "2026-12-19",
+  "status": "current",
+  "sources": [
+    {
+      "label": "NHL / PuckPedia 2026-27 cap",
+      "url": "https://puckpedia.com/teams",
+      "retrieved": "2026-12-19",
+      "note": "Upper limit $104M, lower limit $76.9M. Previous preset used $92.4M / $68M, neither of which matches any actual season."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "capFormula",
+      "params": {
+        "mode": "fixed",
+        "fixedCap": 104000000
+      }
+    },
+    {
+      "kind": "hardCap",
+      "params": {
+        "source": "useCapValue",
+        "basis": "cap"
+      }
+    },
+    {
+      "kind": "salaryFloor",
+      "params": {
+        "mode": "fixed",
+        "value": 76900000,
+        "penalty": "payShortfall",
+        "hardFloor": true
+      }
+    },
+    {
+      "kind": "maxContract",
+      "params": {
+        "tiers": [
+          {
+            "minService": 0,
+            "pctOfCap": 20
+          }
+        ]
+      }
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "flat",
+        "flat": 775000
+      },
+      "note": "Rate through 2025-26; confirm 2026-27 minimum under the 2025 CBA extension."
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 18,
+        "max": 23
+      }
+    },
+    {
+      "kind": "passThrough",
+      "params": {
+        "title": "LTIR",
+        "note": "Teams can exceed the cap via long-term injured reserve. Several 2026-27 payrolls sit above $104M for this reason; model LTIR as an exception module, not a violation."
+      }
+    }
+  ]
+}

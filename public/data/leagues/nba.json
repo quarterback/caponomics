@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "id": "nba",
+  "name": "NBA \u2014 all 30 teams",
+  "sport": "basketball",
+  "currency": "USD",
+  "season": "2026-27",
+  "asOf": "2026-10-01",
+  "sources": [
+    {
+      "label": "HoopsHype NBA Team Payroll",
+      "url": "https://hoopshype.com/salaries/teams/",
+      "retrieved": "2026-12-19",
+      "note": "Cap Hit column used as payroll. Updated by HoopsHype Oct 1, 2026. Totals exclude team options and qualifying offers."
+    }
+  ],
+  "rosterRules": {
+    "minRoster": 14,
+    "maxRoster": 15,
+    "minimumSalary": "scales by years of service (~$1.27M rookie to ~$3.9M 10+ yr in 2026-27); model flat minimum understates veteran minimums"
+  },
+  "teams": [
+    {
+      "id": "NYK",
+      "name": "New York Knicks",
+      "payroll": 221266448,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "GSW",
+      "name": "Golden State Warriors",
+      "payroll": 224265315,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "ORL",
+      "name": "Orlando Magic",
+      "payroll": 221773987,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "DEN",
+      "name": "Denver Nuggets",
+      "payroll": 222038540,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "OKC",
+      "name": "Oklahoma City Thunder",
+      "payroll": 217739536,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota Timberwolves",
+      "payroll": 216305197,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "PHX",
+      "name": "Phoenix Suns",
+      "payroll": 210309990,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "CLE",
+      "name": "Cleveland Cavaliers",
+      "payroll": 206563750,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "PHI",
+      "name": "Philadelphia 76ers",
+      "payroll": 208364178,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "IND",
+      "name": "Indiana Pacers",
+      "payroll": 207009915,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "MIA",
+      "name": "Miami Heat",
+      "payroll": 206982184,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "LAL",
+      "name": "Los Angeles Lakers",
+      "payroll": 205194170,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "BOS",
+      "name": "Boston Celtics",
+      "payroll": 203022578,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "TOR",
+      "name": "Toronto Raptors",
+      "payroll": 202615942,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "HOU",
+      "name": "Houston Rockets",
+      "payroll": 202190149,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "SAS",
+      "name": "San Antonio Spurs",
+      "payroll": 199116712,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "NOP",
+      "name": "New Orleans Pelicans",
+      "payroll": 198710569,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "SAC",
+      "name": "Sacramento Kings",
+      "payroll": 198472769,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "ATL",
+      "name": "Atlanta Hawks",
+      "payroll": 198169512,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "WAS",
+      "name": "Washington Wizards",
+      "payroll": 189345264,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "DET",
+      "name": "Detroit Pistons",
+      "payroll": 194564482,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "POR",
+      "name": "Portland Trail Blazers",
+      "payroll": 192093415,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "DAL",
+      "name": "Dallas Mavericks",
+      "payroll": 188065340,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "MIL",
+      "name": "Milwaukee Bucks",
+      "payroll": 188966340,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "UTA",
+      "name": "Utah Jazz",
+      "payroll": 181381289,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "LAC",
+      "name": "LA Clippers",
+      "payroll": 181056147,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "MEM",
+      "name": "Memphis Grizzlies",
+      "payroll": 161918236,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "CHA",
+      "name": "Charlotte Hornets",
+      "payroll": 170731605,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "CHI",
+      "name": "Chicago Bulls",
+      "payroll": 165981340,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    },
+    {
+      "id": "BKN",
+      "name": "Brooklyn Nets",
+      "payroll": 164794477,
+      "payrollType": "capHit",
+      "status": "verified",
+      "fillTo": 15,
+      "stars": []
+    }
+  ]
+}

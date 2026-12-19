@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "npb",
+  "name": "NPB baseball \u2014 12 teams (no cap)",
+  "sport": "baseball",
+  "currency": "JPY",
+  "season": "2026",
+  "asOf": "2025-06-01",
+  "sources": [
+    {
+      "label": "Carry-forward from caponomics app bundle",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "NPB has no salary cap; payrolls are rough press estimates"
+    }
+  ],
+  "teams": [
+    {
+      "id": "YOG",
+      "name": "Yomiuri Giants",
+      "payroll": 6500000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "HAN",
+      "name": "Hanshin Tigers",
+      "payroll": 6000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SOF",
+      "name": "SoftBank Hawks",
+      "payroll": 7000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "ORI",
+      "name": "Orix Buffaloes",
+      "payroll": 5500000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "YAK",
+      "name": "Yakult Swallows",
+      "payroll": 5000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "CHU",
+      "name": "Chunichi Dragons",
+      "payroll": 4000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "HIR",
+      "name": "Hiroshima Carp",
+      "payroll": 4500000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BAY",
+      "name": "BayStars",
+      "payroll": 5000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "RAK",
+      "name": "Rakuten Eagles",
+      "payroll": 5000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SEI",
+      "name": "Seibu Lions",
+      "payroll": 4000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LOT",
+      "name": "Lotte Marines",
+      "payroll": 3500000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "NIP",
+      "name": "Nippon-Ham Fighters",
+      "payroll": 2600000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "cfl",
+  "name": "CFL \u2014 9 teams",
+  "sport": "football",
+  "currency": "CAD",
+  "season": "2026",
+  "asOf": "2025-06-01",
+  "sources": [
+    {
+      "label": "Carry-forward from caponomics app bundle",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "CFL salary cap (SMS) 2026; confirm exact figure with CFLPA, ~$6M CAD range"
+    }
+  ],
+  "teams": [
+    {
+      "id": "BC",
+      "name": "BC Lions",
+      "payroll": 5300000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "CGY",
+      "name": "Calgary Stampeders",
+      "payroll": 5400000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "EDM",
+      "name": "Edmonton Elks",
+      "payroll": 5200000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SSK",
+      "name": "Saskatchewan Roughriders",
+      "payroll": 5350000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "WPG",
+      "name": "Winnipeg Blue Bombers",
+      "payroll": 5450000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "HAM",
+      "name": "Hamilton Tiger-Cats",
+      "payroll": 5250000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "TOR",
+      "name": "Toronto Argonauts",
+      "payroll": 5300000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "OTT",
+      "name": "Ottawa Redblacks",
+      "payroll": 5150000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MTL",
+      "name": "Montreal Alouettes",
+      "payroll": 5320000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "bundesliga",
+  "name": "Bundesliga \u2014 18 clubs",
+  "sport": "soccer",
+  "currency": "EUR",
+  "season": "2026-27",
+  "asOf": "2025-08-01",
+  "sources": [
+    {
+      "label": "Carry-forward wage-bill estimates from caponomics app bundle (Capology-style figures)",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "European leagues have no cap; values are annual wage-bill estimates. Refresh from Capology or club financial reports."
+    }
+  ],
+  "teams": [
+    {
+      "id": "BAY",
+      "name": "Bayern Munich",
+      "payroll": 320000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BVB",
+      "name": "Borussia Dortmund",
+      "payroll": 220000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "RBL",
+      "name": "RB Leipzig",
+      "payroll": 180000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "B04",
+      "name": "Bayer Leverkusen",
+      "payroll": 160000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SGE",
+      "name": "Eintracht Frankfurt",
+      "payroll": 120000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "VFB",
+      "name": "Stuttgart",
+      "payroll": 110000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "WOB",
+      "name": "Wolfsburg",
+      "payroll": 90000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BMG",
+      "name": "Gladbach",
+      "payroll": 80000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SCF",
+      "name": "Freiburg",
+      "payroll": 70000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "TSG",
+      "name": "Hoffenheim",
+      "payroll": 68000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "M05",
+      "name": "Mainz",
+      "payroll": 60000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "FCA",
+      "name": "Augsburg",
+      "payroll": 55000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "FCU",
+      "name": "Union Berlin",
+      "payroll": 58000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BOC",
+      "name": "Bochum",
+      "payroll": 48000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "HSV",
+      "name": "Hamburger SV",
+      "payroll": 52000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "KOE",
+      "name": "FC Koln",
+      "payroll": 50000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "STP",
+      "name": "St. Pauli",
+      "payroll": 44000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "HEI",
+      "name": "Heidenheim",
+      "payroll": 40000000,
+      "payrollType": "wageBillEstimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}

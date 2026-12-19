@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "wnba-2026",
+  "name": "WNBA 2026 (new CBA)",
+  "sport": "basketball",
+  "currency": "USD",
+  "seasonYears": [
+    2026
+  ],
+  "asOf": "2026-12-01",
+  "status": "current",
+  "sources": [
+    {
+      "label": "ESPN reporting on the new WNBA CBA",
+      "url": "https://www.espn.com/wnba/",
+      "retrieved": "2026-12-19",
+      "note": "Team cap $7M for 2026; supermax ~$1.4M; minimum above $300K; revenue sharing. Confirm against the published CBA text."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "capFormula",
+      "params": {
+        "mode": "fixed",
+        "fixedCap": 7000000
+      }
+    },
+    {
+      "kind": "hardCap",
+      "params": {
+        "source": "useCapValue",
+        "basis": "cap"
+      }
+    },
+    {
+      "kind": "maxContract",
+      "params": {
+        "tiers": [
+          {
+            "minService": 0,
+            "pctOfCap": 20
+          }
+        ]
+      },
+      "note": "Supermax ~$1.4M on a $7M cap."
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "flat",
+        "flat": 300000
+      },
+      "note": "Reported, unverified."
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 11,
+        "max": 12
+      }
+    }
+  ]
+}
