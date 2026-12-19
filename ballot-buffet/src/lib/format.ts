@@ -11,5 +11,11 @@ export function list(items: string[]): string {
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
 }
 
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+/** AP style: spell out whole numbers under 10. */
+export const word = (n: number) => (Number.isInteger(n) && n >= 0 && n < 10 ? WORDS[n]! : String(n))
+/** "one seat", "three seats". */
+export const seatsWord = (n: number) => `${word(n)} ${n === 1 ? 'seat' : 'seats'}`
+
 /** Engine notes come without a closing period. */
 export const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`)

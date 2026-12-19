@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
   import type { Candidate, CountResult } from '../../engine/types'
-  import { num, pct, sentence } from '../format'
+  import { num, pct, sentence, word } from '../format'
 
   let {
     result,
@@ -28,6 +28,8 @@
   } = $props()
 
   const rounds = $derived(result.rounds)
+  // Phase names open with a capital. Keep it only for a person's name.
+  const phaseText = (p: string) => (p.startsWith('Meek') || p.startsWith('Warren') ? p : p.charAt(0).toLowerCase() + p.slice(1))
   const r = $derived(rounds[Math.min(round, rounds.length - 1)])
   const quota = $derived(showThreshold ? result.quota : null)
   const scale = $derived(Math.max(quota ?? 0, ...rounds.flatMap((x) => Object.values(x.tallies)), 1) * 1.04)
@@ -55,7 +57,7 @@
 
 {#if r}
   <div class="ctl">
-    <p class="where" aria-live="polite"><strong>Round {r.n} of {rounds.length}</strong>{#if r.phase !== 'STV count'}<span>, {r.phase.toLowerCase()}</span>{/if}</p>
+    <p class="where" aria-live="polite"><strong>Round {r.n} of {rounds.length}</strong>{#if r.phase !== 'STV count'}<span>, {phaseText(r.phase)}</span>{/if}</p>
     {#if rounds.length > 1}
       <div class="step">
         <button type="button" class="btn" disabled={round <= 0} onclick={() => onround(round - 1)}>Previous</button>
@@ -84,7 +86,7 @@
         </li>
       {/each}
     </ul>
-    {#if gone > 0}<p class="gone">{gone === 1 ? 'One candidate was' : `${gone} candidates were`} removed in earlier rounds.</p>{/if}
+    {#if gone > 0}<p class="gone">{gone === 1 ? 'One candidate was removed in an earlier round.' : `${word(gone)[0]!.toUpperCase()}${word(gone).slice(1)} candidates were removed in earlier rounds.`}</p>{/if}
     <p class="gone num">
       {#if r.exhausted > 0.005}{num(r.exhausted)} votes have no choices left.{/if}
       {#if r.lost > 0.005 && result.lost / result.total > 0.002} {num(r.lost)} votes were discarded by rule.{/if}

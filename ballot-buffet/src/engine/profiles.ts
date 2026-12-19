@@ -33,12 +33,12 @@ export function parseBallots(text: string): { candidates: Candidate[]; ballots: 
     const camp = /^([^:>]+?)\s*\[(.+)\]$/.exec(line)
     if (camp) return add(camp[1]!.trim(), camp[2]!.trim())
     const m = /^(\d+(?:\.\d+)?)\s*[:x×]\s*(.+)$/.exec(line)
-    if (!m) return void errors.push(`Line ${i + 1}: expected "count: A > B > C"`)
+    if (!m) return void errors.push(`Line ${i + 1} isn’t a ballot. Write it like “26: A > B > C”.`)
     const ranks = m[2]!
       .split(/>|,/)
       .map((s) => s.trim())
       .filter(Boolean)
-    if (!ranks.length) return void errors.push(`Line ${i + 1}: no rankings`)
+    if (!ranks.length) return void errors.push(`Line ${i + 1} has no choices.`)
     ranks.forEach((r) => add(r))
     ballots.push({ n: Number(m[1]), ranks })
   })
@@ -154,7 +154,7 @@ export const PROFILES: Profile[] = [
   generateProfile(DEFAULT_GEN, {
     id: 'free-radicals',
     name: 'Free radicals',
-    blurb: '18 candidates in three camps. Voters rarely follow a slate.',
+    blurb: 'Three camps and 18 candidates. Voters rarely follow a slate.',
   }),
   generateProfile(
     { ...DEFAULT_GEN, cohesion: 0.9, bullet: 0.05 },
@@ -179,8 +179,8 @@ export const PROFILES: Profile[] = [
   ),
   fromText(
     'sixty-forty',
-    '60 / 40 blocs',
-    '60 voters rank one slate. 40 rank another.',
+    '60-40 blocs',
+    'Sixty voters rank one slate. Forty rank another.',
     3,
     `Abara [Majority]
 Belmonte [Majority]
@@ -195,7 +195,7 @@ Fontaine [Minority]
   fromText(
     'truncated-majority',
     'Majority that won’t rank',
-    '56% of voters back five similar candidates but rank only one or two. 44% back two candidates and rank both.',
+    'A 56% majority backs five similar candidates but ranks only one or two. The other 44% back two candidates and rank both.',
     3,
     `Abara [Majority]
 Belmonte [Majority]

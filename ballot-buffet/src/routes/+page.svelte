@@ -4,7 +4,7 @@
   import { REAL_SETS } from '../engine/real'
   import { SYSTEM_GROUPS } from '../engine/systems'
   import { ballot } from '../lib/state/ballot.svelte'
-  import { list } from '../lib/format'
+  import { list, seatsWord } from '../lib/format'
   import { displayOrder } from '../lib/ballot/order'
   import { BRAND, TABS } from '../lib/site'
   import Header from '../lib/ds/Header.svelte'
@@ -90,7 +90,7 @@
 <div class="score" aria-live="polite">
   <p class="big">{list(result.winners.map((w) => ballot.name(w.id)))} {result.winners.length === 1 ? 'wins' : 'win'}</p>
   <p class="detail">
-    {#if ballot.isPortland}Portland’s 2024 count, {ballot.seats} {ballot.seats === 1 ? 'seat' : 'seats'}.
+    {#if ballot.isPortland}Portland’s 2024 count, {seatsWord(ballot.seats)}.
     {:else if same}The same winners as Portland’s current count on these ballots.
     {:else}Portland’s current count elects {list(ballot.baseline.winners.map((w) => ballot.name(w.id)))} on these ballots.{/if}
   </p>
@@ -136,7 +136,7 @@
       </div>
     </div>
     <p class="status">
-      {#if ballot.loading}Loading the ballots…{:else}{status} {profile.blurb}{/if}
+      {#if ballot.loading}Loading the ballots.{:else}{status} {profile.blurb}{/if}
     </p>
     {#if ballot.loadError}<p class="err">{ballot.loadError}</p>{/if}
     {#if ballot.forked}<button type="button" class="btn" onclick={() => ballot.reset()}>Reset to {ballot.base.name}</button>{/if}

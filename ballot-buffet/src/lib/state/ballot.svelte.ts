@@ -98,7 +98,7 @@ class BallotState {
   /** Replace the ballots with typed text. Returns the problems found, if any. */
   applyText(text: string): string[] {
     const { candidates, ballots, errors } = parseBallots(text)
-    if (errors.length || !ballots.length) return errors.length ? errors : ['No ballots found.']
+    if (errors.length || !ballots.length) return errors.length ? errors : ['There are no ballots here. Add at least one line.']
     this.setProfile(
       {
         id: 'custom',

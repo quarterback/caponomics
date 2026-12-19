@@ -41,7 +41,7 @@ export function profileFromReal(set: RealSet, file: RealFile): Profile {
   return {
     id: set.id,
     name: file.name,
-    blurb: `${valid.toLocaleString()} ballots and ${candidates.length} candidates, from the county’s cast vote record.`,
+    blurb: `${valid.toLocaleString()} ballots and ${candidates.length} candidates, from Multnomah County’s cast vote record.`,
     seats: file.seats,
     candidates,
     ballots,

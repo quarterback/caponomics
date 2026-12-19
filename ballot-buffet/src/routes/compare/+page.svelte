@@ -6,7 +6,7 @@
   import { SYSTEMS, charterFit, type Fit } from '../../engine/systems'
   import type { CountResult, Profile, System } from '../../engine/types'
   import { ballot } from '../../lib/state/ballot.svelte'
-  import { pct } from '../../lib/format'
+  import { pct, seatsWord } from '../../lib/format'
   import { BRAND, TABS } from '../../lib/site'
   import Header from '../../lib/ds/Header.svelte'
   import Sheet from '../../lib/ds/Sheet.svelte'
@@ -62,7 +62,7 @@
 
 <main class="wrap">
   <h1>Compare systems</h1>
-  <p class="lede">Every system, counted on {profile.name}, {seats} {seats === 1 ? 'seat' : 'seats'}. Change the ballots or the seats on the Count page.</p>
+  <p class="lede">Every system, counted on {profile.name} for {seatsWord(seats)}. Change the ballots or the seats on the Count page.</p>
 
   {#if !ready}
     <p>Counting these ballots under all {SYSTEMS.length} systems takes several seconds.</p>
@@ -77,8 +77,8 @@
             <th scope="col">System</th>
             <th scope="col">Winners</th>
             <th scope="col" class="r">Least-supported winner</th>
-            <th scope="col" class="r">Ranked a winner</th>
-            <th scope="col" class="r">Ran out</th>
+            <th scope="col" class="r">Voters who ranked a winner</th>
+            <th scope="col" class="r">Votes that ran out</th>
             <th scope="col">Portland law</th>
             <th scope="col"><span class="sr-only">Open</span></th>
           </tr>

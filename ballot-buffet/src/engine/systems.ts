@@ -35,14 +35,14 @@ export interface SystemGroup {
 
 export const SYSTEM_GROUPS: SystemGroup[] = [
   {
-    label: 'Current Law',
+    label: 'Current law',
     systems: [BASE],
   },
   {
-    label: 'Other STV Counts',
+    label: 'Other transferable-vote counts',
     systems: [
-      sys({ id: 'meek', name: 'Meek STV', blurb: 'Winners keep the same share of every ballot. The threshold falls as ballots run out.', method: 'meek' }),
-      sys({ id: 'warren', name: 'Warren STV', blurb: 'Winners take the same amount from every ballot.', method: 'meek', meekVariant: 'warren' }),
+      sys({ id: 'meek', name: 'Meek method', blurb: 'Winners keep the same share of every ballot. The threshold falls as ballots run out.', method: 'meek' }),
+      sys({ id: 'warren', name: 'Warren method', blurb: 'Winners take the same amount from every ballot.', method: 'meek', meekVariant: 'warren' }),
       sys({
         id: 'last-parcel',
         name: 'Last-parcel Gregory',
@@ -54,38 +54,38 @@ export const SYSTEM_GROUPS: SystemGroup[] = [
     ],
   },
   {
-    label: 'Majority Variants',
+    label: 'Majority variants',
     systems: [
-      sys({ id: 'btr-wigm', name: 'BTR-WIGM', blurb: 'Compares the two lowest candidates before it removes one.', elimination: 'btr' }),
-      sys({ id: 'stv-b', name: 'STV-B (Borda elimination)', blurb: 'Removes the candidate voters rank lowest overall.', elimination: 'borda' }),
+      sys({ id: 'btr-wigm', name: 'Bottom-two runoff', blurb: 'Compares the two lowest candidates before it removes one.', elimination: 'btr' }),
+      sys({ id: 'stv-b', name: 'Borda elimination', blurb: 'Removes the candidate voters rank lowest overall.', elimination: 'borda' }),
       sys({
         id: 'hare-mandate',
-        name: 'Hare-Mandate STV',
+        name: 'Hare threshold with a separate count',
         blurb: 'Raises the threshold to one-third. A separate count fills seats no one reaches.',
         quota: 'hare',
         completion: 'finisher',
       }),
       sys({
         id: 'two-plus-one',
-        name: '2+1 Hybrid',
-        blurb: 'STV fills all seats but one. A districtwide count fills the last.',
+        name: 'Two-plus-one hybrid',
+        blurb: 'The main count fills all seats but one. A districtwide count fills the last.',
         resetSeats: 1,
       }),
       sys({ id: 'rank-decay', name: 'Rank-decay transfers', blurb: 'A ballot loses 20% of its value each time it moves.', decay: 0.8, truncate: false }),
     ],
   },
   {
-    label: 'Other Methods',
+    label: 'Other methods',
     systems: [
       sys({
         id: 'mcpc',
-        name: 'MCPC',
+        name: 'Most-supported group (MCPC)',
         blurb: 'Picks the group of winners that the most voters ranked in their top three.',
         method: 'mcpc',
       }),
       sys({
         id: 'sequential',
-        name: 'Sequential Mandate RCV',
+        name: 'A separate count for each seat',
         blurb: 'Holds a separate instant-runoff count for each seat.',
         resetSeats: 99,
         finisher: 'irv',
@@ -121,10 +121,10 @@ export function charterFit(s: System): Fit {
   const charter: string[] = []
   const code: string[] = []
   if (s.method === 'mcpc') charter.push('The charter requires single transferable vote. This method does not transfer votes.')
-  if (s.method === 'sntv') charter.push('The charter requires ranked choice voting. This method ignores rankings.')
+  if (s.method === 'sntv') charter.push('The charter requires ranked-choice voting. This method ignores rankings.')
   if (s.method === 'meek') {
     code.push(
-      'This method still uses a threshold, moves extra votes and removes the lowest candidate. The charter may allow it, but the falling threshold would likely be disputed.',
+      'This method still uses a threshold, moves extra votes and removes the lowest candidate. The charter may allow it, but people would likely dispute the falling threshold.',
     )
   }
   if (s.method === 'stv') {
@@ -142,7 +142,7 @@ export function charterFit(s: System): Fit {
     if (s.surplusOrder !== 'simultaneous' && s.surplus !== 'none') code.push('The code moves all winners’ extra votes together. This rule moves them one winner at a time.')
     if (!s.truncate) code.push('The code cuts transfer values at four decimals. This rule does not round.')
   }
-  if (charter.length) return { level: 'charter', label: 'Needs charter amendment', short: 'Charter', reasons: [...charter, ...code] }
+  if (charter.length) return { level: 'charter', label: 'Needs a charter amendment', short: 'Charter', reasons: [...charter, ...code] }
   if (code.length) return { level: 'ordinance', label: 'Needs an ordinance', short: 'Ordinance', reasons: code }
-  return { level: 'current', label: 'Current law', short: 'Current', reasons: ['This count follows City Code 2.08.030. The tool breaks ties by a fixed rule. Portland draws lots.'] }
+  return { level: 'current', label: 'Current law', short: 'Current', reasons: ['This count follows City Code 2.08.030. Ballot Buffet breaks ties by a fixed rule. Portland draws lots.'] }
 }

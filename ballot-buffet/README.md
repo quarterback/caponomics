@@ -39,8 +39,9 @@ Seats are set on the contest, so any rule can be run as a 3-seat district or a s
 
 ## Presets
 
-Portland 2024 · Meek · Warren · Last-parcel Gregory · BTR-WIGM · STV-B · Hare-Mandate STV ·
-2+1 Hybrid · Rank-decay transfers · MCPC · Sequential Mandate RCV · First-choice plurality.
+Portland 2024, Meek method, Warren method, Last-parcel Gregory, Bottom-two runoff, Borda elimination,
+Hare threshold with a separate count, Two-plus-one hybrid, Rank-decay transfers,
+Most-supported group (MCPC), A separate count for each seat, First-choice plurality.
 
 ## Ballot sets
 

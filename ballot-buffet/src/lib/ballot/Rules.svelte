@@ -3,6 +3,7 @@
   import Scrub from '../ds/Scrub.svelte'
   import { ballot } from '../state/ballot.svelte'
   import Choice from './Choice.svelte'
+  import { seatsWord, word } from '../format'
 
   const s = $derived(ballot.system)
   const seats = $derived(ballot.seats)
@@ -11,7 +12,7 @@
   const pc = (x: number) => Math.round(x * 100)
 
   const CHARTER = 'The Portland charter sets this rule. Changing it takes a public vote.'
-  const CODE = 'City Code 2.08.030 sets this rule. The Council can change it by ordinance.'
+  const CODE = 'City Code 2.08.030 sets this rule. The council can change it by ordinance.'
 </script>
 
 {#snippet law(kind: 'charter' | 'code')}
@@ -28,8 +29,8 @@
         value={s.method}
         onchange={(v) => set({ method: v })}
         options={[
-          { value: 'stv', label: 'round-by-round STV' },
-          { value: 'meek', label: 'Meek or Warren STV' },
+          { value: 'stv', label: 'single transferable vote, round by round' },
+          { value: 'meek', label: 'the Meek or Warren method' },
           { value: 'mcpc', label: 'the most-supported group (MCPC)' },
           { value: 'sntv', label: 'first choices only' },
         ]} />.
@@ -83,15 +84,15 @@
             value={s.surplusOrder}
             onchange={(v) => set({ surplusOrder: v })}
             options={[
-              { value: 'simultaneous', label: 'all extras move together' },
-              { value: 'largest', label: 'the largest extra moves first' },
+              { value: 'simultaneous', label: 'all their extra votes move together' },
+              { value: 'largest', label: 'the largest batch of extra votes moves first' },
             ]} />. Transfer values are
           <Choice
             label="Rounding"
             value={s.truncate ? 't' : 'e'}
             onchange={(v) => set({ truncate: v === 't' })}
             options={[
-              { value: 't', label: 'cut at four decimals' },
+              { value: 't', label: 'cut off at four decimal places' },
               { value: 'e', label: 'not rounded' },
             ]} />.
         {/if}
@@ -105,11 +106,11 @@
     </li>
 
     <li class="rule">
-      <h3>Elimination</h3>
+      <h3>Removal</h3>
       <p class="sent">
         Each round, the count removes
         <Choice
-          label="Who is eliminated"
+          label="Who is removed"
           value={s.elimination}
           onchange={(v) => set({ elimination: v })}
           options={[
@@ -157,7 +158,7 @@
       <h3>Held-out seats</h3>
       <p class="sent">
         A separate districtwide count fills
-        <Scrub value={held} kind="number" label="Seats filled by a separate districtwide count" min={0} max={seats} onchange={(v) => set({ resetSeats: v })} /> of the {seats} {seats === 1 ? 'seat' : 'seats'}.
+        <Scrub value={held} kind="number" label="Seats filled by a separate districtwide count" min={0} max={seats} onchange={(v) => set({ resetSeats: v })} /> of the {seatsWord(seats)}.
         {#if s.resetSeats > 0 || s.completion === 'finisher'}
           The separate count elects the candidate who
           <Choice
@@ -177,14 +178,14 @@
             onchange={(v) => set({ quotaBasis: v })}
             options={[
               { value: 'all', label: 'all the seats' },
-              { value: 'stv', label: 'the STV seats only' },
+              { value: 'stv', label: 'only the seats the main count fills' },
             ]} />.
         {/if}
       </p>
       <p class="help">
-        {#if held === 0}The STV count fills every seat.
+        {#if held === 0}The main count fills every seat.
         {:else if held >= seats}Each seat gets its own count, with every ballot at full value. A majority of voters can win every seat.
-        {:else}The STV count fills {seats - held} of {seats} seats. A separate count fills the rest, with every ballot at full value.{/if}
+        {:else}The main count fills {word(seats - held)} of {seatsWord(seats)}. A separate count fills the rest, with every ballot at full value.{/if}
       </p>
       {@render law('charter')}
     </li>
@@ -226,7 +227,7 @@
         Every winner needs the support of
         <Scrub value={pc(s.mandate)} kind="percent" label="Share of voters who must support each winner" min={0} max={60} onchange={(v) => set({ mandate: v / 100 })} /> of all voters.
       </p>
-      <p class="help">The tool picks the group of winners that represents the most voters. If no group meets the share, the tool lowers it to the highest share these candidates can meet, and tells you.</p>
+      <p class="help">Ballot Buffet picks the group of winners that represents the most voters. If no group meets the share, Ballot Buffet lowers it to the highest share these candidates can meet and tells you.</p>
     </li>
   {/if}
 </ul>
