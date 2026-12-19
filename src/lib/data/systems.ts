@@ -26,6 +26,7 @@ export interface SystemMeta {
 
 export const SYSTEMS: SystemMeta[] = [
   { id: 'mlb-owners-proposal-2026', label: 'MLB owners’ proposal, Nov. 2026', league: 'mlb', status: 'proposed', file: 'mlb-owners-proposal-2026' },
+  { id: 'mlb-union-counter-2026', label: 'MLB union counter, Nov. 2026', league: 'mlb', status: 'proposed', file: 'mlb-union-counter-2026' },
   { id: 'mlb-cbt-2026', label: 'MLB luxury tax, 2022 to 2026 deal', league: 'mlb', status: 'expired', file: 'mlb-cbt-2026' },
   { id: 'nba-2026-27', label: 'NBA 2026-27', league: 'nba', status: 'current', file: 'nba-2026-27' },
   { id: 'nfl-2026', label: 'NFL 2026', league: 'nfl', status: 'current', file: 'nfl-2026' },

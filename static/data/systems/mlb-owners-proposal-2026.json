@@ -53,7 +53,7 @@
       "kind": "passThrough",
       "params": {
         "title": "Union counter",
-        "note": "The MLBPA proposes keeping the luxury tax system and raising the threshold from $244M to $300M. Model that by editing mlb-cbt-2026.json, threshold to 300000000."
+        "note": "The MLBPA proposes keeping the luxury tax system and raising the threshold from $244M to $300M. Choose the MLB union counter to see it, or compare it with this proposal."
       }
     }
   ],

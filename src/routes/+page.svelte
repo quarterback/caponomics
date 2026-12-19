@@ -19,6 +19,7 @@
   import Stage from '../lib/cap/Stage.svelte'
   import TeamPanel from '../lib/cap/TeamPanel.svelte'
   import TeamTable from '../lib/cap/TeamTable.svelte'
+  import Compare from '../lib/cap/Compare.svelte'
   import type { StageTeam } from '../lib/cap/types'
   import type { MenuItem } from '../lib/ds/types'
   import { loadIdentity, type Identity } from '../lib/ds/identity'
@@ -110,6 +111,8 @@
   const taxText = $derived(summary && summary.inTaxCount ? `${summary.inTaxCount} pay ${moneyWords(summary.totalTax, currency)} in tax.` : '')
 
   /** Starting points shown as chips: the systems for this league, then a way to see them all. */
+  /** Systems written for this league, other than the one on screen, to compare against. */
+  const compareOptions = $derived(SYSTEMS.filter((s) => s.league === leagueId && s.id !== cap.system?.meta.id))
   const chipSystems = $derived(SYSTEMS.filter((s) => s.league === leagueId || s.id === cap.system?.meta.id || s.league === null))
 
   const selectedRow = $derived(summary?.teams.find((t) => t.teamId === cap.selectedTeamId) ?? summary?.teams[0])
@@ -257,6 +260,10 @@
       {/if}
     </section>
 
+    {#if compareOptions.length}
+      <Compare current={summary} currentName={cap.forked ? `${ruleset.name} (edited)` : (cap.system?.meta.label ?? ruleset.name)} {loaded} {currency} options={compareOptions} look={teamLook} />
+    {/if}
+
     <div class="cols">
       <section class="rules" aria-labelledby="rules-h">
         <h2 id="rules-h">Rules</h2>
@@ -341,10 +348,10 @@
 
 <Sheet bind:open={aboutOpen} title="About Cap Buffet">
   <div class="about">
-    <p>Cap Buffet builds salary cap systems from rules and tests them on every team in a league. It shows which teams break the rules and why.</p>
-    <p>Cap Buffet is a calculator. It reports what your rules do. It does not judge them.</p>
-    <p>Payroll figures come from published sources. Each league lists its source and the date the figures were pulled. Leagues without a sourced payroll are marked as estimates.</p>
-    <p>Cap hits come from the payroll data. The tool does not model trades, signing bonuses or buyouts yet.</p>
+    <p>Baseball is shut down over a question this site answers: what would a salary cap actually do?</p>
+    <p>Cap Buffet builds cap systems from rules and runs them against every team’s real payroll. Start with the owners’ proposal: a $258.2 million cap and a $180.2 million floor. Twenty-one of 30 teams break a rule under it. Drag the cap toward the union’s $300 million number and watch teams go legal one by one. The whole fight, on one screen, with real numbers.</p>
+    <p>Or build your own. Test the NBA’s second apron on the NFL. Give baseball a floor and see who has to spend. Twenty leagues, real payrolls, every source named with the date it was pulled. Estimates are marked as estimates.</p>
+    <p>It is a calculator, not a columnist. It shows what your rules do. What to think of them is your job.</p>
     <p class="credit">Type: Unbounded (SIL Open Font License) and PP Neue Montreal Mono by Pangram Pangram. Icons: <a href="https://phosphoricons.com">Phosphor Icons</a> (MIT License).</p>
   </div>
 </Sheet>

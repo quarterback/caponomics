@@ -1,5 +1,7 @@
 <div class="about">
-  <p>Ballot Buffet counts ranked-choice ballots under different counting methods. Two methods that both call themselves single transferable vote can seat different winners. Pick a method and a set of ballots to see who wins.</p>
+  <p>Ranked-choice voting has a secret: there are a dozen ways to count the ballots, and they pick different winners.</p>
+  <p>Ballot Buffet takes one set of ballots and counts it under every method: Portland’s own, the versions used in Cambridge and Australia, the ones textbooks propose. Same ballots, different winners. Step through the count round by round and you see exactly which rule changed the outcome.</p>
+  <p>Count Portland’s real 2024 ballots, or build your own race and count it six ways.</p>
   <h3>Rules</h3>
   <p>The threshold, how a winner’s extra votes move on, who is removed, what a moved ballot is worth, and what happens when candidates run out before seats do. Portland’s 2024 count is one setting of those rules. The other systems change one or two of them.</p>
   <h3>Ballots</h3>

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "mlb-union-counter-2026",
+  "name": "MLB Union Counter (Nov 2026)",
+  "sport": "baseball",
+  "currency": "USD",
+  "seasonYears": [
+    2028
+  ],
+  "asOf": "2026-12-19",
+  "status": "proposed",
+  "sources": [
+    {
+      "label": "ESPN reporting on the owners' Nov 3, 2026 labor proposal and the MLBPA's counter",
+      "url": "https://www.espn.com/mlb/",
+      "retrieved": "2026-12-19",
+      "note": "The MLBPA countered the owners' hard cap by keeping the luxury tax and raising the threshold from $244M to $300M."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "luxuryTax",
+      "params": {
+        "thresholdMode": "fixed",
+        "threshold": 300000000,
+        "brackets": [
+          {
+            "upTo": 20000000,
+            "rate": 20
+          },
+          {
+            "upTo": 40000000,
+            "rate": 32
+          },
+          {
+            "upTo": 60000000,
+            "rate": 62.5
+          },
+          {
+            "upTo": 0,
+            "rate": 80
+          }
+        ],
+        "isRepeater": false
+      }
+    },
+    {
+      "kind": "draftPickPenalty",
+      "params": {
+        "thresholdMode": "fixed",
+        "threshold": 340000000,
+        "effect": "dropSpots",
+        "dropSpots": 10
+      },
+      "note": "Assumption: the counter keeps the 2022 deal's gap, so the draft pick penalty triggers $40M over the threshold ($340M). The reporting does not give this figure."
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "flat",
+        "flat": 780000
+      }
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 25,
+        "max": 26
+      }
+    },
+    {
+      "kind": "passThrough",
+      "params": {
+        "title": "Repeat-taxpayer rates",
+        "note": "First-time rates shown. Second consecutive year: 30/42/75/90. Third or more: 50/62/95/110."
+      }
+    }
+  ],
+  "notes": [
+    "The luxury tax system of the 2022 deal with the MLBPA's $300M threshold. Tax brackets and repeat rates are carried over from the 2022 deal."
+  ]
+}

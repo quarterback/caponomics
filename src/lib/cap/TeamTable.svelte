@@ -11,6 +11,11 @@
   import { ruleText, ruleTitle } from './sentences'
   import TeamTile from '../ds/TeamTile.svelte'
   import FormulaCard from '../ds/FormulaCard.svelte'
+  import { flip } from 'svelte/animate'
+
+  /** Rows slide to their new place when a rule change re-sorts them; nothing moves with reduced motion on. */
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  const move = { duration: still ? 0 : 200 }
 
   let {
     rows,
@@ -110,7 +115,7 @@
     </thead>
     <tbody>
       {#each sorted as { r, s, id } (r.teamId)}
-        <tr class:sel={r.teamId === selected}>
+        <tr class:sel={r.teamId === selected} animate:flip={move}>
           <th scope="row">
             <button type="button" class="team" onclick={() => onselect(r.teamId)}>
               <TeamTile code={r.teamId} color={id.color} logo={id.logo} size="sm" /><span>{r.teamName}</span>
@@ -212,7 +217,7 @@
   .team span:last-child { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   tr.sel th, tr.sel td { background: var(--surface); }
   .r { text-align: right; }
-  .state { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .state { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; transition: color 0.2s ease-out; }
   .sq { width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
   .t-cap { color: var(--cap); font-weight: 600; }
   .t-floor { color: var(--floor); font-weight: 600; }
@@ -220,7 +225,7 @@
   .t-bad { color: var(--cap); }
   .barcol { width: 22%; min-width: 140px; }
   .bar { position: relative; display: block; height: 10px; background: var(--surface); border-radius: 2px; }
-  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--control); }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--control); transition: width 0.2s ease-out, background-color 0.2s ease-out; }
   .fill.t-cap, .fill.t-bad { background: var(--cap); }
   .fill.t-floor { background: var(--floor); }
   .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; }
