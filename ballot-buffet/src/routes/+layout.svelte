@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../lib/ds/tokens.css'
+  import '../lib/theme.css'
   import type { Snippet } from 'svelte'
 
   let { children }: { children: Snippet } = $props()

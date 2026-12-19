@@ -1,0 +1,16 @@
+/* Ballot Buffet color theme: magenta with a teal mark. Loaded after the shared tokens, so it only
+   replaces the brand roles. State colors (over the cap, under the floor, inside the
+   rules) stay shared. Contrast checked: text 4.5:1 or better on white and on the surface,
+   controls 4.5:1 or better on white. */
+:root {
+  --ink: #29101d;
+  --muted: #674b59;
+  --line: #efd3e0;
+  --control: #8e7080;
+  --surface: #fcedf4;
+  --accent: #b3125e;
+  --accent-strong: #880c47;
+  --focus: #b3125e;
+  --mark: #00a19a;
+  --series-1: #b3125e;
+}

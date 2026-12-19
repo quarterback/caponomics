@@ -1,0 +1,16 @@
+/* Cap Buffet color theme: violet with a mustard mark. Loaded after the shared tokens, so it only
+   replaces the brand roles. State colors (over the cap, under the floor, inside the
+   rules) stay shared. Contrast checked: text 4.5:1 or better on white and on the surface,
+   controls 4.5:1 or better on white. */
+:root {
+  --ink: #1c1030;
+  --muted: #55496a;
+  --line: #ddd4ec;
+  --control: #7a6e8f;
+  --surface: #f4f0fb;
+  --accent: #5b21b6;
+  --accent-strong: #43158a;
+  --focus: #5b21b6;
+  --mark: #f5b301;
+  --series-1: #5b21b6;
+}
