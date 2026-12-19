@@ -14,7 +14,7 @@ export const amnesty: CapModuleDef = {
   blurb: 'Each team drops a set number of its largest salaries from the cap. It still pays those players.',
   paramSchema: [
     { key: 'count', label: 'Amnesties per team', type: 'number', default: 1, min: 0, max: 10 },
-    { key: 'label', label: 'Label', type: 'text', default: 'Amnesty', placeholder: 'e.g. Amnesty' },
+    { key: 'label', label: 'Label', type: 'text', default: 'Amnesty', placeholder: 'For example, Amnesty' },
   ],
   defaultParams: { count: 1, label: 'Amnesty' },
   contributes(p, ctx) {

@@ -21,7 +21,7 @@ export const CATEGORY_LABEL: Record<ExpansionCategory, string> = {
   exemption: 'Exemptions',
   exposure: 'Exposure',
   selection: 'Selection',
-  rounds: 'Rounds & order',
+  rounds: 'Rounds and order',
   financial: 'Money',
   special: 'Special mechanics',
 }
@@ -59,7 +59,7 @@ function statList(model: ExpansionModel, existingTeams: number | null): ModelSta
   stats.push({ label: 'Rounds', value: String(roundCount) })
 
   const loss = findParams(model, 'lossLimit')
-  if (loss) stats.push({ label: 'Max lost per team', value: String(num(loss, 'maxLost', 0)) })
+  if (loss) stats.push({ label: 'Most players lost per team', value: String(num(loss, 'maxLost', 0)) })
 
   // Roster targets state the selection count outright; only fall back to
   // quota/loss-limit arithmetic when the model has no explicit target.

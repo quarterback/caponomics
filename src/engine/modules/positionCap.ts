@@ -8,13 +8,13 @@ import { num, str } from '../params'
  *  player's `pos`. */
 export const positionCap: CapModuleDef = {
   kind: 'positionCap',
-  label: 'Position Cap',
+  label: 'Position cap',
   category: 'roster',
   phase: 'validate',
   blurb: 'Limits what a team can spend on one group of positions, such as pitchers or quarterbacks.',
   paramSchema: [
-    { key: 'label', label: 'Label', type: 'text', default: 'Position cap', placeholder: 'e.g. Pitching cap' },
-    { key: 'positions', label: 'Positions', type: 'text', default: 'SP,RP', placeholder: 'SP,RP  or  QB' },
+    { key: 'label', label: 'Label', type: 'text', default: 'Position cap', placeholder: 'For example, Pitching cap' },
+    { key: 'positions', label: 'Positions', type: 'text', default: 'SP,RP', placeholder: 'For example, SP, RP or QB' },
     {
       key: 'mode',
       label: 'Based on',
@@ -25,8 +25,8 @@ export const positionCap: CapModuleDef = {
       ],
       default: 'percentOfCap',
     },
-    { key: 'percent', label: 'Max % of cap', type: 'percent', default: 40, min: 0, max: 100 },
-    { key: 'value', label: 'Max amount', type: 'money', default: 50_000_000, min: 0 },
+    { key: 'percent', label: 'Most a player can earn (% of cap)', type: 'percent', default: 40, min: 0, max: 100 },
+    { key: 'value', label: 'Maximum amount', type: 'money', default: 50_000_000, min: 0 },
   ],
   defaultParams: { label: 'Position cap', positions: 'SP,RP', mode: 'percentOfCap', percent: 40, value: 50_000_000 },
   validate(p, ctx) {

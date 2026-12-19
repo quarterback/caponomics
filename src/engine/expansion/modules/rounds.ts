@@ -12,11 +12,11 @@ export const rounds: ExpansionModuleDef = {
     { key: 'count', label: 'Rounds', type: 'number', default: 1, min: 1 },
     {
       key: 'reProtect',
-      label: 'Extra protections per round (0 = off)',
+      label: 'Extra protections per round',
       type: 'number',
       default: 0,
       min: 0,
-      help: 'In the 1997 MLB draft, each team protected 3 more players after every round.',
+      help: 'In the 1997 MLB draft, each team protected three more players after every round. Use 0 to turn it off.',
     },
     {
       key: 'order',
@@ -54,7 +54,7 @@ export const rounds: ExpansionModuleDef = {
  *  Toronto and Portland drew from one shared unprotected pool, alternating). */
 export const multiTeamFormat: ExpansionModuleDef = {
   kind: 'multiTeamFormat',
-  label: 'Multi-Team Format',
+  label: 'Multi-team format',
   category: 'rounds',
   blurb: 'When two or more teams join at once, they share one pool or hold separate drafts.',
   paramSchema: [

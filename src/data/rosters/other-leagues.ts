@@ -18,7 +18,7 @@ const cflTeams = (
 
 export const cflLeague = buildLeague({
   id: 'cfl-league',
-  name: 'CFL — 9 teams',
+  name: 'CFL, 9 teams',
   sport: 'football',
   currency: 'CAD',
   year: 2026,
@@ -47,7 +47,7 @@ const aleagueTeams = (
 
 export const aLeague = buildLeague({
   id: 'aleague-au',
-  name: 'A-League (Australia) — 13 clubs',
+  name: 'A-League (Australia), 13 clubs',
   sport: 'soccer',
   currency: 'AUD',
   year: 2026,
@@ -73,7 +73,7 @@ const iplTeams = (
 
 export const iplLeague = buildLeague({
   id: 'ipl-league',
-  name: 'IPL cricket — 10 teams',
+  name: 'IPL cricket, 10 teams',
   sport: 'cricket',
   currency: 'INR',
   year: 2026,
@@ -99,7 +99,7 @@ const kboTeams = (
 
 export const kboLeague = buildLeague({
   id: 'kbo-league',
-  name: 'KBO baseball — 10 teams',
+  name: 'KBO baseball, 10 teams',
   sport: 'baseball',
   currency: 'KRW',
   year: 2026,
@@ -126,7 +126,7 @@ const npbTeams = (
 
 export const npbLeague = buildLeague({
   id: 'npb-league',
-  name: 'NPB baseball — 12 teams',
+  name: 'NPB baseball, 12 teams',
   sport: 'baseball',
   currency: 'JPY',
   year: 2026,

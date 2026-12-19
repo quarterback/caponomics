@@ -2,7 +2,7 @@
   import type { Currency } from '../../engine/format'
   import type { TeamRow } from '../../engine/summary'
   import type { Player } from '../../engine/types'
-  import { moneyShort, moneyWords } from '../format'
+  import { count, moneyShort, moneyWords } from '../format'
   import type { ChartLine } from './lines'
   import { ruleTitle } from './sentences'
 
@@ -56,7 +56,7 @@
   {#if row.legal}
     <p class="verdict ok">Inside the rules.</p>
   {:else}
-    <p class="verdict bad">Breaks {errors.length === 1 ? 'one rule' : `${errors.length} rules`}.</p>
+    <p class="verdict bad">Breaks {errors.length === 1 ? 'one rule' : `${count(errors.length)} rules`}.</p>
   {/if}
   {#if errors.length || notes.length || row.report.penalties.length}
     <ul class="reasons">

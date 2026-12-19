@@ -8,7 +8,7 @@ import { ASSET_PENALTY_EFFECTS } from '../../data/enums'
  *  trigger is met it surfaces an asset penalty, not illegality. */
 export const draftPickPenalty: CapModuleDef = {
   kind: 'draftPickPenalty',
-  label: 'Draft Pick Penalty',
+  label: 'Draft pick penalty',
   category: 'penalty',
   phase: 'validate',
   blurb: 'A team over a set spending line has a first-round pick frozen, moved down or forfeited.',

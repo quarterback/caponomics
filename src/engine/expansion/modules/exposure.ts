@@ -6,7 +6,7 @@ import type { ExpansionModuleDef } from '../types'
  *  under-contract tests, plus a goalie; NBA: at least 1; NFL: list 5). */
 export const exposureMinimums: ExpansionModuleDef = {
   kind: 'exposureMinimums',
-  label: 'Exposure Minimums',
+  label: 'Exposure minimums',
   category: 'exposure',
   blurb: 'Each existing team must expose a set number of players who meet eligibility tests.',
   paramSchema: [
@@ -27,13 +27,13 @@ export const exposureMinimums: ExpansionModuleDef = {
     { key: 'underContract', label: 'Must be under contract next season', type: 'boolean', default: true },
     {
       key: 'minGames',
-      label: 'Min games last season (0 = off)',
+      label: 'Fewest games played last season',
       type: 'number',
       default: 40,
       min: 0,
-      help: 'This test stops teams from exposing only players who rarely play.',
+      help: 'This test stops teams from exposing only players who rarely play. Use 0 to turn it off.',
     },
-    { key: 'minGamesTwoSeasons', label: 'Or min games over two seasons (0 = off)', type: 'number', default: 70, min: 0 },
+    { key: 'minGamesTwoSeasons', label: 'Or fewest games over two seasons', type: 'number', default: 70, min: 0, help: 'Use 0 to turn it off.' },
   ],
   defaultParams: {
     quotas: [
@@ -63,11 +63,11 @@ export const exposureMinimums: ExpansionModuleDef = {
  *  stuff into its exposure list (so the pool isn't all poison pills). */
 export const expensiveListingCap: ExpansionModuleDef = {
   kind: 'expensiveListingCap',
-  label: 'Expensive-Contract Limit',
+  label: 'Expensive-contract limit',
   category: 'exposure',
   blurb: 'Limits how many high-salary players a team may expose.',
   paramSchema: [
-    { key: 'maxCount', label: 'Max expensive players exposed', type: 'number', default: 2, min: 0 },
+    { key: 'maxCount', label: 'Most expensive players exposed', type: 'number', default: 2, min: 0 },
     { key: 'raisePct', label: 'Raise threshold', type: 'percent', default: 75, min: 0, max: 300 },
   ],
   defaultParams: { maxCount: 2, raisePct: 75 },

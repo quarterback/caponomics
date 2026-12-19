@@ -7,7 +7,7 @@ import { FLOOR_PENALTIES } from '../../data/enums'
  *  default; can be advisory). */
 export const salaryFloor: CapModuleDef = {
   kind: 'salaryFloor',
-  label: 'Salary Floor',
+  label: 'Salary floor',
   category: 'floor',
   phase: 'validate',
   blurb: 'The least a team must spend on salary. You choose what happens to a team that spends less.',
@@ -33,7 +33,7 @@ export const salaryFloor: CapModuleDef = {
     },
     {
       key: 'hardFloor',
-      label: 'Below floor is illegal',
+      label: 'A team below the floor breaks the rules',
       type: 'boolean',
       default: false,
     },

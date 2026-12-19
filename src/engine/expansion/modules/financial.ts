@@ -6,7 +6,7 @@ import type { ExpansionModuleDef } from '../types'
  *  cap; NFL 2002: claim 30 players OR $27.2M in contracts). */
 export const financialWindow: ExpansionModuleDef = {
   kind: 'financialWindow',
-  label: 'Financial Window',
+  label: 'Financial window',
   category: 'financial',
   blurb: 'Sets the least salary the new team must take on, and the most it may take on.',
   paramSchema: [
@@ -41,7 +41,7 @@ export const financialWindow: ExpansionModuleDef = {
 /** Payment to the team that loses a player (MLS: $50k in allocation money). */
 export const compensation: ExpansionModuleDef = {
   kind: 'compensation',
-  label: 'Loss Compensation',
+  label: 'Loss compensation',
   category: 'financial',
   blurb: 'Sets what a team receives when it loses a player.',
   paramSchema: [
@@ -60,7 +60,7 @@ export const compensation: ExpansionModuleDef = {
  *  in year two). Bridges to the cap tab — the ramp is a cap-system fact. */
 export const expansionCapRamp: ExpansionModuleDef = {
   kind: 'expansionCapRamp',
-  label: 'Expansion Cap Ramp',
+  label: 'Expansion cap ramp',
   category: 'financial',
   blurb: 'The new team has a lower salary cap in its first two seasons.',
   paramSchema: [

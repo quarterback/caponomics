@@ -4,7 +4,7 @@ import { num } from '../params'
 /** Defines where money comes from: a revenue pool and the players' share of it. */
 export const revenuePool: CapModuleDef = {
   kind: 'revenuePool',
-  label: 'Revenue Pool',
+  label: 'Revenue pool',
   category: 'revenue',
   phase: 'environment',
   blurb:

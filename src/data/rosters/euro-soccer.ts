@@ -14,7 +14,7 @@ function league(id: string, name: string, currency: 'GBP' | 'EUR', seedBase: num
   })
 }
 
-export const eplLeague = league('epl-league', 'Premier League — 20 clubs', 'GBP', 3100, [
+export const eplLeague = league('epl-league', 'Premier League, 20 clubs', 'GBP', 3100, [
   ['MCI', 'Manchester City', 400_000_000],
   ['MUN', 'Manchester United', 300_000_000],
   ['CHE', 'Chelsea', 320_000_000],
@@ -37,7 +37,7 @@ export const eplLeague = league('epl-league', 'Premier League — 20 clubs', 'GB
   ['SUN', 'Sunderland', 80_000_000],
 ])
 
-export const laLigaLeague = league('laliga-league', 'La Liga — 20 clubs', 'EUR', 3300, [
+export const laLigaLeague = league('laliga-league', 'La Liga, 20 clubs', 'EUR', 3300, [
   ['RMA', 'Real Madrid', 400_000_000],
   ['BAR', 'Barcelona', 360_000_000],
   ['ATM', 'Atlético Madrid', 250_000_000],
@@ -60,7 +60,7 @@ export const laLigaLeague = league('laliga-league', 'La Liga — 20 clubs', 'EUR
   ['ELC', 'Elche', 46_000_000],
 ])
 
-export const serieALeague = league('seriea-league', 'Serie A — 20 clubs', 'EUR', 3500, [
+export const serieALeague = league('seriea-league', 'Serie A, 20 clubs', 'EUR', 3500, [
   ['JUV', 'Juventus', 200_000_000],
   ['INT', 'Inter Milan', 185_000_000],
   ['MIL', 'AC Milan', 175_000_000],
@@ -83,7 +83,7 @@ export const serieALeague = league('seriea-league', 'Serie A — 20 clubs', 'EUR
   ['SAS', 'Sassuolo', 58_000_000],
 ])
 
-export const bundesligaLeague = league('bundesliga-league', 'Bundesliga — 18 clubs', 'EUR', 3700, [
+export const bundesligaLeague = league('bundesliga-league', 'Bundesliga, 18 clubs', 'EUR', 3700, [
   ['BAY', 'Bayern Munich', 320_000_000],
   ['DOR', 'Borussia Dortmund', 200_000_000],
   ['RBL', 'RB Leipzig', 180_000_000],
@@ -104,7 +104,7 @@ export const bundesligaLeague = league('bundesliga-league', 'Bundesliga — 18 c
   ['STP', 'St. Pauli', 44_000_000],
 ])
 
-export const ligue1League = league('ligue1-league', 'Ligue 1 — 18 clubs', 'EUR', 3900, [
+export const ligue1League = league('ligue1-league', 'Ligue 1, 18 clubs', 'EUR', 3900, [
   ['PSG', 'Paris Saint-Germain', 400_000_000],
   ['MAR', 'Marseille', 150_000_000],
   ['MON', 'Monaco', 140_000_000],

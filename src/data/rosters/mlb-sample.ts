@@ -36,7 +36,7 @@ const generatedTeams = (
 // Illustrative salaries (not official). It's a calculator, not a prescription.
 export const mlbSample = buildLeague({
   id: 'mlb-sample',
-  name: 'MLB — all 30 teams',
+  name: 'MLB, all 30 teams',
   sport: 'baseball',
   year: 2026,
   teams: [

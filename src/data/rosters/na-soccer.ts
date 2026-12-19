@@ -40,7 +40,7 @@ const mlsTeams = (
 
 export const mlsLeague = buildLeague({
   id: 'mls-league',
-  name: 'MLS — 30 teams',
+  name: 'MLS, 30 teams',
   sport: 'soccer',
   currency: 'USD',
   year: 2026,
@@ -69,7 +69,7 @@ const nwslTeams = (
 
 export const nwslLeague = buildLeague({
   id: 'nwsl-league',
-  name: 'NWSL — 14 teams',
+  name: 'NWSL, 14 teams',
   sport: 'soccer',
   currency: 'USD',
   year: 2026,

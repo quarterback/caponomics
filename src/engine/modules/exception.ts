@@ -9,12 +9,12 @@ import { num, str } from '../params'
  *  is correct: soft caps already let you exceed.) */
 export const exception: CapModuleDef = {
   kind: 'exception',
-  label: 'Over-Cap Exception',
+  label: 'Over-cap exception',
   category: 'exception',
   phase: 'environment',
   blurb: 'Lets each team exceed a hard cap by a set amount. The NBA’s Bird rights and mid-level exception work this way.',
   paramSchema: [
-    { key: 'label', label: 'Label', type: 'text', default: 'Exception', placeholder: 'e.g. Bird rights' },
+    { key: 'label', label: 'Label', type: 'text', default: 'Exception', placeholder: 'For example, Bird rights' },
     {
       key: 'mode',
       label: 'Based on',

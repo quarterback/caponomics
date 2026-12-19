@@ -38,7 +38,7 @@ const generatedTeams = (
 // not max-contract violations. Illustrative figures.
 export const nbaSample = buildLeague({
   id: 'nba-sample',
-  name: 'NBA — all 30 teams',
+  name: 'NBA, all 30 teams',
   sport: 'basketball',
   year: 2026,
   teams: [

@@ -20,7 +20,7 @@ export function slotTotal(slots: Slot[]): number {
  *  "choose scheme A or B" variant. */
 export const protectionScheme: ExpansionModuleDef = {
   kind: 'protectionScheme',
-  label: 'Protection Scheme',
+  label: 'Protection scheme',
   category: 'protection',
   blurb: 'Sets how many players each existing team protects: a flat count, slots by position, or a choice of two schemes.',
   paramSchema: [
@@ -99,7 +99,7 @@ export const protectionScheme: ExpansionModuleDef = {
  *  unless the player agrees to waive). */
 export const mustProtect: ExpansionModuleDef = {
   kind: 'mustProtect',
-  label: 'Must-Protect Clauses',
+  label: 'Must-protect clauses',
   category: 'protection',
   blurb: 'A team must protect players who have a set contract clause, such as a no-movement clause.',
   paramSchema: [

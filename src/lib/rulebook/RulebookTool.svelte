@@ -177,7 +177,7 @@
       <h1 id="ctx-h">{model.name}</h1>
       <div class="pickers">
         <div>
-          <label class="label" for="rb-preset">Start from</label>
+          <label class="label" for="rb-preset">Starting point</label>
           <select id="rb-preset" class="select" value={preset} onchange={(e) => choosePreset(e.currentTarget.value)}>
             {#if !adapter.presets.some((p) => p.id === preset)}<option value="">A shared {adapter.noun}</option>{/if}
             {#each adapter.presets as p (p.id)}<option value={p.id}>{p.name}</option>{/each}
@@ -264,7 +264,7 @@
         <div class="cmp">
           <label class="label" for="rb-cmp">Compare with</label>
           <select id="rb-cmp" class="select" bind:value={compareId}>
-            <option value="">Nothing</option>
+            <option value="">No comparison</option>
             {#each adapter.presets.filter((p) => p.modules.length) as p (p.id)}<option value={p.id}>{p.name}</option>{/each}
           </select>
         </div>
@@ -295,7 +295,7 @@
   <label class="label" for="rb-imp">Paste the contents of a saved {adapter.noun} file</label>
   <textarea id="rb-imp" class="input ta" bind:value={importText} rows="8"></textarea>
   {#if importError}<p class="err">{importError}</p>{/if}
-  <button type="button" class="btn btn--primary" onclick={doImport}>Open it</button>
+  <button type="button" class="btn btn--primary" onclick={doImport}>Open this {adapter.noun}</button>
 </Sheet>
 
 <style>

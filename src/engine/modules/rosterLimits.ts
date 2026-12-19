@@ -4,13 +4,13 @@ import { num } from '../params'
 /** Roster-size bounds. Outside [min, max] → illegal. */
 export const rosterLimits: CapModuleDef = {
   kind: 'rosterLimits',
-  label: 'Roster Limits',
+  label: 'Roster limits',
   category: 'roster',
   phase: 'validate',
   blurb: 'Sets the fewest and most players a team can have on its roster.',
   paramSchema: [
-    { key: 'min', label: 'Min players', type: 'number', default: 0, min: 0 },
-    { key: 'max', label: 'Max players', type: 'number', default: 15, min: 0 },
+    { key: 'min', label: 'Fewest players', type: 'number', default: 0, min: 0 },
+    { key: 'max', label: 'Most players', type: 'number', default: 15, min: 0 },
   ],
   defaultParams: { min: 0, max: 15 },
   validate(p, ctx) {

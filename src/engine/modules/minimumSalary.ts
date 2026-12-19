@@ -6,7 +6,7 @@ import type { Reason } from '../types'
 /** No contract may pay below a minimum — flat, or a step function of service. */
 export const minimumSalary: CapModuleDef = {
   kind: 'minimumSalary',
-  label: 'Minimum Salary',
+  label: 'Minimum salary',
   category: 'contract',
   phase: 'validate',
   blurb: 'The least a contract can pay. Use one minimum for all players, or raise it with years of service.',
@@ -27,7 +27,7 @@ export const minimumSalary: CapModuleDef = {
       label: 'Minimum by years of service',
       type: 'bracketList',
       itemSchema: [
-        { key: 'minService', label: 'Min years of service', type: 'number', default: 0, min: 0 },
+        { key: 'minService', label: 'Fewest years of service', type: 'number', default: 0, min: 0 },
         { key: 'amount', label: 'Minimum', type: 'money', default: 780_000, min: 0 },
       ],
       default: [

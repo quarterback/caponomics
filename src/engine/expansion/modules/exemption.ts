@@ -5,11 +5,11 @@ import type { ExpansionModuleDef } from '../types'
  *  fewer than 3 accrued seasons). They can't be picked and don't need slots. */
 export const youngPlayerExemption: ExpansionModuleDef = {
   kind: 'youngPlayerExemption',
-  label: 'Young-Player Exemption',
+  label: 'Young-player exemption',
   category: 'exemption',
   blurb: 'Players with few pro seasons are exempt. They cannot be selected and use no protection slot.',
   paramSchema: [
-    { key: 'maxYears', label: 'Max pro seasons to qualify', type: 'number', default: 2, min: 0 },
+    { key: 'maxYears', label: 'Most pro seasons to qualify', type: 'number', default: 2, min: 0 },
     { key: 'unsignedPicks', label: 'Unsigned picks exempt', type: 'boolean', default: true },
   ],
   defaultParams: { maxYears: 2, unsignedPicks: true },
@@ -26,7 +26,7 @@ export const youngPlayerExemption: ExpansionModuleDef = {
  *  young Homegrown players don't count against the protection list). */
 export const autoProtect: ExpansionModuleDef = {
   kind: 'autoProtect',
-  label: 'Auto-Protected Class',
+  label: 'Auto-protected class',
   category: 'exemption',
   blurb: 'A group of players you describe is protected automatically.',
   paramSchema: [
@@ -35,7 +35,7 @@ export const autoProtect: ExpansionModuleDef = {
       label: 'Who qualifies',
       type: 'text',
       default: 'Homegrown players aged 25 or younger',
-      placeholder: 'e.g. academy graduates, designated youth players…',
+      placeholder: 'For example, academy graduates, designated youth players…',
     },
     { key: 'consumesSlot', label: 'Uses a protection slot', type: 'boolean', default: false },
   ],
@@ -52,7 +52,7 @@ export const autoProtect: ExpansionModuleDef = {
  *  potentially career-threatening injury, league approval required). */
 export const injuryExemption: ExpansionModuleDef = {
   kind: 'injuryExemption',
-  label: 'Injury Exemption',
+  label: 'Injury exemption',
   category: 'exemption',
   blurb: 'A player with a long-term injury may be exempt from exposure.',
   paramSchema: [

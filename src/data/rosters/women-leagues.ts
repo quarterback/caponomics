@@ -22,7 +22,7 @@ const wnbaTeams = (
 
 export const wnbaLeague = buildLeague({
   id: 'wnba-league',
-  name: 'WNBA — 13 teams',
+  name: 'WNBA, 13 teams',
   sport: 'basketball',
   currency: 'USD',
   year: 2026,
@@ -45,7 +45,7 @@ const pwhlTeams = (
 
 export const pwhlLeague = buildLeague({
   id: 'pwhl-league',
-  name: 'PWHL — 8 teams',
+  name: 'PWHL, 8 teams',
   sport: 'hockey',
   currency: 'USD',
   year: 2026,

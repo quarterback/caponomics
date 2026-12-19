@@ -6,7 +6,7 @@ import { num, str } from '../params'
  *  `shareDivided` → capValue = players' share / number of teams (needs revenuePool) */
 export const capFormula: CapModuleDef = {
   kind: 'capFormula',
-  label: 'Cap Formula',
+  label: 'Cap formula',
   category: 'cap',
   phase: 'environment',
   blurb: 'Sets the season’s cap. Use a fixed amount, or divide the players’ share of revenue evenly among the teams.',

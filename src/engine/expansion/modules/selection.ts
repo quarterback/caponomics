@@ -5,7 +5,7 @@ import type { ExpansionModuleDef } from '../types'
  *  exactly 1; NBA/MLS: at most 1). */
 export const selectionQuota: ExpansionModuleDef = {
   kind: 'selectionQuota',
-  label: 'Selection Quota',
+  label: 'Selection quota',
   category: 'selection',
   blurb: 'Sets how many players each new team selects from each existing team.',
   paramSchema: [
@@ -42,11 +42,11 @@ export const selectionQuota: ExpansionModuleDef = {
  *  MLS: a team leaves the pool the moment it loses one). */
 export const lossLimit: ExpansionModuleDef = {
   kind: 'lossLimit',
-  label: 'Loss Limit',
+  label: 'Loss limit',
   category: 'selection',
   blurb: 'Limits how many players one existing team can lose in the whole draft.',
   paramSchema: [
-    { key: 'maxLost', label: 'Max players lost per team', type: 'number', default: 2, min: 0 },
+    { key: 'maxLost', label: 'Most players lost per team', type: 'number', default: 2, min: 0 },
     {
       key: 'elimination',
       label: 'Team exits after one loss',
@@ -67,7 +67,7 @@ export const lossLimit: ExpansionModuleDef = {
 /** NFL 2002 pull-backs: losing a player buys you extra mid-draft protection. */
 export const pullback: ExpansionModuleDef = {
   kind: 'pullback',
-  label: 'Pull-Back Rights',
+  label: 'Pull-back rights',
   category: 'selection',
   blurb: 'A team that loses a player may take other players off its exposure list.',
   paramSchema: [
@@ -88,23 +88,23 @@ export const pullback: ExpansionModuleDef = {
  *  landing 14 F / 9 D / 3 G with 20+ under contract; NBA: between 14 and 29). */
 export const rosterTargets: ExpansionModuleDef = {
   kind: 'rosterTargets',
-  label: 'Expansion Roster Targets',
+  label: 'Expansion roster targets',
   category: 'selection',
   blurb: 'Sets how many players the new team drafts and how many at each position.',
   paramSchema: [
-    { key: 'minSize', label: 'Min total selections', type: 'number', default: 14, min: 0 },
-    { key: 'maxSize', label: 'Max total selections', type: 'number', default: 30, min: 0 },
+    { key: 'minSize', label: 'Fewest total selections', type: 'number', default: 14, min: 0 },
+    { key: 'maxSize', label: 'Most total selections', type: 'number', default: 30, min: 0 },
     {
       key: 'positionalMins',
       label: 'Positional minimums',
       type: 'bracketList',
       itemSchema: [
         { key: 'pos', label: 'Position', type: 'text', default: 'F' },
-        { key: 'count', label: 'Min', type: 'number', default: 1, min: 0 },
+        { key: 'count', label: 'Minimum', type: 'number', default: 1, min: 0 },
       ],
       default: [],
     },
-    { key: 'minUnderContract', label: 'Min under contract (0 = off)', type: 'number', default: 0, min: 0 },
+    { key: 'minUnderContract', label: 'Fewest players under contract', type: 'number', default: 0, min: 0, help: 'Use 0 to turn it off.' },
   ],
   defaultParams: { minSize: 14, maxSize: 30, positionalMins: [], minUnderContract: 0 },
   describe(p) {
@@ -127,25 +127,27 @@ export const rosterTargets: ExpansionModuleDef = {
  *  players; NBA: a drafted pending RFA instantly becomes a UFA). */
 export const specialStatusRules: ExpansionModuleDef = {
   kind: 'specialStatusRules',
-  label: 'Special-Status Rules',
+  label: 'Special-status rules',
   category: 'selection',
   blurb: 'Limits and changes tied to contract status, such as pending free agents.',
   paramSchema: [
-    { key: 'maxSpecial', label: 'Max picks of that status (0 = off)', type: 'number', default: 1, min: 0 },
+    { key: 'maxSpecial', label: 'Most picks with that status', type: 'number', default: 1, min: 0, help: 'Use 0 to turn it off.' },
     { key: 'cappedStatus', label: 'Limited status', type: 'text', default: 'pending unrestricted free agent' },
     {
       key: 'offLimits',
-      label: 'Off-limits players (blank = none)',
+      label: 'Players who can\'t be selected',
+      help: 'Leave blank if every player can be selected.',
       type: 'text',
       default: '',
-      placeholder: 'e.g. players on a Core contract for 2 or more seasons',
+      placeholder: 'For example, players on a Core contract for 2 or more seasons',
     },
     {
       key: 'conversion',
-      label: 'Status change on selection (blank = none)',
+      label: 'Status change on selection',
+      help: 'Leave blank if a player keeps the same status.',
       type: 'text',
       default: '',
-      placeholder: 'e.g. a pending restricted free agent becomes unrestricted',
+      placeholder: 'For example, a pending restricted free agent becomes unrestricted',
     },
   ],
   defaultParams: { maxSpecial: 1, cappedStatus: 'pending unrestricted free agent', offLimits: '', conversion: '' },

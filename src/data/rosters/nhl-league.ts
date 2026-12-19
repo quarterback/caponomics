@@ -42,7 +42,7 @@ const teams = (
 
 export const nhlLeague = buildLeague({
   id: 'nhl-league',
-  name: 'NHL — all 32 teams',
+  name: 'NHL, all 32 teams',
   sport: 'hockey',
   year: 2026,
   teams,

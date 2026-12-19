@@ -8,7 +8,7 @@ import { num, str, bool } from '../params'
  *  cap, or not? */
 export const deadMoney: CapModuleDef = {
   kind: 'deadMoney',
-  label: 'Dead Money',
+  label: 'Dead money',
   category: 'contract',
   phase: 'charge',
   blurb: 'Adds dead money to each team: pay still owed to departed players. You choose if it counts against the cap.',

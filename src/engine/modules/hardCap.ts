@@ -6,10 +6,10 @@ import { num, str } from '../params'
  *  value itself, or a multiple of the cap value. */
 export const hardCap: CapModuleDef = {
   kind: 'hardCap',
-  label: 'Hard Cap',
+  label: 'Hard cap',
   category: 'cap',
   phase: 'validate',
-  blurb: 'A fixed ceiling on team salary. A team over the ceiling is illegal.',
+  blurb: 'A fixed ceiling on team salary. A team over it breaks the rules.',
   paramSchema: [
     {
       key: 'source',

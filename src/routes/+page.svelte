@@ -105,7 +105,7 @@
     const src = loaded.doc.sources[0]
     const when = apDate(loaded.doc.asOf)
     if (loaded.dataStatus === 'estimated')
-      return `Payrolls for ${loaded.meta.label} aren’t sourced yet. Every team is shown at the league minimum salary times a full roster, so the chart shows the rules, not real spending.`
+      return `Payrolls for ${loaded.meta.label} aren’t sourced yet. Every team is shown at the league minimum salary times a full roster, so the chart shows how the rules work on placeholder payrolls.`
     const firm = loaded.dataStatus === 'verified' ? '' : ' Some figures are carried forward from an earlier season.'
     return `${loaded.meta.label} payrolls${src ? ` from ${src.label.replace(/\s*\(.*\)$/, '')}` : ''}${when ? `, as of ${when}` : ''}.${firm}`
   })
@@ -178,13 +178,13 @@
       <h1 id="ctx-h">{ruleset.name}</h1>
       <div class="pickers">
         <div>
-          <label class="label" for="pick-sys">Start from</label>
+          <label class="label" for="pick-sys">Cap system</label>
           <select id="pick-sys" class="select" value={cap.system?.meta.id} onchange={(e) => cap.chooseSystem(e.currentTarget.value)}>
             {#each SYSTEMS as s (s.id)}<option value={s.id}>{s.label}</option>{/each}
           </select>
         </div>
         <div>
-          <label class="label" for="pick-league">Test it on</label>
+          <label class="label" for="pick-league">League</label>
           <select id="pick-league" class="select" value={loaded.meta.id} onchange={(e) => cap.chooseLeague(e.currentTarget.value)}>
             {#each LEAGUE_GROUPS as g (g)}
               <optgroup label={g}>
@@ -277,7 +277,7 @@
 </Sheet>
 
 <Sheet bind:open={currencyOpen} title="Change currency">
-  <label class="label" for="cur">Show money in</label>
+  <label class="label" for="cur">Currency</label>
   <select id="cur" class="select" value={currency} onchange={(e) => cap.setCurrency(e.currentTarget.value as Currency)}>
     {#each CURRENCY_LIST as c (c)}<option value={c}>{c}</option>{/each}
   </select>
@@ -287,7 +287,7 @@
 <Sheet bind:open={aboutOpen} title="About Cap Buffet">
   <div class="about">
     <p>Cap Buffet builds a salary cap system out of rules and runs it against every team in a league. It shows which teams are over a cap, under a floor or paying tax, and why.</p>
-    <p>It’s a calculator. It reports what a set of rules does and doesn’t judge whether the rules are good.</p>
+    <p>It reports what a set of rules does and takes no side on whether the rules are good.</p>
     <p>Payrolls come from published sources, named under the league picker with the date they were pulled. Leagues without a sourced payroll yet are marked as estimates.</p>
     <p>Cap hits come straight from the payroll data. Transactions such as trades, signing bonuses and buyouts aren’t modeled yet.</p>
   </div>

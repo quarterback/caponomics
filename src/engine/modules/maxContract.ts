@@ -8,7 +8,7 @@ import type { Reason } from '../types'
  *  are exempt. Violations are illegal. */
 export const maxContract: CapModuleDef = {
   kind: 'maxContract',
-  label: 'Max Contract',
+  label: 'Maximum contract',
   category: 'contract',
   phase: 'validate',
   blurb: 'Limits each player’s salary to a percent of the cap, set by years of service. Players marked in Retained Rights are exempt.',
@@ -18,8 +18,8 @@ export const maxContract: CapModuleDef = {
       label: 'Maximum by years of service',
       type: 'bracketList',
       itemSchema: [
-        { key: 'minService', label: 'Min years of service', type: 'number', default: 0, min: 0 },
-        { key: 'pctOfCap', label: 'Max % of cap', type: 'percent', default: 25, min: 0, max: 100 },
+        { key: 'minService', label: 'Fewest years of service', type: 'number', default: 0, min: 0 },
+        { key: 'pctOfCap', label: 'Most a player can earn (% of cap)', type: 'percent', default: 25, min: 0, max: 100 },
       ],
       default: [
         { minService: 0, pctOfCap: 25 },

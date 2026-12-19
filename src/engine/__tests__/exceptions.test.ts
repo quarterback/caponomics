@@ -39,7 +39,7 @@ describe('designated player (discount)', () => {
     const ty = evaluateRuleset(league, r).byTeamYear[0]!
     // $20M star → $1M budget charge; total 28M − 20M + 1M = 9M
     expect(ty.totals.capSalary).toBe(9_000_000)
-    expect(ty.readouts.find((x) => x.label === 'DP cap relief')?.value).toBe(19_000_000)
+    expect(ty.readouts.find((x) => x.label === 'Designated player cap relief')?.value).toBe(19_000_000)
   })
 
   it('legalizes a team under a hard cap by discounting its stars', () => {

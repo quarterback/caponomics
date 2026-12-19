@@ -7,7 +7,7 @@ import { num, objList, str } from '../params'
  *  it emits a money readout + penalty. */
 export const luxuryTax: CapModuleDef = {
   kind: 'luxuryTax',
-  label: 'Luxury Tax',
+  label: 'Luxury tax',
   category: 'tax',
   phase: 'validate',
   blurb: 'A tax on salary above a threshold, charged in brackets. You can add a surcharge for repeat taxpayers.',
@@ -29,7 +29,7 @@ export const luxuryTax: CapModuleDef = {
       label: 'Tax brackets',
       type: 'bracketList',
       itemSchema: [
-        { key: 'upTo', label: 'Up to (0 = no limit)', type: 'money', default: 0, min: 0 },
+        { key: 'upTo', label: 'Up to', type: 'money', default: 0, min: 0, help: 'Use 0 for no upper limit.' },
         { key: 'rate', label: 'Rate', type: 'percent', default: 20, min: 0, max: 500 },
       ],
       default: [

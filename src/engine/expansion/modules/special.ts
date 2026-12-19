@@ -5,13 +5,13 @@ import type { ExpansionModuleDef } from '../types'
  *  before the draft, with a signing counting as that team's selection. */
 export const preDraftWindow: ExpansionModuleDef = {
   kind: 'preDraftWindow',
-  label: 'Free-Agent Window',
+  label: 'Free-agent window',
   category: 'special',
   blurb: 'The new team may sign unprotected pending free agents before the draft.',
   paramSchema: [
-    { key: 'days', label: 'Window length (days)', type: 'number', default: 3, min: 1 },
+    { key: 'days', label: 'Window length in days', type: 'number', default: 3, min: 1 },
     { key: 'countsAsPick', label: 'A signing counts as that team’s selection', type: 'boolean', default: true },
-    { key: 'maxPerTeam', label: 'Max signings per existing team', type: 'number', default: 1, min: 0 },
+    { key: 'maxPerTeam', label: 'Most signings per existing team', type: 'number', default: 1, min: 0 },
   ],
   defaultParams: { days: 3, countsAsPick: true, maxPerTeam: 1 },
   describe(p) {
@@ -27,7 +27,7 @@ export const preDraftWindow: ExpansionModuleDef = {
  *  a specific player. Permitted-but-optional is itself a rule choice. */
 export const sideDeals: ExpansionModuleDef = {
   kind: 'sideDeals',
-  label: 'Side Deals',
+  label: 'Side deals',
   category: 'special',
   blurb: 'Sets whether existing teams may pay the new team to select or pass over a player.',
   paramSchema: [{ key: 'allowed', label: 'Allow side deals', type: 'boolean', default: true }],
@@ -45,7 +45,7 @@ export const sideDeals: ExpansionModuleDef = {
  *  and salaries unilaterally renegotiable; NFL: no trading a pick back). */
 export const pickRights: ExpansionModuleDef = {
   kind: 'pickRights',
-  label: 'Post-Pick Rights',
+  label: 'Post-pick rights',
   category: 'special',
   blurb: 'Sets what the new team may do with a player it drafts.',
   paramSchema: [
@@ -77,7 +77,7 @@ export const pickRights: ExpansionModuleDef = {
  *  side's passThrough module. */
 export const houseRule: ExpansionModuleDef = {
   kind: 'houseRule',
-  label: 'House Rule',
+  label: 'House rule',
   category: 'special',
   blurb: 'Write any rule in your own words.',
   paramSchema: [
@@ -87,7 +87,7 @@ export const houseRule: ExpansionModuleDef = {
       label: 'The rule',
       type: 'text',
       default: '',
-      placeholder: 'e.g. Compensation doubles each time the same team loses another player.',
+      placeholder: 'For example: Compensation doubles each time the same team loses another player.',
     },
   ],
   defaultParams: { title: 'House rule', note: '' },

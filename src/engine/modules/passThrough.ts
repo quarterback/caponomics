@@ -8,9 +8,9 @@ export const passThrough: CapModuleDef = {
   label: 'Note',
   category: 'misc',
   phase: 'validate',
-  blurb: 'A note about a rule this app does not model yet. The note never changes whether a team is legal.',
+  blurb: 'A note about a rule this app does not model yet. The note never changes whether a team breaks the rules.',
   paramSchema: [
-    { key: 'title', label: 'Title', type: 'text', default: 'Rule not modeled', placeholder: 'e.g. Signing-bonus proration' },
+    { key: 'title', label: 'Title', type: 'text', default: 'Rule not modeled', placeholder: 'For example, Signing-bonus proration' },
     { key: 'note', label: 'Note', type: 'text', default: '', placeholder: 'Describe the rule this note covers' },
   ],
   defaultParams: { title: 'Rule not modeled', note: '' },

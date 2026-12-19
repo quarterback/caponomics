@@ -8,12 +8,12 @@ import { str, strList } from '../params'
  *  sees the exemption via shared ctx.scratch. */
 export const retainedRights: CapModuleDef = {
   kind: 'retainedRights',
-  label: 'Retained Rights',
+  label: 'Retained rights',
   category: 'contract',
   phase: 'charge',
   blurb: 'Lets a team pay its designated players more than the max contract. It is modeled on NBA Bird rights.',
   paramSchema: [
-    { key: 'label', label: 'Label', type: 'text', default: 'Cornerstone', placeholder: 'e.g. Cornerstone' },
+    { key: 'label', label: 'Label', type: 'text', default: 'Cornerstone', placeholder: 'For example, Cornerstone' },
     // Options are injected by the UI from the loaded roster (see ParamForm).
     { key: 'designatedPlayerIds', label: 'Designated players', type: 'enumMulti', options: [], default: [] },
     {

@@ -66,7 +66,7 @@
       {#each sorted as t (t.teamId)}
         <tr class:sel={t.teamId === selected} class:bad={!t.legal}>
           <th scope="row"><button type="button" class="team" onclick={() => onselect(t.teamId)}>{t.teamName}</button></th>
-          <td class:badtxt={!t.legal}>{t.legal ? 'Legal' : 'Illegal'}</td>
+          <td class:badtxt={!t.legal}>{t.legal ? 'Inside the rules' : 'Breaks the rules'}</td>
           <td class="r num">{moneyShort(t.payroll, currency)}</td>
           {#if showCap}<td class="r num" class:badtxt={(t.vsCap ?? 0) > 0}>{t.vsCap === null ? '' : t.vsCap > 0 ? `Over ${moneyShort(t.vsCap, currency)}` : moneyShort(-t.vsCap, currency)}</td>{/if}
           {#if showTax}<td class="r num">{t.tax > 0 ? moneyShort(t.tax, currency) : 'None'}</td>{/if}
