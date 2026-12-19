@@ -105,13 +105,25 @@ advice.
 
 - The generated district is synthetic. The real sets are a re-tally: voters ranked as they did
   under the current rules, and would not necessarily rank the same way under different ones.
-- The real counts match the certified winners. They have not been checked round by round against
-  the county's certified report, and 14,311 rows in each county file carry a status flag of -1
-  whose meaning is not confirmed. Those rows are included.
+- The real counts elect the certified winners in all four districts. Totals and thresholds run
+  slightly high (District 1: 42,972 ballots and a threshold of 10,744, against the certified 42,871
+  and 10,718). The whole gap is write-ins: the converter merges every write-in column into one
+  candidate, and the county counted only some of them. Once the write-in is removed, each
+  candidate's total matches the certified count. Fixing it needs the county's cast vote record
+  files, which are not in this repo.
+- The count stops when the last seat is filled. The certified report also moves the last winners'
+  extra votes, so it shows one more round in Districts 2, 3 and 4.
+- With one seat, the Portland preset still uses the multi-seat rules, not the single-seat majority
+  rule in the code. The winner is the same.
+- "Votes that ran out" covers the main count only. Separate counts for held-out seats are not
+  included, so that figure is not comparable across those systems.
 - Ties are broken deterministically (fewest first choices, then ballot order); Portland draws lots.
 - Meek/Warren use floating-point iteration to a tolerance, not a certified reference implementation.
 - BTR and Borda elimination use the ballots still in play at their current value.
-- MCPC enumerates every committee up to 60,000 combinations, then falls back to a greedy build.
+- MCPC tests every group of winners when the work is small enough (up to 60,000 groups, and 50
+  million group-ballot checks), then builds the group one seat at a time.
+- Only ties for last place in a lowest-vote count add a note. Other ties are broken the same fixed
+  way without one.
 - CPO-STV, Schulze STV, Wright and whole-ballot sampling methods are not implemented.
 
 ## Layout

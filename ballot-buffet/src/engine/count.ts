@@ -170,17 +170,23 @@ function stvCount(ballots: Ballot[], ids: string[], system: System, seats: numbe
       phase: 'STV count',
       tallies: { ...t },
       status: { ...status },
-      exhausted,
-      lost,
+      // Tallies are taken at the start of the round, so these are too. Every column then
+      // adds up to the total.
+      exhausted: ex0,
+      lost: lost0,
       elected,
       eliminated,
       note,
     })
 
   let round = 0
+  let ex0 = 0
+  let lost0 = 0
   while (winners.length < stvSeats && round < 500) {
     round++
     const t = tallies()
+    ex0 = exhausted
+    lost0 = lost
     const seatsLeft = stvSeats - winners.length
     const hs = hopefuls()
     if (!hs.length) break
@@ -200,6 +206,20 @@ function stvCount(ballots: Ballot[], ids: string[], system: System, seats: numbe
     // one left to receive them, moving them on would only count them as run out.
     if (winners.length >= stvSeats) {
       snapshot(round, t, reached, [], `${reached.join(', ')} reach${reached.length > 1 ? '' : 'es'} the threshold`)
+      break
+    }
+
+    // City Code 2.08.030 C.2.a: when the candidates still in the count are no more than
+    // the seats left, they all win, before any extra votes move. Moving a winner's extra
+    // votes first would pad the last candidates' totals.
+    const rest = hopefuls()
+    if (system.completion === 'elect-remaining' && rest.length > 0 && rest.length <= stvSeats - winners.length) {
+      for (const c of rest) {
+        status[c] = 'elected'
+        winners.push({ id: c, how: 'remaining', round, tally: t[c]! })
+      }
+      const first = reached.length ? `${reached.join(', ')} reach${reached.length > 1 ? '' : 'es'} the threshold. ` : ''
+      snapshot(round, t, [...reached, ...rest], [], `${first}${rest.join(', ')} win${rest.length > 1 ? '' : 's'} the remaining seat${rest.length > 1 ? 's' : ''} below the threshold`)
       break
     }
 
@@ -448,7 +468,8 @@ function meekCount(ballots: Ballot[], ids: string[], system: System, seats: numb
     status[loser] = 'eliminated'
     keep[loser] = 0
   }
-  settle()
+  // No settle after the last seat. With no one left to receive them, sharing the last
+  // winners' extra votes again would only count them as run out.
   return {
     winners,
     rounds,
@@ -505,7 +526,8 @@ function mcpcCount(ballots: Ballot[], ids: string[], system: System, seats: numb
   let best: number[] = []
   let bestScore: [number, number] = [-1, -1]
   const combos = binom(pool.length, seats)
-  if (combos <= 60000) {
+  // Every group is scored against every ballot, so the limit counts both.
+  if (combos <= 60000 && combos * tops.length <= 5e7) {
     const pick: number[] = []
     const rec = (start: number) => {
       if (pick.length === seats) {

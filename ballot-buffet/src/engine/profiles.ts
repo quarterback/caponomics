@@ -28,12 +28,18 @@ export function parseBallots(text: string): { candidates: Candidate[]; ballots: 
     if (camp) c.camp = camp
   }
   text.split('\n').forEach((raw, i) => {
-    const line = raw.replace(/#.*/, '').trim()
-    if (!line) return
-    const camp = /^([^:>]+?)\s*\[(.+)\]$/.exec(line)
-    if (camp) return add(camp[1]!.trim(), camp[2]!.trim())
-    const m = /^(\d+(?:\.\d+)?)\s*[:x×]\s*(.+)$/.exec(line)
-    if (!m) return void errors.push(`Line ${i + 1} isn’t a ballot. Write it like “26: A > B > C”.`)
+    // A line that starts with # is a comment. A # later in a line is part of a name.
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) return
+    // A count, then a colon or a spaced x, then the choices.
+    const m = /^(\d+(?:\.\d+)?)\s*(?::|\s[x×]\s)\s*(.+)$/.exec(line)
+    if (!m) {
+      const camp = /^(\D[^:>]*?)\s*\[(.+)\]$/.exec(line)
+      if (camp) return add(camp[1]!.trim(), camp[2]!.trim())
+      return void errors.push(`Line ${i + 1} isn’t a ballot. Write it like “26: A > B > C”.`)
+    }
+    if (m[2]!.includes('=')) return void errors.push(`Line ${i + 1} ties two choices with “=”. Put “>” between choices.`)
+    if (/[\[\]]/.test(m[2]!)) return void errors.push(`Line ${i + 1} names a camp on a ballot. Put the camp on its own line, like “A [Camp name]”.`)
     const ranks = m[2]!
       .split(/>|,/)
       .map((s) => s.trim())

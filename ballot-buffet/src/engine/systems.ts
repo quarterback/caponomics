@@ -71,7 +71,7 @@ export const SYSTEM_GROUPS: SystemGroup[] = [
         blurb: 'The main count fills all seats but one. A districtwide count fills the last.',
         resetSeats: 1,
       }),
-      sys({ id: 'rank-decay', name: 'Rank-decay transfers', blurb: 'A ballot loses 20% of its value each time it moves.', decay: 0.8, truncate: false }),
+      sys({ id: 'rank-decay', name: 'Rank-decay transfers', blurb: 'A ballot loses 20% of its value each time its candidate is removed.', decay: 0.8, truncate: false }),
     ],
   },
   {
@@ -130,6 +130,7 @@ export function charterFit(s: System): Fit {
   if (s.method === 'stv') {
     if (s.quota === 'hare' || (s.quota === 'custom' && s.quotaShare > 0.2501))
       charter.push('The charter ties the threshold to the number of seats. This rule sets it higher.')
+    else if (s.quota === 'custom') code.push('The code sets the threshold by a formula. This rule sets a share by hand.')
     if (s.quota === 'exact') code.push('The code rounds the threshold to a whole number. This rule does not.')
     if (s.quotaBasis === 'stv' && s.resetSeats > 0) charter.push('The charter ties the threshold to the number of seats in the district. This rule uses fewer seats.')
     if (s.elimination !== 'lowest')
@@ -144,5 +145,5 @@ export function charterFit(s: System): Fit {
   }
   if (charter.length) return { level: 'charter', label: 'Needs a charter amendment', short: 'Charter', reasons: [...charter, ...code] }
   if (code.length) return { level: 'ordinance', label: 'Needs an ordinance', short: 'Ordinance', reasons: code }
-  return { level: 'current', label: 'Current law', short: 'Current', reasons: ['This count follows City Code 2.08.030. Ballot Buffet breaks ties by a fixed rule. Portland draws lots.'] }
+  return { level: 'current', label: 'Current law', short: 'Current', reasons: ['This count follows the arithmetic in City Code 2.08.030. Ballot Buffet breaks ties by a fixed rule. Portland draws lots.'] }
 }

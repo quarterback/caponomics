@@ -106,3 +106,48 @@ describe('supporting pieces', () => {
     expect(charterFit(S('hare-mandate')).level).toBe('charter')
   })
 })
+
+// Cases from the December 2026 engine review.
+describe('engine review fixes', () => {
+  const fromText = (text: string, seats: number): Profile => {
+    const { candidates, ballots, errors } = parseBallots(text)
+    expect(errors).toEqual([])
+    return { id: 't', name: 't', blurb: '', seats, candidates, ballots }
+  }
+
+  it('seats the last candidates before any extra votes move', () => {
+    const p = fromText('30: A\n25: B > C\n23: C\n12: D > B\n10: D', 3)
+    const r = runCount(p, S('portland'), 3)
+    const c = r.winners.find((w) => w.id === 'C')!
+    expect(c.how).toBe('remaining')
+    expect(c.tally).toBeCloseTo(23, 6)
+  })
+
+  it('balances every round: tallies plus votes out equals the total', () => {
+    const r = runCount(P('free-radicals'), S('portland'), 3)
+    for (const round of r.rounds) {
+      const held = Object.values(round.tallies).reduce((s, v) => s + v, 0)
+      expect(Math.abs(held + round.exhausted + round.lost - r.total)).toBeLessThan(0.01)
+    }
+  })
+
+  it('Meek does not run out the last winners’ extra votes', () => {
+    const p = fromText('60: A > B > C\n30: B > C\n9: C\n1: D', 3)
+    const r = runCount(p, S('meek'), 3)
+    expect(r.winners.map((w) => w.id).sort()).toEqual(['A', 'B', 'C'])
+    expect(r.exhausted).toBeLessThan(1)
+  })
+
+  it('a hand-set threshold is not called current law', () => {
+    expect(charterFit({ ...S('portland'), quota: 'custom', quotaShare: 0.2 }).level).toBe('ordinance')
+  })
+
+  it('rejects malformed ballot lines', () => {
+    for (const bad of ['10 xavier > bob', '3xander > B', '12x: A > B', '5: A = B > C', '5: A [Camp Q]']) {
+      expect(parseBallots(bad).errors.length, bad).toBe(1)
+    }
+    expect(parseBallots('5: A #1 > B').ballots[0]!.ranks).toEqual(['A #1', 'B'])
+    expect(parseBallots('5 x A > B').ballots[0]).toEqual({ n: 5, ranks: ['A', 'B'] })
+    expect(parseBallots('A [Camp Q]\n5: A').candidates[0]).toEqual({ id: 'A', name: 'A', camp: 'Camp Q' })
+  })
+})

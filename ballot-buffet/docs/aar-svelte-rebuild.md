@@ -6,7 +6,7 @@ December 19, 2026. Branch `claude/serene-bardeen-mrhxbn`.
 
 The React app is gone. Ballot Buffet is now a SvelteKit single-page app with the static adapter,
 built on the shared design system in `src/lib/ds/` (version 2, copied unchanged from the repo
-root). The counting engine in `src/engine/` was not changed in this pass apart from the data path.
+root). The counting engine was reviewed and fixed in the same branch; see "Engine fixes" below.
 
 ### Count (`/`)
 
@@ -52,3 +52,28 @@ because twelve counts take several seconds.
 - No service worker, so it does not work offline as Cap Buffet does.
 - The threshold line cannot be dragged. Set a share in the Threshold rule instead.
 - The rule sentences are new wording built from the old labels. They need an editor's pass.
+
+## Engine fixes
+
+An independent review ran the engine against the certified Portland results and a set of edge cases.
+Fixed:
+
+- The last candidates are seated before any extra votes move, as City Code 2.08.030 C.2.a says.
+  Before, a winner's extra votes moved first and padded the last candidate's total (District 1,
+  Dunphy: 10,076.44 shown, 9,749.63 certified at the certified threshold).
+- Meek and Warren no longer share the last winners' extra votes after the final seat. That step sent
+  them all to "ran out" (District 1: 23.3% shown, 15.1% without it).
+- Each round's "no choices left" and "discarded" figures are now taken at the start of the round,
+  like the tallies, so every column adds up to the total.
+- A hand-set threshold of 25% or less was labeled current law. It now needs an ordinance.
+- The ballot text parser rejected too little: "10 xavier > bob" became a candidate named "avier".
+  It now needs a colon or a spaced x after the count, treats # as a comment only at the start of a
+  line, and gives an error for "=" and for a camp named on a ballot line.
+- The most-supported group search could freeze for a minute on a real district with a low support
+  share. The limit now counts ballots as well as groups.
+- The rank-decay description said a ballot loses value "each time it moves". Extra-vote moves are
+  not reduced, so it now says "each time its candidate is removed".
+
+Not fixed, and listed in the README: write-in totals on the Portland ballots, the certified
+report's final extra-vote round, the single-seat majority rule, and "votes that ran out" for
+systems with a separate count.

@@ -10,6 +10,7 @@
   <p>Each rule says where Portland law sets it. Section 3-102 of the charter requires single transferable vote, a threshold tied to the number of seats, extra votes moving to next choices, and removal of the lowest candidates. City Code 2.08.030 sets the arithmetic, and the council can change it by ordinance. These are one reading of those texts. They aren’t legal advice.</p>
   <h3>Limits</h3>
   <p>The generated ballots are synthetic. Ballot Buffet breaks ties by a fixed rule. Portland draws lots.</p>
+  <p>On the Portland ballots, totals and thresholds run slightly higher than the certified count, because Ballot Buffet counts more write-in votes than the county did. The winners are the same.</p>
 </div>
 
 <style>
