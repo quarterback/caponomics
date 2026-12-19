@@ -1,4 +1,4 @@
-/* Cap Buffet design tokens. Colors are roles, so a restyle changes this file
+/* Design tokens shared by Cap Buffet and Lottery Lab. Colors are roles, so a restyle changes this file
    and nothing else. Contrast: every text pair is 4.5:1 or better on its ground;
    lines and controls are 3:1 or better. */
 
@@ -36,6 +36,10 @@
   --score-bg: #0b1f33;
   --score-ink: #ffffff;
   --focus: #004e89;
+  /* Chart series. The second series is also drawn dashed, so color is never the only cue. */
+  --series-1: #004e89;
+  --series-2: #c2410c;
+  --series-muted: #a3b1c0;
 
   --radius: 4px;
   --space: 8px;
