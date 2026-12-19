@@ -10,11 +10,12 @@
   import { LEAGUES, LEAGUE_GROUPS, loadLeague, type LoadedLeague } from '../data/leagues'
   import { count, countStart, sentenceCase } from '../format'
   import Header from '../ds/Header.svelte'
+  import { BRAND, TABS } from '../site'
   import Sheet from '../ds/Sheet.svelte'
   import Switch from '../ds/Switch.svelte'
   import Scrub from '../ds/Scrub.svelte'
   import Toast from '../ds/Toast.svelte'
-  import ParamForm from '../ds/ParamForm.svelte'
+  import ParamForm from '../forms/ParamForm.svelte'
   import RulePicker from '../ds/RulePicker.svelte'
 
   let { adapter }: { adapter: RulebookAdapter<M> } = $props()
@@ -156,7 +157,7 @@
   ]
 </script>
 
-<Header active={adapter.tab} onshare={share} {copied} items={menu} />
+<Header brand={BRAND} tabs={TABS} active={adapter.tab} onshare={share} {copied} items={menu} />
 
 {#if loadError}
   <main class="wrap"><p class="err">Cap Buffet couldn’t load its data: {loadError}. Reload the page to try again.</p></main>

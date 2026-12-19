@@ -3,15 +3,14 @@
   (Shift for bigger steps), or select it to type a new value.
 -->
 <script lang="ts">
-  import { parseMoney, type Currency } from '../../engine/format'
-  import { moneyWords } from '../format'
 
   type Kind = 'money' | 'percent' | 'number'
   let {
     value,
     kind,
     label,
-    currency = 'USD' as Currency,
+    format,
+    parse,
     tone = 'plain',
     min = 0,
     max = Infinity,
@@ -20,7 +19,10 @@
     value: number
     kind: Kind
     label: string
-    currency?: Currency
+    /** How to show the value. Money needs one; percent and number have defaults. */
+    format?: (v: number) => string
+    /** How to read a typed value. Defaults to parseFloat. */
+    parse?: (s: string) => number | null
     tone?: 'cap' | 'floor' | 'tax' | 'plain'
     min?: number
     max?: number
@@ -32,7 +34,7 @@
   let input = $state<HTMLInputElement | null>(null)
   let drag: { x: number; v: number; moved: boolean } | null = null
 
-  const display = $derived(kind === 'money' ? moneyWords(value, currency) : kind === 'percent' ? `${value}%` : String(value))
+  const display = $derived(format ? format(value) : kind === 'percent' ? `${value}%` : String(value))
 
   function unit(v: number): number {
     if (kind === 'money') return 10 ** Math.max(0, Math.floor(Math.log10(Math.max(Math.abs(v), 1000))) - 3)
@@ -76,13 +78,13 @@
     }
   }
   function startEdit() {
-    draft = kind === 'money' ? String(value) : String(value)
+    draft = String(value)
     editing = true
     queueMicrotask(() => input?.select())
   }
   function finish(save: boolean) {
     if (save) {
-      const parsed = kind === 'money' ? parseMoney(draft) : Number.parseFloat(draft)
+      const parsed = parse ? parse(draft) : Number.parseFloat(draft.replace(/[^0-9.\-]/g, ''))
       if (parsed !== null && Number.isFinite(parsed)) onchange(clamp(kind === 'number' ? Math.round(parsed) : parsed))
     }
     editing = false

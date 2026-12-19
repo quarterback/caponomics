@@ -4,8 +4,10 @@
   import type { ModuleInstance } from '../../engine/types'
   import Scrub from '../ds/Scrub.svelte'
   import Switch from '../ds/Switch.svelte'
-  import ParamForm from '../ds/ParamForm.svelte'
+  import ParamForm from '../forms/ParamForm.svelte'
   import { ruleSentence, ruleTitle, sentenceKeys } from './sentences'
+  import { parseMoney } from '../../engine/format'
+  import { moneyWords } from '../format'
 
   let {
     rule,
@@ -48,7 +50,8 @@
           value={part.value}
           kind={part.kind}
           label={`${title}, ${def?.paramSchema.find((f) => f.key === part.key)?.label ?? part.key}`}
-          {currency}
+          format={part.kind === 'money' ? (v) => moneyWords(v, currency) : undefined}
+          parse={part.kind === 'money' ? parseMoney : undefined}
           tone={rule.enabled ? part.tone : 'plain'}
           min={part.min}
           max={part.max}

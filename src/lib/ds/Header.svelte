@@ -1,31 +1,35 @@
-<!-- Site header: wordmark, the three tools, Copy link and a More menu. -->
+<!-- Site header: wordmark, the site's tools, an optional Copy link button and a More menu. -->
 <script lang="ts">
   import { DropdownMenu } from 'bits-ui'
   import type { MenuItem } from './types'
 
   let {
+    brand,
+    tabs,
     active,
     onshare,
     copied = false,
     items = [],
-  }: { active: 'cap' | 'expansion' | 'cup'; onshare: () => void; copied?: boolean; items?: MenuItem[] } = $props()
-
-  const tabs = [
-    { id: 'cap', label: 'Cap system', href: '/' },
-    { id: 'expansion', label: 'Expansion draft', href: '/expansion' },
-    { id: 'cup', label: 'Cup format', href: '/cup' },
-  ] as const
+  }: {
+    brand: string
+    tabs: { id: string; label: string; href: string }[]
+    active: string
+    /** Leave out to hide the Copy link button. */
+    onshare?: () => void
+    copied?: boolean
+    items?: MenuItem[]
+  } = $props()
 </script>
 
 <header class="hdr">
-  <a class="wm" href="/" aria-label="Cap Buffet home"><span class="mark" aria-hidden="true"></span>Cap Buffet</a>
+  <a class="wm" href="/"><span class="mark" aria-hidden="true"></span>{brand}</a>
   <nav class="tabs" aria-label="Tools">
     {#each tabs as t (t.id)}
       <a href={t.href} aria-current={active === t.id ? 'page' : undefined}>{t.label}</a>
     {/each}
   </nav>
   <div class="acts">
-    <button type="button" class="btn btn--primary" onclick={onshare}>{copied ? 'Link copied' : 'Copy link'}</button>
+    {#if onshare}<button type="button" class="btn btn--primary" onclick={onshare}>{copied ? 'Link copied' : 'Copy link'}</button>{/if}
     <DropdownMenu.Root>
       <DropdownMenu.Trigger class="btn">More</DropdownMenu.Trigger>
       <DropdownMenu.Portal>

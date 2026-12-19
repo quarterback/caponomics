@@ -11,6 +11,7 @@
   import { ruleTitle } from '../lib/cap/sentences'
   import { apDate, count, countStart, moneyWords } from '../lib/format'
   import Header from '../lib/ds/Header.svelte'
+  import { BRAND, TABS } from '../lib/site'
   import Sheet from '../lib/ds/Sheet.svelte'
   import Toast from '../lib/ds/Toast.svelte'
   import RuleItem from '../lib/cap/RuleItem.svelte'
@@ -160,7 +161,7 @@
 
 <svelte:head><title>Cap Buffet: build a salary cap system</title></svelte:head>
 
-<Header active="cap" onshare={share} {copied} items={menu} />
+<Header brand={BRAND} tabs={TABS} active="cap" onshare={share} {copied} items={menu} />
 
 {#if cap.error}
   <main class="wrap"><p class="err">Cap Buffet couldn’t load its data: {cap.error}. Reload the page to try again.</p></main>

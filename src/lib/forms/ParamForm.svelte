@@ -2,7 +2,7 @@
 <script lang="ts">
   import type { ParamField } from '../../engine/module'
   import { fmtMoneyExact, parseMoney, type Currency } from '../../engine/format'
-  import Switch from './Switch.svelte'
+  import Switch from '../ds/Switch.svelte'
 
   let {
     schema,
