@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "id": "nfl",
+  "name": "NFL \u2014 all 32 teams",
+  "sport": "football",
+  "currency": "USD",
+  "season": "2026",
+  "asOf": "2026-03-01",
+  "sources": [
+    {
+      "label": "NFL.com: 2026 salary cap set at $301.2M",
+      "url": "https://www.nfl.com",
+      "retrieved": "2026-12-19",
+      "note": "Cap figure verified. Per-team payrolls are carry-forward estimates from the previous app bundle (2024-era); flagged for refresh from OverTheCap or Spotrac."
+    }
+  ],
+  "rosterRules": {
+    "activeRoster": 53,
+    "minimumSalary": 885000,
+    "minimumSalaryNote": "2026 rookie minimum per CBA annual schedule (unverified; confirm against NFLPA). Veteran minimums scale by credited seasons.",
+    "floorNote": "NFL floor is 89% cash spending measured over a four-year period, not a per-season cap percentage. The engine models it per season; see passThrough note in the system file."
+  },
+  "teams": [
+    {
+      "id": "BUF",
+      "name": "Buffalo Bills",
+      "payroll": 258000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "MIA",
+      "name": "Miami Dolphins",
+      "payroll": 262000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "NE",
+      "name": "New England Patriots",
+      "payroll": 241000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "NYJ",
+      "name": "New York Jets",
+      "payroll": 243000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "BAL",
+      "name": "Baltimore Ravens",
+      "payroll": 261000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "CIN",
+      "name": "Cincinnati Bengals",
+      "payroll": 252000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "CLE",
+      "name": "Cleveland Browns",
+      "payroll": 271000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "PIT",
+      "name": "Pittsburgh Steelers",
+      "payroll": 248000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "HOU",
+      "name": "Houston Texans",
+      "payroll": 245000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "IND",
+      "name": "Indianapolis Colts",
+      "payroll": 238000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "JAX",
+      "name": "Jacksonville Jaguars",
+      "payroll": 242000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "TEN",
+      "name": "Tennessee Titans",
+      "payroll": 236000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "DEN",
+      "name": "Denver Broncos",
+      "payroll": 256000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "KC",
+      "name": "Kansas City Chiefs",
+      "payroll": 263000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "LV",
+      "name": "Las Vegas Raiders",
+      "payroll": 247000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "LAC",
+      "name": "Los Angeles Chargers",
+      "payroll": 251000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "DAL",
+      "name": "Dallas Cowboys",
+      "payroll": 268000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "NYG",
+      "name": "New York Giants",
+      "payroll": 244000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "PHI",
+      "name": "Philadelphia Eagles",
+      "payroll": 266000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "WAS",
+      "name": "Washington Commanders",
+      "payroll": 249000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "CHI",
+      "name": "Chicago Bears",
+      "payroll": 246000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "DET",
+      "name": "Detroit Lions",
+      "payroll": 255000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "GB",
+      "name": "Green Bay Packers",
+      "payroll": 243000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota Vikings",
+      "payroll": 252000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "ATL",
+      "name": "Atlanta Falcons",
+      "payroll": 248000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "CAR",
+      "name": "Carolina Panthers",
+      "payroll": 239000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "NO",
+      "name": "New Orleans Saints",
+      "payroll": 259000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "TB",
+      "name": "Tampa Bay Buccaneers",
+      "payroll": 253000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "ARI",
+      "name": "Arizona Cardinals",
+      "payroll": 233000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "LAR",
+      "name": "Los Angeles Rams",
+      "payroll": 254000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "SF",
+      "name": "San Francisco 49ers",
+      "payroll": 260000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    },
+    {
+      "id": "SEA",
+      "name": "Seattle Seahawks",
+      "payroll": 244000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "fillTo": 53,
+      "stars": []
+    }
+  ]
+}

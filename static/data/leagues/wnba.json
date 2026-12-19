@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "wnba",
+  "name": "WNBA \u2014 15 teams",
+  "sport": "basketball",
+  "currency": "USD",
+  "season": "2026",
+  "asOf": "2026-12-01",
+  "sources": [
+    {
+      "label": "ESPN (Shams Charania): new WNBA CBA terms",
+      "url": "https://www.espn.com/wnba/",
+      "retrieved": "2026-12-19",
+      "note": "Team cap $7M for 2026 under the new CBA; supermax starts ~$1.4M; minimum salary above $300K. Confirm final figures against the published CBA text."
+    },
+    {
+      "label": "WNBA expansion: Portland Fire and Toronto Tempo begin play in 2026",
+      "url": "https://www.wnba.com",
+      "retrieved": "2026-12-19",
+      "note": "League grows from 13 to 15 teams. The previous app bundle listed 13."
+    }
+  ],
+  "rosterRules": {
+    "maxRoster": 12,
+    "minimumSalary": 300000,
+    "minimumSalaryStatus": "reported, unverified"
+  },
+  "teams": [
+    {
+      "id": "ATL",
+      "name": "Atlanta Dream",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "CHI",
+      "name": "Chicago Sky",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "CON",
+      "name": "Connecticut Sun",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "DAL",
+      "name": "Dallas Wings",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "GSW",
+      "name": "Golden State Valkyries",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "IND",
+      "name": "Indiana Fever",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "LVA",
+      "name": "Las Vegas Aces",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "LAS",
+      "name": "Los Angeles Sparks",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota Lynx",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "NYL",
+      "name": "New York Liberty",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "PHX",
+      "name": "Phoenix Mercury",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "SEA",
+      "name": "Seattle Storm",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "WAS",
+      "name": "Washington Mystics",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "POR",
+      "name": "Portland Fire",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    },
+    {
+      "id": "TOR",
+      "name": "Toronto Tempo",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 12,
+      "stars": [],
+      "note": "Per-team payrolls under the new CBA not yet published. Leave null until a source ships; do not carry forward pre-CBA values (~$1.4M era)."
+    }
+  ]
+}

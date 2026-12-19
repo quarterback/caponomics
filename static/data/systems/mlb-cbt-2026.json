@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "mlb-cbt-2026",
+  "name": "MLB Luxury Tax (2022-26 CBA, final year)",
+  "sport": "baseball",
+  "currency": "USD",
+  "seasonYears": [
+    2026
+  ],
+  "asOf": "2026-12-19",
+  "status": "expired",
+  "sources": [
+    {
+      "label": "MLB/MLBPA 2022 Collective Bargaining Agreement",
+      "url": "https://www.mlb.com",
+      "retrieved": "2026-12-19",
+      "note": "2026 CBT threshold $244M, the final scheduled year. CBA expired Dec 1, 2026; owners locked out players Dec 2, 2026. Rules for 2027 onward are unsettled."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "luxuryTax",
+      "params": {
+        "thresholdMode": "fixed",
+        "threshold": 244000000,
+        "brackets": [
+          {
+            "upTo": 20000000,
+            "rate": 20
+          },
+          {
+            "upTo": 40000000,
+            "rate": 32
+          },
+          {
+            "upTo": 60000000,
+            "rate": 62.5
+          },
+          {
+            "upTo": 0,
+            "rate": 80
+          }
+        ],
+        "isRepeater": false
+      }
+    },
+    {
+      "kind": "draftPickPenalty",
+      "params": {
+        "thresholdMode": "fixed",
+        "threshold": 284000000,
+        "effect": "dropSpots",
+        "dropSpots": 10
+      },
+      "note": "Corrected: the penalty triggers at $40M over the threshold ($284M in 2026), not $60M over ($304M) as the previous bundle had it."
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "flat",
+        "flat": 780000
+      }
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 25,
+        "max": 26
+      }
+    },
+    {
+      "kind": "passThrough",
+      "params": {
+        "title": "Repeat-taxpayer rates",
+        "note": "First-time rates shown. Second consecutive year: 30/42/75/90. Third or more: 50/62/95/110."
+      }
+    },
+    {
+      "kind": "passThrough",
+      "params": {
+        "title": "CBA expired",
+        "note": "The 2022 CBA expired Dec 1, 2026 and the owners locked out the players Dec 2, 2026. This preset is the last agreed system, not necessarily the 2027 system."
+      }
+    }
+  ]
+}

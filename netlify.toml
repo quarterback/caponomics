@@ -5,10 +5,18 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page app: serve index.html for any path (static assets are matched
-# first, so this only catches app routes). Harmless here since the app is
-# hash-routed, but keeps deep links working if path routing is added later.
+# Single-page app: any route that isn't a file serves index.html.
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"

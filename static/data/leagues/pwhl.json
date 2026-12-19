@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "pwhl",
+  "name": "PWHL \u2014 8 teams",
+  "sport": "hockey",
+  "currency": "USD",
+  "season": "2026-27",
+  "asOf": "2026-12-19",
+  "sources": [
+    {
+      "label": "PWHL / PWHLPA CBA",
+      "url": "https://www.thepwhl.com",
+      "retrieved": "2026-12-19",
+      "note": "Confirm current-season salary cap and minimum with the league; previous bundle used ~$1.3-1.5M team payrolls, plausible for 2025-26 but unsourced."
+    }
+  ],
+  "rosterRules": {
+    "maxRoster": 23
+  },
+  "teams": [
+    {
+      "id": "BOS",
+      "name": "Boston Fleet",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota Frost",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "MTL",
+      "name": "Montreal Victoire",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "NY",
+      "name": "New York Sirens",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "OTT",
+      "name": "Ottawa Charge",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "TOR",
+      "name": "Toronto Sceptres",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "SEA",
+      "name": "Seattle Torrent",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 23,
+      "stars": []
+    },
+    {
+      "id": "VAN",
+      "name": "Vancouver Goldeneyes",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 23,
+      "stars": []
+    }
+  ]
+}

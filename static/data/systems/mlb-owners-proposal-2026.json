@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "mlb-owners-proposal-2026",
+  "name": "MLB Owners' Proposal (Nov 2026)",
+  "sport": "baseball",
+  "currency": "USD",
+  "seasonYears": [
+    2028
+  ],
+  "asOf": "2026-12-19",
+  "status": "proposed",
+  "sources": [
+    {
+      "label": "ESPN reporting on the owners' Nov 3, 2026 labor proposal",
+      "url": "https://www.espn.com/mlb/",
+      "retrieved": "2026-12-19",
+      "note": "Owners proposed a hard cap of $258.2M and a salary floor of $180.2M, to take effect with the 2028 season. The MLBPA countered by keeping the luxury tax and raising the threshold from $244M to $300M."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "hardCap",
+      "params": {
+        "source": "fixed",
+        "ceiling": 258200000,
+        "basis": "cap"
+      }
+    },
+    {
+      "kind": "salaryFloor",
+      "params": {
+        "mode": "fixed",
+        "value": 180200000,
+        "penalty": "payShortfall",
+        "hardFloor": true
+      }
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "flat",
+        "flat": 780000
+      }
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 25,
+        "max": 26
+      }
+    },
+    {
+      "kind": "passThrough",
+      "params": {
+        "title": "Union counter",
+        "note": "The MLBPA proposes keeping the luxury tax system and raising the threshold from $244M to $300M. Model that by editing mlb-cbt-2026.json, threshold to 300000000."
+      }
+    }
+  ],
+  "notes": [
+    "Replaces the invented 'MLB 2026 Proposal' preset (which used a $300M cap / $100M floor with no basis in the actual negotiation)."
+  ]
+}

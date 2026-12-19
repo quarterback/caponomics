@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "ipl",
+  "name": "IPL cricket \u2014 10 teams",
+  "sport": "cricket",
+  "currency": "INR",
+  "season": "2026",
+  "asOf": "2025-06-01",
+  "sources": [
+    {
+      "label": "Carry-forward from caponomics app bundle",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "IPL auction purse per franchise (~INR 120 crore); confirm 2027 mini-auction purse"
+    }
+  ],
+  "teams": [
+    {
+      "id": "CSK",
+      "name": "Chennai Super Kings",
+      "payroll": 1180000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MI",
+      "name": "Mumbai Indians",
+      "payroll": 1200000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "RCB",
+      "name": "Royal Challengers Bengaluru",
+      "payroll": 1170000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "KKR",
+      "name": "Kolkata Knight Riders",
+      "payroll": 1150000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "DC",
+      "name": "Delhi Capitals",
+      "payroll": 1120000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SRH",
+      "name": "Sunrisers Hyderabad",
+      "payroll": 1160000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "RR",
+      "name": "Rajasthan Royals",
+      "payroll": 1100000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "PBKS",
+      "name": "Punjab Kings",
+      "payroll": 1090000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "GT",
+      "name": "Gujarat Titans",
+      "payroll": 1160000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LSG",
+      "name": "Lucknow Super Giants",
+      "payroll": 1130000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}

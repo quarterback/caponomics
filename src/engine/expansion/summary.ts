@@ -67,7 +67,7 @@ function statList(model: ExpansionModel, existingTeams: number | null): ModelSta
   if (targets) {
     const min = num(targets, 'minSize', 0)
     const max = num(targets, 'maxSize', 0)
-    stats.push({ label: 'Selections per new team', value: min === max ? String(min) : `${min}–${max}` })
+    stats.push({ label: 'Selections per new team', value: min === max ? String(min) : `${min} to ${max}` })
   } else if (quota && existingTeams !== null) {
     const quotaBound = num(quota, 'count', 1) * existingTeams * roundCount
     // A loss limit caps the whole pool: existingTeams × maxLost players move

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "kbo",
+  "name": "KBO baseball \u2014 10 teams",
+  "sport": "baseball",
+  "currency": "KRW",
+  "season": "2026",
+  "asOf": "2025-06-01",
+  "sources": [
+    {
+      "label": "Carry-forward from caponomics app bundle",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "KBO salary cap applies only to domestic players (~KRW 11.4B in 2025); confirm 2026 figure"
+    }
+  ],
+  "teams": [
+    {
+      "id": "LG",
+      "name": "LG Twins",
+      "payroll": 13000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SSG",
+      "name": "SSG Landers",
+      "payroll": 12000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SAMS",
+      "name": "Samsung Lions",
+      "payroll": 11000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "LOT",
+      "name": "Lotte Giants",
+      "payroll": 10500000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "KIA",
+      "name": "Kia Tigers",
+      "payroll": 10000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "DOO",
+      "name": "Doosan Bears",
+      "payroll": 11000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "HAN",
+      "name": "Hanwha Eagles",
+      "payroll": 9000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "NC",
+      "name": "NC Dinos",
+      "payroll": 9500000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "KT",
+      "name": "KT Wiz",
+      "payroll": 10000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "KIW",
+      "name": "Kiwoom Heroes",
+      "payroll": 6000000000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}

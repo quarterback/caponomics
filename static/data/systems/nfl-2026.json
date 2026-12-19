@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "nfl-2026",
+  "name": "NFL 2026",
+  "sport": "football",
+  "currency": "USD",
+  "seasonYears": [
+    2026
+  ],
+  "asOf": "2026-03-01",
+  "status": "current",
+  "sources": [
+    {
+      "label": "NFL.com: 2026 salary cap",
+      "url": "https://www.nfl.com",
+      "retrieved": "2026-12-19",
+      "note": "2026 cap $301.2M per club, set February 2026. Previous preset used $255.4M, the 2024 figure."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "capFormula",
+      "params": {
+        "mode": "fixed",
+        "fixedCap": 301200000
+      }
+    },
+    {
+      "kind": "hardCap",
+      "params": {
+        "source": "useCapValue",
+        "basis": "cap"
+      }
+    },
+    {
+      "kind": "salaryFloor",
+      "params": {
+        "mode": "percentOfCap",
+        "percent": 89,
+        "penalty": "payShortfall"
+      }
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "flat",
+        "flat": 885000
+      },
+      "note": "Unverified 2026 rookie minimum; confirm against NFLPA schedule. Veteran minimums scale by credited seasons."
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 0,
+        "max": 53
+      }
+    },
+    {
+      "kind": "passThrough",
+      "params": {
+        "title": "Floor is multi-year cash",
+        "note": "The real floor requires 89% cash spending over a four-year period (and 95% league-wide), not 89% of cap each season. This preset models it per season, which is stricter than reality."
+      }
+    }
+  ]
+}

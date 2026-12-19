@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "mls-2026",
+  "name": "MLS 2026",
+  "sport": "soccer",
+  "currency": "USD",
+  "seasonYears": [
+    2026
+  ],
+  "asOf": "2026-01-25",
+  "status": "current",
+  "sources": [
+    {
+      "label": "MLSPA CBA 2026 figures",
+      "url": "https://sportsorca.com/soccer/mls/mls-salary-cap-2026-dp-gam-u22/",
+      "retrieved": "2026-12-19",
+      "note": "Team Salary Budget $6,425,000; max budget charge $803,125; GAM $3.28M; discretionary TAM $2.125M; senior min $113,400; reserve min $88,025."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "capFormula",
+      "params": {
+        "mode": "fixed",
+        "fixedCap": 6425000
+      },
+      "note": "Soft budget, not a hard cap: DP and U22 slots sit largely outside it."
+    },
+    {
+      "kind": "designatedPlayer",
+      "params": {
+        "slots": 3,
+        "budgetCharge": 803125
+      },
+      "note": "DPs earn above the max charge but count $803,125 (midseason ~$401,563). U22 model: 2 DPs, 4 U22 slots, +$2M GAM."
+    },
+    {
+      "kind": "allocationPool",
+      "params": {
+        "label": "GAM",
+        "amountPerTeam": 3280000,
+        "tradable": true
+      }
+    },
+    {
+      "kind": "allocationPool",
+      "params": {
+        "label": "Discretionary TAM",
+        "amountPerTeam": 2125000,
+        "tradable": false
+      }
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "flat",
+        "flat": 113400
+      },
+      "note": "Senior minimum. Reserve minimum $88,025."
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 18,
+        "max": 30
+      },
+      "note": "Senior roster 20 within a 30-man roster."
+    }
+  ]
+}

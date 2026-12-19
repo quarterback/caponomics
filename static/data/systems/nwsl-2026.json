@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "nwsl-2026",
+  "name": "NWSL 2026",
+  "sport": "soccer",
+  "currency": "USD",
+  "seasonYears": [
+    2026
+  ],
+  "asOf": "2026-10-27",
+  "status": "current",
+  "sources": [
+    {
+      "label": "NWSL 2026 competition rules",
+      "url": "https://www.nwslsoccer.com/news/nwsl-releases-competition-rules-updates-for-2026-season",
+      "retrieved": "2026-12-19",
+      "note": "$3.5M base cap, 22-26 roster."
+    },
+    {
+      "label": "ESPN NWSL GM survey (Oct 2026)",
+      "url": "https://www.espn.com/soccer/story/_/id/50270130/nwsl-gm-survey-teams-cheat-rodman-rule-uswnt-world-cup-anonymous-2026",
+      "retrieved": "2026-12-19",
+      "note": "Effective cap $3.7M with revenue share; High Impact Player rule allows up to $1M above cap; minimum $50,500."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "capFormula",
+      "params": {
+        "mode": "fixed",
+        "fixedCap": 3700000
+      },
+      "note": "Effective 2026 figure ($3.5M base + revenue share)."
+    },
+    {
+      "kind": "hardCap",
+      "params": {
+        "source": "useCapValue",
+        "basis": "cap"
+      }
+    },
+    {
+      "kind": "overCapException",
+      "params": {
+        "label": "High Impact Player",
+        "amount": 1000000,
+        "perTeam": true
+      },
+      "note": "The 'Rodman Rule': up to $1M above the cap for designated high-impact players."
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "flat",
+        "flat": 50500
+      }
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 22,
+        "max": 26
+      }
+    }
+  ]
+}

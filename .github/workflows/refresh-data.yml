@@ -1,0 +1,75 @@
+name: Refresh league data
+
+# Re-pulls league payroll and cap figures from the sources declared in
+# static/data/leagues/*.json and commits the diff so the site redeploys.
+# Modeled on the or-tennis-data fetch workflow: tests gate the data commit,
+# because this pipeline writes the numbers the site publishes, and a broken
+# adapter should stop the run, not get committed at four in the morning.
+#
+# Manual runs only for now. The MLB, NBA and NHL sources refuse plain
+# scripted fetches, and the NBA and NHL adapters are stubs, so a scheduled
+# run would fail or change nothing. Once the adapters fetch for real, add
+# this back under `on:` for a weekly Monday 06:15 UTC run:
+#
+#   schedule:
+#     - cron: '15 6 * * 1'
+
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: 'Refresh one league id only (optional)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - name: Validate data files against schema
+        run: python scripts/validate_data.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+
+  refresh:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - name: Validate data files against schema
+        run: python scripts/validate_data.py
+      - name: Refresh data
+        env:
+          LEAGUE: ${{ github.event.inputs.league }}
+        run: |
+          if [ -n "$LEAGUE" ]; then
+            python scripts/refresh_data.py --league "$LEAGUE"
+          else
+            python scripts/refresh_data.py
+          fi
+      - name: Validate again after refresh
+        run: python scripts/validate_data.py
+      - name: Commit data diff
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "data: refresh league figures"
+          file_pattern: "static/data/**.json"

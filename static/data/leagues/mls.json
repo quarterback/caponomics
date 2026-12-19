@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "mls",
+  "name": "MLS \u2014 30 teams",
+  "sport": "soccer",
+  "currency": "USD",
+  "season": "2026",
+  "asOf": "2026-01-25",
+  "sources": [
+    {
+      "label": "MLSPA CBA 2026 figures via salary-cap explainer",
+      "url": "https://sportsorca.com/soccer/mls/mls-salary-cap-2026-dp-gam-u22/",
+      "retrieved": "2026-12-19",
+      "note": "Team Salary Budget $6,425,000; max budget charge $803,125; GAM $3.28M/team; discretionary TAM $2.125M; senior min $113,400; reserve min $88,025."
+    },
+    {
+      "label": "MLS Communications 2026 GAM release",
+      "url": "https://www.sixonefivesoccer.com/mls-releases-2026-gam-totals-available-to-all-clubs/",
+      "retrieved": "2026-12-19",
+      "note": "GAM snapshots per club, pre-compliance. Per-team wage bills refresh from the MLSPA salary guide (fall 2026 edition published Nov 2026)."
+    }
+  ],
+  "rosterRules": {
+    "seniorRoster": 20,
+    "maxRoster": 30,
+    "seniorMinimum": 113400,
+    "reserveMinimum": 88025
+  },
+  "teams": [
+    {
+      "id": "ATL",
+      "name": "Atlanta United",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "ATX",
+      "name": "Austin FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "CLT",
+      "name": "Charlotte FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "CHI",
+      "name": "Chicago Fire",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "CIN",
+      "name": "FC Cincinnati",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "CLB",
+      "name": "Columbus Crew",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "COL",
+      "name": "Colorado Rapids",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "DAL",
+      "name": "FC Dallas",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "DC",
+      "name": "D.C. United",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "HOU",
+      "name": "Houston Dynamo",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "LA",
+      "name": "LA Galaxy",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "LAFC",
+      "name": "Los Angeles FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "MIA",
+      "name": "Inter Miami",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota United",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "MTL",
+      "name": "CF Montreal",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "NSH",
+      "name": "Nashville SC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "NE",
+      "name": "New England Revolution",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "NYC",
+      "name": "New York City FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "NYRB",
+      "name": "New York Red Bulls",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "ORL",
+      "name": "Orlando City",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "PHI",
+      "name": "Philadelphia Union",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "POR",
+      "name": "Portland Timbers",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "RSL",
+      "name": "Real Salt Lake",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "SD",
+      "name": "San Diego FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "SEA",
+      "name": "Seattle Sounders",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "SJ",
+      "name": "San Jose Earthquakes",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "SKC",
+      "name": "Sporting Kansas City",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "STL",
+      "name": "St. Louis City",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "TOR",
+      "name": "Toronto FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    },
+    {
+      "id": "VAN",
+      "name": "Vancouver Whitecaps",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 30,
+      "stars": [],
+      "note": "Populate from MLSPA Fall 2026 salary guide; previous bundle values (12-22M) were plausible total comp but unsourced."
+    }
+  ]
+}

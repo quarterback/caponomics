@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "nwsl",
+  "name": "NWSL \u2014 16 teams",
+  "sport": "soccer",
+  "currency": "USD",
+  "season": "2026",
+  "asOf": "2026-10-27",
+  "sources": [
+    {
+      "label": "NWSL 2026 competition rules release",
+      "url": "https://www.nwslsoccer.com/news/nwsl-releases-competition-rules-updates-for-2026-season",
+      "retrieved": "2026-12-19",
+      "note": "$3.5M base salary cap, 22-26 player roster, $605K net transfer threshold."
+    },
+    {
+      "label": "ESPN NWSL GM survey (Oct 2026)",
+      "url": "https://www.espn.com/soccer/story/_/id/50270130/nwsl-gm-survey-teams-cheat-rodman-rule-uswnt-world-cup-anonymous-2026",
+      "retrieved": "2026-12-19",
+      "note": "Effective cap $3.7M in 2026 with revenue sharing; High Impact Player rule allows up to $1M above cap; 16 clubs (Boston Legacy and Denver Summit joined in 2026). Minimum salary $50,500."
+    }
+  ],
+  "rosterRules": {
+    "minRoster": 22,
+    "maxRoster": 26,
+    "minimumSalary": 50500
+  },
+  "teams": [
+    {
+      "id": "ANG",
+      "name": "Angel City FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "BAY",
+      "name": "Bay FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "BOS",
+      "name": "Boston Legacy FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "CHI",
+      "name": "Chicago Stars FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "DEN",
+      "name": "Denver Summit FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "GFC",
+      "name": "NJ/NY Gotham FC",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "HOU",
+      "name": "Houston Dash",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "KC",
+      "name": "Kansas City Current",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "NC",
+      "name": "North Carolina Courage",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "ORL",
+      "name": "Orlando Pride",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "POR",
+      "name": "Portland Thorns",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "LOU",
+      "name": "Racing Louisville",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "SD",
+      "name": "San Diego Wave",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "SEA",
+      "name": "Seattle Reign",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "UTA",
+      "name": "Utah Royals",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    },
+    {
+      "id": "WAS",
+      "name": "Washington Spirit",
+      "payroll": null,
+      "payrollType": "unknown",
+      "status": "needs-data",
+      "fillTo": 24,
+      "stars": []
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "id": "mlb",
+  "name": "MLB \u2014 all 30 teams",
+  "sport": "baseball",
+  "currency": "USD",
+  "season": "2026",
+  "asOf": "2026-11-01",
+  "sources": [
+    {
+      "label": "Spotrac 2026 MLB Team Payroll Tracker (final)",
+      "url": "https://www.spotrac.com/mlb/payroll/2026",
+      "retrieved": "2026-12-19",
+      "note": "Total payroll allocations including 26-man roster, injured and retained salaries. Final 2026 regular-season figures."
+    }
+  ],
+  "rosterRules": {
+    "activeRoster": 26,
+    "minRoster": 24,
+    "minimumSalary": 780000,
+    "minimumSalaryNote": "2026 league minimum per 2022-26 CBA schedule. CBA expired Dec 1, 2026; 2027 minimum not yet set."
+  },
+  "teams": [
+    {
+      "id": "NYM",
+      "name": "New York Mets",
+      "payroll": 345165305,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [
+        {
+          "name": "Juan Soto",
+          "pos": "OF",
+          "salary": 51000000,
+          "service": 7
+        }
+      ],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "LAD",
+      "name": "Los Angeles Dodgers",
+      "payroll": 339319244,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [
+        {
+          "name": "Shohei Ohtani",
+          "pos": "DH",
+          "salary": 70000000,
+          "service": 8
+        },
+        {
+          "name": "Mookie Betts",
+          "pos": "OF",
+          "salary": 30400000,
+          "service": 12
+        }
+      ],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "NYY",
+      "name": "New York Yankees",
+      "payroll": 306689555,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [
+        {
+          "name": "Aaron Judge",
+          "pos": "OF",
+          "salary": 40000000,
+          "service": 9
+        },
+        {
+          "name": "Gerrit Cole",
+          "pos": "SP",
+          "salary": 36000000,
+          "service": 12
+        }
+      ],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "PHI",
+      "name": "Philadelphia Phillies",
+      "payroll": 291951676,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "TOR",
+      "name": "Toronto Blue Jays",
+      "payroll": 275309179,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "ATL",
+      "name": "Atlanta Braves",
+      "payroll": 263462438,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "CHC",
+      "name": "Chicago Cubs",
+      "payroll": 250319956,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "HOU",
+      "name": "Houston Astros",
+      "payroll": 239838783,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "SD",
+      "name": "San Diego Padres",
+      "payroll": 218252715,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "BOS",
+      "name": "Boston Red Sox",
+      "payroll": 207988016,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "DET",
+      "name": "Detroit Tigers",
+      "payroll": 202081991,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "ARI",
+      "name": "Arizona Diamondbacks",
+      "payroll": 192670027,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "TEX",
+      "name": "Texas Rangers",
+      "payroll": 191262798,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "SF",
+      "name": "San Francisco Giants",
+      "payroll": 190174131,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "LAA",
+      "name": "Los Angeles Angels",
+      "payroll": 182509023,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "SEA",
+      "name": "Seattle Mariners",
+      "payroll": 170071014,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "BAL",
+      "name": "Baltimore Orioles",
+      "payroll": 167039211,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "KC",
+      "name": "Kansas City Royals",
+      "payroll": 149648742,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "MIL",
+      "name": "Milwaukee Brewers",
+      "payroll": 146731320,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "CIN",
+      "name": "Cincinnati Reds",
+      "payroll": 127442248,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "COL",
+      "name": "Colorado Rockies",
+      "payroll": 120746751,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota Twins",
+      "payroll": 115748036,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "PIT",
+      "name": "Pittsburgh Pirates",
+      "payroll": 106728501,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "CHW",
+      "name": "Chicago White Sox",
+      "payroll": 103330141,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "WSH",
+      "name": "Washington Nationals",
+      "payroll": 101639888,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "ATH",
+      "name": "Athletics",
+      "payroll": 98948812,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "TB",
+      "name": "Tampa Bay Rays",
+      "payroll": 95615469,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "STL",
+      "name": "St. Louis Cardinals",
+      "payroll": 94817098,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "MIA",
+      "name": "Miami Marlins",
+      "payroll": 83298123,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    },
+    {
+      "id": "CLE",
+      "name": "Cleveland Guardians",
+      "payroll": 72846014,
+      "payrollType": "totalAllocations",
+      "status": "verified",
+      "fillTo": 26,
+      "stars": [],
+      "starsNote": "Named players use contract AAV figures (approximate). Removed Clayton Kershaw (retired after 2025 season)."
+    }
+  ]
+}

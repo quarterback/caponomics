@@ -74,9 +74,15 @@ export function fmtMoney(v: number, cur: Currency = 'USD'): string {
     if (n >= 1e5) return `${sign}${s}${(n / 1e5).toFixed(0)} L`
     return `${sign}${s}${n.toLocaleString('en-IN')}`
   }
+  if (n >= 1_000_000_000) {
+    const b = Math.round(n / 100_000_000) / 10
+    return `${sign}${s}${b % 1 === 0 ? b.toFixed(0) : b.toFixed(1)}B`
+  }
   if (n >= 1_000_000) {
-    const m = n / 1_000_000
-    return `${sign}${s}${m >= 100 ? m.toFixed(0) : m.toFixed(m % 1 === 0 ? 0 : 1)}M`
+    // One decimal unless the figure is whole: $258.2M, not $258M, because cap
+    // figures are negotiated to the hundred thousand.
+    const m = Math.round(n / 100_000) / 10
+    return `${sign}${s}${m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)}M`
   }
   if (n >= 10_000) return `${sign}${s}${(n / 1000).toFixed(0)}K`
   return `${sign}${s}${n.toLocaleString('en-US')}`

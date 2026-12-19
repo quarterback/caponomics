@@ -19,51 +19,55 @@ and instantly find out.
 
 ```bash
 npm install
-npm run dev        # dev server (Vite)
-npm run build      # static build → dist/
+npm run dev        # dev server
+npm run build      # static build to dist/
 npm run preview    # serve the built app
-npm test           # engine unit tests (Vitest)
+npm test           # engine tests (Vitest)
+npm run check      # type check (svelte-check)
 ```
 
-Fully client-side (React + TypeScript + Vite). No backend — all cap math runs in the browser and it
-deploys as a static site.
+Needs Node 22.17 or later. Fully client-side: SvelteKit 3 and Svelte 5 with the static adapter,
+no backend. All cap math runs in the browser, and the app works offline once loaded (it is a
+progressive web app with its own service worker).
 
 ## Deploy (Vercel / Netlify)
 
-It's a static SPA, so hosting is zero-infrastructure. Config for both platforms is committed:
-
-- **Vercel** — Import the repo at [vercel.com/new](https://vercel.com/new). `vercel.json` sets the
-  Vite framework preset, `npm run build`, `dist/` output, and SPA fallback. Nothing to configure.
-- **Netlify** — "Add new site → Import an existing project" at
-  [app.netlify.com](https://app.netlify.com/start). `netlify.toml` sets the build command, publish
-  dir, Node version, and SPA redirect.
-
-Either platform auto-builds on every push to the branch. The build is portable (relative asset
-paths via `base: './'`), so it also works from a GitHub Pages project subpath if you'd rather host
-there.
+`vercel.json` sets the framework to Other, `npm run build`, the `dist/` output, the single-page
+rewrites, and cache headers that let the service worker and data files update promptly.
+`netlify.toml` does the same for Netlify. Either platform rebuilds on every push.
 
 ## How it's built
 
-The extensibility spine is a flat catalog of small **mechanic modules**, each keyed by a string
-`kind`. Inventing a mechanic = add one module + one catalog entry.
+- `src/engine/` is the pure, framework-free engine. `evaluateRuleset(league, ruleset)` returns a
+  `ComplianceReport`, run per team and year in three phases (environment, charge, validate).
+  - `module.ts`: the `CapModuleDef` interface and the param schema that generates each rule's
+    settings form.
+  - `catalog.ts`: the `MODULE_CATALOG` / `MODULE_MAP` registry.
+  - `modules/`: one file per mechanic (`hardCap`, `luxuryTax`, `apron`, `maxContract`, and so on).
+  - `serialize.ts`: rulesets are plain JSON, saved to files or shared in the URL hash.
+- `static/data/` is the data layer: league payrolls and sourced cap systems as JSON, each with
+  sources and an as-of date, checked by `scripts/validate_data.py` against `schemas/`. See
+  `docs/sources.md` and `docs/integration-notes.md`.
+- `src/lib/data/` loads those files (`leagues.ts`, `systems.ts`). Leagues without a sourced
+  system keep their illustrative TypeScript presets in `src/presets/`.
+- `src/lib/ds/` is the design system: tokens (`tokens.css`), the header, sheets, the scrubbable
+  number, the switch, the settings form and the undo toast. It is self-contained so the same
+  folder can be copied into Lottery Lab.
+- `src/lib/cap/` is the Cap system screen: rule sentences, the team chart with draggable lines,
+  the team panel and the sortable table.
+- `src/lib/rulebook/` is the shared screen for the Expansion draft and Cup format tools.
+- `src/routes/` holds the three pages (`/`, `/expansion`, `/cup`) and the root layout.
+- `src/service-worker/` precaches the app and data for offline use.
 
-- `src/engine/` — the pure, framework-free engine. `evaluateRuleset(league, ruleset) →
-  ComplianceReport`, run per team/year in three phases (environment → charge → validate).
-  - `module.ts` — the `CapModuleDef` interface + param schema (drives auto-generated forms).
-  - `catalog.ts` — `MODULE_CATALOG` / `MODULE_MAP` registry.
-  - `modules/` — one file per mechanic (`hardCap`, `luxuryTax`, `apron`, `maxContract`, …).
-  - `serialize.ts` — rulesets are plain JSON (save / load / share via URL hash).
-- `src/presets/` — the four majors plus MLS/NWSL/PWHL and a blank, each a `Ruleset` literal. The
-  fact that real leagues are *just presets* is the proof the generator is real.
-- `src/data/rosters/` — sample rosters (decoupled from rulesets; any roster runs against any system).
-- `src/ui/` — the React app shell (sidebar palette · workspace ruleset builder · compliance panel).
+Shared links from the earlier version keep working: `#r=` opens a cap system, and `#x=` and `#c=`
+redirect to the Expansion draft and Cup format pages.
 
 There's also a second surface built on the same spine: the **Expansion Draft** tab
 (`src/engine/expansion/`), a rules *constructor* for expansion-draft models. Compose protection
 schemes, exemptions, exposure minimums, selection limits, rounds, and financial windows from the
 same kind of mix-and-match modules; load historical presets (NHL 2021, WNBA 2026 two-team, MLS,
-NBA 1988–2004, NFL 2002, MLB 1992/1997) or invent your own. It renders the model as a
-plain-language rulebook — with side-by-side comparison against any preset — and deliberately
+NBA 1988 to 2004, NFL 2002, MLB 1992/1997) or invent your own. It renders the model as a
+plain-language rulebook with side-by-side comparison against any preset — and deliberately
 runs no "who would get picked" simulation. See `docs/expansion-draft-plan.md`.
 
 A third surface, the **Cup Format** tab (`src/engine/cup/`), builds an in-season cup from rules:

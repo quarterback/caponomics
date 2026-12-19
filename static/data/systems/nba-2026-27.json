@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "nba-2026-27",
+  "name": "NBA 2026-27 (current CBA)",
+  "sport": "basketball",
+  "currency": "USD",
+  "seasonYears": [
+    2026
+  ],
+  "asOf": "2026-10-01",
+  "status": "current",
+  "sources": [
+    {
+      "label": "NBA 2026-27 salary cap announcement via HoopsHype",
+      "url": "https://hoopshype.com/salaries/teams/",
+      "retrieved": "2026-12-19",
+      "note": "Cap $164,961,000; floor $148,465,000 (90%); tax $200,428,000; first apron $209,015,000; second apron $221,686,000. Announced June 30, 2026."
+    }
+  ],
+  "modules": [
+    {
+      "kind": "capFormula",
+      "params": {
+        "mode": "fixed",
+        "fixedCap": 164961000
+      }
+    },
+    {
+      "kind": "salaryFloor",
+      "params": {
+        "mode": "percentOfCap",
+        "percent": 90,
+        "penalty": "payShortfall"
+      }
+    },
+    {
+      "kind": "luxuryTax",
+      "params": {
+        "thresholdMode": "fixed",
+        "threshold": 200428000,
+        "brackets": [
+          {
+            "upTo": 5000000,
+            "rate": 150
+          },
+          {
+            "upTo": 10000000,
+            "rate": 175
+          },
+          {
+            "upTo": 15000000,
+            "rate": 250
+          },
+          {
+            "upTo": 20000000,
+            "rate": 325
+          },
+          {
+            "upTo": 0,
+            "rate": 425
+          }
+        ],
+        "isRepeater": false,
+        "repeaterSurchargePct": 100
+      }
+    },
+    {
+      "kind": "apron",
+      "params": {
+        "level": 1,
+        "thresholdMode": "fixed",
+        "threshold": 209015000,
+        "restrictions": [
+          "noSignAndTrade",
+          "noTaxpayerMLE",
+          "takeBackLimit"
+        ]
+      }
+    },
+    {
+      "kind": "apron",
+      "params": {
+        "level": 2,
+        "thresholdMode": "fixed",
+        "threshold": 221686000,
+        "restrictions": [
+          "frozenDraftPick",
+          "noAggregation",
+          "noBuyoutStretch"
+        ]
+      }
+    },
+    {
+      "kind": "maxContract",
+      "params": {
+        "tiers": [
+          {
+            "minService": 0,
+            "pctOfCap": 25
+          },
+          {
+            "minService": 7,
+            "pctOfCap": 30
+          },
+          {
+            "minService": 10,
+            "pctOfCap": 35
+          }
+        ]
+      }
+    },
+    {
+      "kind": "minimumSalary",
+      "params": {
+        "mode": "byService",
+        "flat": 1270000
+      },
+      "note": "NBA minimums scale by years of service (~$1.27M rookie to ~$3.9M at 10+ years). Previous preset used a flat $1.2M for everyone, which understates veteran minimums."
+    },
+    {
+      "kind": "rosterLimits",
+      "params": {
+        "min": 14,
+        "max": 15
+      }
+    }
+  ]
+}

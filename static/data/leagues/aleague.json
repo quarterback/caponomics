@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "aleague",
+  "name": "A-League (Australia) \u2014 13 clubs",
+  "sport": "soccer",
+  "currency": "AUD",
+  "season": "2026-27",
+  "asOf": "2025-10-01",
+  "sources": [
+    {
+      "label": "Carry-forward from caponomics app bundle",
+      "url": "https://capbuffet.com",
+      "retrieved": "2026-12-19",
+      "note": "A-League salary cap ~AUD 3.0M with marquee exemptions; confirm current figure with the APL."
+    }
+  ],
+  "teams": [
+    {
+      "id": "ADL",
+      "name": "Adelaide United",
+      "payroll": 2500000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "BRI",
+      "name": "Brisbane Roar",
+      "payroll": 2400000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "CCM",
+      "name": "Central Coast Mariners",
+      "payroll": 2300000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MCY",
+      "name": "Melbourne City",
+      "payroll": 2800000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MVC",
+      "name": "Melbourne Victory",
+      "payroll": 2700000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "NEW",
+      "name": "Newcastle Jets",
+      "payroll": 2200000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "PER",
+      "name": "Perth Glory",
+      "payroll": 2350000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "SYD",
+      "name": "Sydney FC",
+      "payroll": 2900000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "WSW",
+      "name": "Western Sydney Wanderers",
+      "payroll": 2600000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "WEL",
+      "name": "Wellington Phoenix",
+      "payroll": 2400000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "MAC",
+      "name": "Macarthur FC",
+      "payroll": 2400000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "WUN",
+      "name": "Western United",
+      "payroll": 2550000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    },
+    {
+      "id": "AUC",
+      "name": "Auckland FC",
+      "payroll": 2800000,
+      "payrollType": "estimate",
+      "status": "carry-forward",
+      "stars": []
+    }
+  ]
+}
