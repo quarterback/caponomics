@@ -74,6 +74,13 @@ Fixed:
 - The rank-decay description said a ballot loses value "each time it moves". Extra-vote moves are
   not reduced, so it now says "each time its candidate is removed".
 
-Not fixed, and listed in the README: write-in totals on the Portland ballots, the certified
+- Write-ins on the Portland ballots. The converter merged every write-in column into one
+  candidate. The county counts only the "Uncertified Write In" column; a mark on a numbered
+  write-in line counts as a mark but is not a choice. With that rule, all four districts match the
+  certified valid-ballot totals, thresholds and first-round write-in totals (District 1: 42,871
+  ballots, threshold 10,718, 277 write-ins). The four data files were regenerated from the county's
+  cast vote records, downloaded from the links on multco.us.
+
+Not fixed, and listed in the README: the certified
 report's final extra-vote round, the single-seat majority rule, and "votes that ran out" for
 systems with a separate count.
