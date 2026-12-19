@@ -1,14 +1,10 @@
 # Cap Buffet
 
-**Salary Cap Imagineering** — a sport-agnostic salary-cap *system constructor* and compliance
-checker. Think "the NBA Trade Machine, but for cap-*system construction*." Compose a cap system out
-of reusable mechanic modules (hard cap, aprons, luxury tax, floor, max-contract rules, exceptions,
-revenue→cap formula…), load any roster, and see the cap sheet + whether it's legal and what
-penalties apply.
+**Salary Cap Imagineering**
 
-Because roster data and rulesets are fully decoupled, you can **mix and match across leagues** —
-*"What would a second apron look like in the NFL? What if NBA teams had to use the hockey cap?"* —
-and instantly find out.
+Build a salary cap, pick a roster and see whether the team can keep it. Try the hockey cap on an NBA roster or give the NFL a second spending threshold like the NBA's second apron. You can set a payroll floor, tax teams for overspending or make exceptions for individual contracts.
+
+In [one test](src/engine/__tests__/workarounds.test.ts), three players earn $50 million, $40 million and $30 million. The team is $20 million over a $100 million cap. Add an amnesty rule that excludes the largest contract and the team has $30 million to spare. The players and salaries stay the same. Only the amount the league counts changes.
 
 > It's a **calculator, not a prescription.** It computes the *consequences* of whatever rules you
 > invent and passes no judgment on whether a cap design is good or fair. Financials are arbitrary —
