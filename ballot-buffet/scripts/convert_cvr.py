@@ -14,7 +14,12 @@ Ballots are read the way Portland City Code 2.08.030(A) says:
   - a rank with more than one candidate marked (an overvote) is skipped;
   - a candidate ranked more than once counts at the highest rank only;
   - a ballot with no usable ranking is left out.
-All write-in columns are merged into one candidate, "Write-in".
+Write-ins follow the county's certified count. Each contest has numbered write-in
+lines ("Write-in-120") and one "Uncertified Write In" column. Only the uncertified
+column is a countable choice, shown as "Write-in". A mark on a numbered line still
+counts as a mark, so it can make an overvote, but it is not a choice: that rank is
+skipped. Read this way, the valid-ballot totals and first-round write-in totals match
+the certified results in all four 2024 council districts.
 
 Identical rankings are grouped, so the output is a list of [count, ranking]
 pairs, with candidates stored as indexes to keep the file small.
@@ -33,14 +38,18 @@ with open(src, newline='', encoding='utf-8-sig') as f:
         if not h.startswith('Choice_'):
             continue
         parts = h.split(':')
-        cand = WRITE_IN if re.search(r'(?i)write.?in', parts[4]) else parts[4]
+        cand = parts[4]
+        if re.match(r'(?i)write-in-\d+$', cand):
+            cand = None  # a numbered write-in line: a mark, but not a choice
+        elif re.search(r'(?i)write.?in', cand):
+            cand = WRITE_IN
         cols.append((i, cand, int(parts[2])))
         m = re.search(r'Number of Winners (\d+)', parts[3])
         if m:
             seats = int(m.group(1))
     candidates = []
     for _, c, _ in cols:
-        if c not in candidates:
+        if c is not None and c not in candidates:
             candidates.append(c)
     max_rank = max(k for _, _, k in cols)
 
@@ -67,6 +76,9 @@ with open(src, newline='', encoding='utf-8-sig') as f:
                 flags.add('overvote')
                 continue
             c = next(iter(marks))
+            if c is None:
+                flags.add('uncounted_write_in')
+                continue
             if c in ranking:
                 flags.add('repeated_candidate')
                 continue

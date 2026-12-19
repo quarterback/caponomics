@@ -24,20 +24,36 @@ const CERTIFIED: Record<number, string[]> = {
   4: ['Clark', 'Green', 'Zimmerman'],
 }
 
+const CERTIFIED_TOTALS: Record<number, [number, number]> = {
+  1: [42871, 10718],
+  2: [77157, 19290],
+  3: [84515, 21129],
+  4: [76717, 19180],
+}
+
 describe('Portland 2024 cast vote records', () => {
   for (const n of [1, 2, 3, 4]) {
     it(`District ${n}: the Portland count elects the certified winners`, () => {
       const p = load(n)
       const r = runCount(p, portland, 3)
       expect(r.winners.map((w) => w.id).sort()).toEqual(CERTIFIED[n])
-      // 25% of the valid ballots, plus one, fractions dropped.
-      expect(r.quota).toBe(Math.floor(r.total / 4) + 1)
+      // Valid ballots and threshold from the county's certified count.
+      expect(r.total).toBe(CERTIFIED_TOTALS[n]![0])
+      expect(r.quota).toBe(CERTIFIED_TOTALS[n]![1])
       // Vote value is conserved to within rounding.
       const last = r.rounds[r.rounds.length - 1]!
       const held = Object.values(last.tallies).reduce((s, v) => s + v, 0)
       expect(Math.abs(held + last.exhausted + last.lost - r.total)).toBeLessThan(5)
     })
   }
+
+  it('District 1 matches certified first-round and final figures', () => {
+    const r = runCount(load(1), portland, 3)
+    expect(r.rounds[0]!.tallies['Avalos']).toBe(8297)
+    expect(r.rounds[0]!.tallies['Write-in']).toBe(277)
+    // Dunphy is seated below the threshold with 9,749.63 votes.
+    expect(r.winners.find((w) => w.id === 'Dunphy')!.tally).toBeCloseTo(9749.63, 1)
+  })
   it('District 1: bottom-two runoff seats Routh where Portland seats Dunphy', () => {
     const p = load(1)
     expect(runCount(p, system('btr-wigm'), 3).winners.map((w) => w.id).sort()).toEqual(['Avalos', 'Routh', 'Smith'])

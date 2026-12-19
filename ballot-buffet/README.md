@@ -51,10 +51,10 @@ district loads when you choose it. The Portland preset elects the certified winn
 
 | District | Valid ballots | Candidates | Distinct rankings |
 | --- | --- | --- | --- |
-| 1 | 42,972 | 16 and write-ins | 18,970 |
-| 2 | 77,209 | 22 and write-ins | 41,191 |
-| 3 | 84,569 | 30 and write-ins | 40,736 |
-| 4 | 76,776 | 30 and write-ins | 38,281 |
+| 1 | 42,871 | 16 and write-ins | 18,894 |
+| 2 | 77,157 | 22 and write-ins | 41,108 |
+| 3 | 84,515 | 30 and write-ins | 40,703 |
+| 4 | 76,717 | 30 and write-ins | 38,257 |
 
 To add another contest, download its cast vote record from the county and run:
 
@@ -105,12 +105,12 @@ advice.
 
 - The generated district is synthetic. The real sets are a re-tally: voters ranked as they did
   under the current rules, and would not necessarily rank the same way under different ones.
-- The real counts elect the certified winners in all four districts. Totals and thresholds run
-  slightly high (District 1: 42,972 ballots and a threshold of 10,744, against the certified 42,871
-  and 10,718). The whole gap is write-ins: the converter merges every write-in column into one
-  candidate, and the county counted only some of them. Once the write-in is removed, each
-  candidate's total matches the certified count. Fixing it needs the county's cast vote record
-  files, which are not in this repo.
+- The real counts elect the certified winners in all four districts. Valid-ballot totals,
+  thresholds and first-round write-in totals match the certified count in all four (a test pins
+  them), and District 1's final tallies match to the cent. Later rounds in Districts 2 to 4 were
+  checked against a transcription of the county's tables, not the county's own files.
+- The county's files are linked from its "Turnout and statistics, November 2024 general election"
+  page on multco.us. They are 100 to 160 MB each and are not kept in this repo.
 - The count stops when the last seat is filled. The certified report also moves the last winners'
   extra votes, so it shows one more round in Districts 2, 3 and 4.
 - With one seat, the Portland preset still uses the multi-seat rules, not the single-seat majority
