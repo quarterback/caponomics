@@ -80,7 +80,7 @@
   .rule:first-child { border-top: 0; }
   .top { display: flex; align-items: center; gap: 12px; }
   h3 { margin: 0; font-size: var(--t-md); font-weight: 600; }
-  .sent { margin: 4px 0 0; font-size: var(--t-lg); line-height: 1.45; font-weight: 500; }
+  .sent { margin: 4px 0 0; font-size: var(--t-ml); line-height: 1.5; }
   .off .sent { color: var(--muted); }
   .tools { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 2px; }
   .tools .btn--link { min-height: 36px; font-size: var(--t-sm); }

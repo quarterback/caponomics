@@ -105,7 +105,7 @@
   .chart { position: relative; }
   .qlabel { margin: 0 0 6px; font-size: var(--t-xs); font-weight: 600; color: var(--cap); }
   .bars { list-style: none; margin: 0; padding: 0; }
-  .bars li { display: grid; grid-template-columns: minmax(120px, 15em) minmax(0, 1fr) 9.5em; align-items: center; column-gap: 12px; border-top: 1px solid var(--line); }
+  .bars li { display: grid; grid-template-columns: minmax(120px, 15em) minmax(0, 1fr) 12.5em; align-items: center; column-gap: 12px; border-top: 1px solid var(--line); }
   .bars li.sel { background: var(--surface); }
   .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: var(--target); padding: 4px 0 4px 8px; border: 0; background: none; text-align: left; cursor: pointer; font-size: var(--t-sm); font-weight: 500; }
   .nm { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }

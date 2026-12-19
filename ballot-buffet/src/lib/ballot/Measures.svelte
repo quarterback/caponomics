@@ -14,28 +14,28 @@
   <h2 id="meas-h">What this count did</h2>
   <dl class="rows">
     <div>
-      <dt>Least-supported winner</dt>
-      <dd><strong class="num">{pct(m.minMandate)}</strong>{#if m.weakest}<span>&nbsp;of voters ranked {ballot.name(m.weakest)} in their top three</span>{/if}</dd>
+      <dt>Least-supported winner{#if m.weakest}<span class="why">Share of voters who ranked {ballot.name(m.weakest)} in their top three</span>{/if}</dt>
+      <dd class="num">{pct(m.minMandate)}</dd>
     </div>
     <div>
-      <dt>Voters who ranked a winner</dt>
-      <dd><strong class="num">{pct(m.represented)}</strong><span>&nbsp;anywhere on their ballot</span></dd>
+      <dt>Voters who ranked a winner<span class="why">Anywhere on their ballot</span></dt>
+      <dd class="num">{pct(m.represented)}</dd>
     </div>
     <div>
       <dt>Voters whose first choice won</dt>
-      <dd><strong class="num">{pct(m.firstChoiceWon)}</strong></dd>
+      <dd class="num">{pct(m.firstChoiceWon)}</dd>
     </div>
     <div>
-      <dt>Votes that ran out</dt>
-      <dd><strong class="num">{pct(m.inactive)}</strong><span>&nbsp;{result.lost / result.total > 0.002 ? `includes ${num(result.lost)} votes discarded by rule` : 'ballots with no choices left'}</span></dd>
+      <dt>Votes that ran out<span class="why">{result.lost / result.total > 0.002 ? `Includes ${num(result.lost)} votes discarded by rule` : 'Ballots with no choices left'}</span></dt>
+      <dd class="num">{pct(m.inactive)}</dd>
     </div>
     <div>
-      <dt>Seated below the threshold</dt>
-      <dd><strong class="num">{m.belowQuota.length}</strong>{#if m.belowQuota.length}<span>&nbsp;{m.belowQuota.map((id) => ballot.name(id)).join(', ')}</span>{/if}</dd>
+      <dt>Seated below the threshold{#if m.belowQuota.length}<span class="why">{m.belowQuota.map((id) => ballot.name(id)).join(', ')}</span>{/if}</dt>
+      <dd class="num">{m.belowQuota.length}</dd>
     </div>
     <div>
-      <dt>Losers preferred to a winner</dt>
-      <dd><strong class="num">{m.upsets.length}</strong>{#if up}<span>&nbsp;{ballot.name(up.loser)} beats {ballot.name(up.winner)} {num(up.forLoser)} to {num(up.forWinner)} head to head</span>{/if}</dd>
+      <dt>Losers preferred to a winner{#if up}<span class="why">{ballot.name(up.loser)} beats {ballot.name(up.winner)} {num(up.forLoser)} to {num(up.forWinner)} head to head</span>{/if}</dt>
+      <dd class="num">{m.upsets.length}</dd>
     </div>
   </dl>
 
@@ -54,7 +54,7 @@
   {#each result.notes as n (n)}<p class="note">{sentence(n)}</p>{/each}
 
   <h3>Portland law</h3>
-  <p class="fit">{fit.label}</p>
+  <p class="fit">{fit.label}.</p>
   <ul class="reasons">
     {#each fit.reasons as r (r)}<li>{r}</li>{/each}
   </ul>
@@ -64,17 +64,15 @@
   h2 { margin: 0; font-size: var(--t-lg); line-height: 1.25; }
   h3 { margin: 24px 0 0; font-size: var(--t-md); font-weight: 600; }
   .rows { margin: 8px 0 0; font-size: var(--t-sm); }
-  .rows div { padding: 10px 0; border-top: 1px solid var(--line); }
-  dt { color: var(--muted); }
-  dd { margin: 2px 0 0; }
-  dd strong { font-size: var(--t-md); }
-  dd span { color: var(--muted); }
+  .rows div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  dd { margin: 0; font-weight: 600; text-align: right; }
+  .why { display: block; margin-top: 2px; color: var(--muted); font-size: var(--t-xs); }
   .camps { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: var(--t-sm); }
   .camps caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
   .camps th, .camps td { padding: 8px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
   .camps thead th { color: var(--muted); border-top: 0; }
   .r { text-align: right !important; }
   .note { margin: 12px 0 0; font-size: var(--t-sm); }
-  .fit { margin: 4px 0 0; font-weight: 600; }
+  .fit { margin: 4px 0 0; }
   .reasons { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--t-sm); }
 </style>

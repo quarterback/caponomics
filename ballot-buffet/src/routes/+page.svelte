@@ -88,8 +88,8 @@
 <Header brand={BRAND} tabs={TABS} active="count" onshare={share} {copied} items={menu} />
 
 <div class="score" aria-live="polite">
-  <p class="big">{list(result.winners.map((w) => ballot.name(w.id)))} {result.winners.length === 1 ? 'wins' : 'win'}</p>
-  <p class="detail">
+  <p class="score-in">
+    <strong>{list(result.winners.map((w) => ballot.name(w.id)))} {result.winners.length === 1 ? 'wins' : 'win'}.</strong>
     {#if ballot.isPortland}Portland’s 2024 count, {seatsWord(ballot.seats)}.
     {:else if same}The same winners as Portland’s current count on these ballots.
     {:else}Portland’s current count elects {list(ballot.baseline.winners.map((w) => ballot.name(w.id)))} on these ballots.{/if}
@@ -189,9 +189,8 @@
 
 <style>
   .wrap { max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 32px) 64px; }
-  .score { position: sticky; top: 0; z-index: 10; padding: 14px clamp(16px, 3vw, 32px); background: var(--score-bg); color: var(--score-ink); }
-  .big { margin: 0; font-size: var(--t-lg); line-height: 1.25; font-weight: 600; }
-  .detail { margin: 4px 0 0; font-size: var(--t-sm); opacity: 0.92; }
+  .score { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .score-in { max-width: 1280px; margin: 0 auto; padding: 10px clamp(16px, 3vw, 32px); font-size: var(--t-sm); }
   .ctx h1 { margin: 0 0 12px; font-size: var(--t-xl); line-height: 1.2; }
   .pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)) auto; gap: 12px 16px; justify-content: start; }
   .stepper { display: flex; align-items: center; gap: 4px; }

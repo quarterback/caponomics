@@ -21,7 +21,6 @@
   import TeamTable from '../lib/cap/TeamTable.svelte'
   import type { StageTeam } from '../lib/cap/types'
   import type { MenuItem } from '../lib/ds/types'
-  import TeamTile from '../lib/ds/TeamTile.svelte'
   import { loadIdentity, type Identity } from '../lib/ds/identity'
 
   let copied = $state(false)
@@ -87,7 +86,7 @@
   const floorLine = $derived(lines.filter((l) => l.kind === 'floor').sort((a, b) => b.value - a.value)[0] ?? null)
   const taxLineValue = $derived(lines.filter((l) => l.kind === 'tax').sort((a, b) => a.value - b.value)[0]?.value ?? null)
 
-  /** Verdict strips: the teams breaking each rule, shown as their tiles. */
+  /** The teams breaking each rule, grouped for the status line. */
   const groups = $derived.by(() => {
     if (!summary) return []
     const byKind = new Map<string, string[]>()
@@ -200,29 +199,16 @@
 {:else if cap.loading || !ruleset || !summary || !loaded}
   <main class="wrap"><p class="loading">Loading the league…</p></main>
 {:else}
-  <div class="score verdict" class:done aria-live="polite">
-    <p class="big"><span class="verdict-num">{summary.illegalCount}</span> <span>of {summary.teamCount} teams break the rules</span></p>
+  <div class="score" aria-live="polite">
+    <p class="score-in">
+      {#if summary.illegalCount === 0}
+        <strong class="ok">All {summary.teamCount} teams are inside the rules.</strong>
+      {:else}
+        <strong>{summary.illegalCount} of {summary.teamCount} teams break the rules</strong>{groups.length ? `: ${groups.map((g) => g.label).join(', ')}.` : '.'}
+      {/if}
+      {taxText}
+    </p>
   </div>
-  {#if groups.length || taxText}
-    <div class="strips verdict" class:done>
-      {#each groups as g (g.kind)}
-        <div class="group">
-          <p class="glabel">{g.label}</p>
-          <ul class="strip">
-            {#each g.teams as t (t.teamId)}
-              {@const look = teamLook(t.teamId)}
-              <li>
-                <button type="button" class="stile" aria-label="{t.teamName}, {moneyWords(t.payroll, currency)}" aria-pressed={t.teamId === cap.selectedTeamId} onclick={() => (cap.selectedTeamId = t.teamId)}>
-                  <TeamTile code={t.teamId} color={look.color} logo={look.logo} />
-                </button>
-              </li>
-            {/each}
-          </ul>
-        </div>
-      {/each}
-      {#if taxText}<p class="glabel tax">{taxText}</p>{/if}
-    </div>
-  {/if}
 
   <main class="wrap">
     <section class="ctx" aria-labelledby="ctx-h">
@@ -366,15 +352,9 @@
   .wrap { max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 32px) 64px; }
   .loading, .err { color: var(--muted); }
   .err { color: var(--cap); }
-  .score { position: sticky; top: 0; z-index: 10; padding-block-end: 10px; }
-  .score.done, .strips.done { background: var(--ok); }
-  .big { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: var(--t-lg); font-weight: 500; }
-  .strips { display: grid; gap: 10px; padding-block: 0 16px; }
-  .group { display: grid; gap: 6px; }
-  .glabel { margin: 0; font-size: var(--t-sm); font-weight: 600; }
-  .strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .stile { display: inline-flex; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
-  .stile[aria-pressed='true'] { box-shadow: 0 0 0 3px #ffffff; }
+  .score { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .score-in { max-width: 1280px; margin: 0 auto; padding: 10px clamp(16px, 3vw, 32px); font-size: var(--t-sm); }
+  .score-in .ok { color: var(--ok); }
   .sysrow { grid-column: 1 / -1; }
   .pick[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
   .ctx h1 { margin: 0 0 12px; font-size: var(--t-xl); line-height: 1.2; }
@@ -401,6 +381,5 @@
   }
   @media (max-width: 560px) {
     .pickers { grid-template-columns: minmax(0, 1fr); }
-    .big { font-size: 1.0625rem; }
   }
 </style>

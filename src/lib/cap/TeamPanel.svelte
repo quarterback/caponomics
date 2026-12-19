@@ -43,8 +43,7 @@
 
 <section class="panel" aria-labelledby="team-h">
   <h2 id="team-h" class="th"><TeamTile code={row.teamId} {color} {logo} />{row.teamName}</h2>
-  <p class="k">Payroll</p>
-  <p class="pay num">{moneyWords(row.payroll, currency)}</p>
+  <p class="pay">Payroll: <strong class="fig">{moneyWords(row.payroll, currency)}</strong></p>
   <div class="meter" aria-hidden="true">
     <div class="fill" class:bad={!row.legal} style:width="{Math.min(100, (row.payroll / scale) * 100)}%"></div>
     {#each lines as l (l.id + l.kind)}
@@ -101,8 +100,7 @@
   .th { display: flex; align-items: center; gap: 10px; }
   .panel { padding: 20px 22px; border-radius: 8px; background: var(--surface); }
   h2 { margin: 0; font-size: var(--t-lg); line-height: 1.2; }
-  .k { margin: 14px 0 0; font-size: var(--t-sm); color: var(--muted); }
-  .pay { margin: 0 0 12px; font-size: var(--t-xl); font-weight: 600; line-height: 1.2; }
+  .pay { margin: 12px 0; }
   .meter { position: relative; height: 12px; border-radius: 6px; background: var(--bg); }
   .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--accent); transition: width 0.3s ease; }
   .fill.bad { background: var(--cap); }

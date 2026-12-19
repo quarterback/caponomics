@@ -175,11 +175,13 @@
   <main class="wrap"><p class="muted">Loading…</p></main>
 {:else}
   {#if summary.stats.length}
-    <dl class="score verdict">
-      {#each summary.stats as s (s.label)}
-        <div><dt>{s.label}</dt><dd class="cond">{s.value}</dd></div>
-      {/each}
-    </dl>
+    <div class="score">
+      <dl class="score-in">
+        {#each summary.stats as s (s.label)}
+          <div><dt>{s.label}</dt><dd class="fig">{s.value}</dd></div>
+        {/each}
+      </dl>
+    </div>
   {/if}
 
   <main class="wrap">
@@ -325,9 +327,12 @@
   .muted { color: var(--muted); }
   .small { font-size: var(--t-sm); }
   .err { color: var(--cap); }
-  .score { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 0; }
-  .score dt { font-size: var(--t-sm); font-weight: 600; }
-  .score dd { margin: 0; font-size: 2.25rem; line-height: 1; }
+  .score { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .score-in { max-width: 1280px; margin: 0 auto; padding: 10px clamp(16px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: var(--t-sm); }
+  .score-in div { display: flex; gap: 6px; }
+  .score-in dt { color: var(--muted); }
+  .score-in dt::after { content: ':'; }
+  .score-in dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
   .sysrow { grid-column: 1 / -1; }
   .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .pick { display: block; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font: inherit; text-align: left; cursor: pointer; }
@@ -335,7 +340,7 @@
   h1 { margin: 0 0 12px; font-size: var(--t-xl); line-height: 1.2; }
   h2 { margin: 0; font-size: var(--t-lg); }
   .pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 12px 16px; }
-  .lead { margin: 14px 0 0; font-size: var(--t-lg); font-weight: 500; }
+  .lead { margin: 14px 0 0; font-size: var(--t-ml); }
   .cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; margin-top: 36px; align-items: start; }
   .list { list-style: none; margin: 8px 0 12px; padding: 0; }
   .rule { padding: 14px 0 10px; border-top: 1px solid var(--line); }
@@ -367,7 +372,6 @@
   @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) {
     .pickers { grid-template-columns: minmax(0, 1fr); }
-    .score { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
-    .score dd { font-size: 1.75rem; }
+    .score { position: static; }
   }
 </style>

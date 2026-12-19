@@ -237,8 +237,7 @@
   .rule { padding: 14px 0 12px; border-top: 1px solid var(--line); }
   .rule:first-child { border-top: 0; }
   h3 { margin: 0; font-size: var(--t-md); font-weight: 600; }
-  .sent { margin: 4px 0 0; font-size: var(--t-lg); line-height: 1.6; font-weight: 500; }
+  .sent { margin: 4px 0 0; font-size: var(--t-ml); line-height: 1.7; }
   .help { margin: 6px 0 0; font-size: var(--t-sm); color: var(--muted); max-width: 46em; }
   .law { margin: 4px 0 0; font-size: var(--t-xs); color: var(--muted); }
-  @media (max-width: 720px) { .sent { font-size: 1.1875rem; } }
 </style>
