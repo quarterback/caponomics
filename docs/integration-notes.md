@@ -4,8 +4,8 @@ For the agent doing the interface build. The goal: no league fact lives in a com
 
 ## What changed
 
-- `public/data/leagues/*.json`: 18 league files. Teams, payrolls, roster rules, sources, `asOf` dates.
-- `public/data/systems/*.json`: 8 cap system presets as data (module kinds and params match `src/engine/modules/` one to one).
+- `static/data/leagues/*.json`: 18 league files. Teams, payrolls, roster rules, sources, `asOf` dates.
+- `static/data/systems/*.json`: 8 cap system presets as data (module kinds and params match `src/engine/modules/` one to one).
 - `schemas/league.schema.json`: contract for league files. CI validates.
 - `scripts/refresh_data.py` + `.github/workflows/refresh-data.yml`: scheduled refresh, tests gate the commit.
 - `docs/sources.md`: every figure's source, status, and the corrections list.
@@ -30,7 +30,7 @@ One engine adjustment needed: `buildLeague()` fills rosters at a flat `fillSalar
 
 ## Consuming systems
 
-Presets in `src/presets/*.ts` become thin loaders over `public/data/systems/*.json`. Module kinds and param shapes already match the engine's catalog, so a preset file is a fetch plus the existing `Td()`/`b()` instantiation path. Keep `blank.ts` (Invent Your Own) as is.
+Presets in `src/presets/*.ts` become thin loaders over `static/data/systems/*.json`. Module kinds and param shapes already match the engine's catalog, so a preset file is a fetch plus the existing `Td()`/`b()` instantiation path. Keep `blank.ts` (Invent Your Own) as is.
 
 New presets worth surfacing in the rail:
 

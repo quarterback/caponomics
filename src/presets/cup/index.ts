@@ -202,7 +202,7 @@ const concacafTiers = model(
   'Invented for this tool. The coefficients are placeholders that set a starting order. They are not Concacaf’s ranking. Edit them and the places for each ranking band.',
 )
 
-const blankCup = model('cup-blank', 'Blank cup', 'any', [])
+const blankCup = model('cup-blank', 'Start from scratch', 'any', [])
 
 export const CUP_PRESETS: CupModel[] = [nbaCup, mlbCup, nhlCup, mlsCup, nwslCup, leaguesCup, championsCup, concacafTiers, blankCup]
 export const CUP_PRESET_MAP: Record<string, CupModel> = Object.fromEntries(CUP_PRESETS.map((p) => [p.id, p]))

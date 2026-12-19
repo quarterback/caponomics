@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate public/data files against their schemas.
+"""Validate static/data files against their schemas.
 
 Runs in CI before and after every refresh. Fails the build on:
   - schema violations
@@ -48,7 +48,7 @@ def check(path: Path) -> list[str]:
 
 def main() -> int:
     all_errors = []
-    for path in sorted((ROOT / "public" / "data" / "leagues").glob("*.json")):
+    for path in sorted((ROOT / "static" / "data" / "leagues").glob("*.json")):
         for err in check(path):
             all_errors.append(f"{path.name}: {err}")
     for err in all_errors:

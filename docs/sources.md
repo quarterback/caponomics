@@ -1,6 +1,6 @@
 # Data sources
 
-Every figure in `public/data/` carries its source in the file itself. This doc is the index, with status as of December 19, 2026.
+Every figure in `static/data/` carries its source in the file itself. This doc is the index, with status as of December 19, 2026.
 
 ## Verified this cycle
 

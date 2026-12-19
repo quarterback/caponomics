@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh caponomics league data files from their declared sources.
 
-Reads each public/data/leagues/*.json, re-pulls the figures its sources
+Reads each static/data/leagues/*.json, re-pulls the figures its sources
 list, and rewrites the file with new values and a bumped asOf. The GitHub
 Action runs this on a schedule and commits the diff; the test suite gates
 the commit, so a broken adapter never publishes.
@@ -35,7 +35,7 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "public" / "data" / "leagues"
+DATA_DIR = Path(__file__).resolve().parent.parent / "static" / "data" / "leagues"
 
 HEADERS = {"User-Agent": "caponomics-data-refresh/1.0 (github.com/quarterback/caponomics)"}
 

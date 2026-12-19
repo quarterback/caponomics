@@ -1,7 +1,7 @@
 name: Refresh league data
 
 # Re-pulls league payroll and cap figures from the sources declared in
-# public/data/leagues/*.json and commits the diff so the site redeploys.
+# static/data/leagues/*.json and commits the diff so the site redeploys.
 # Modeled on the or-tennis-data fetch workflow: tests gate the data commit,
 # because this pipeline writes the numbers the site publishes, and a broken
 # adapter should stop the run, not get committed at four in the morning.
@@ -72,4 +72,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "data: refresh league figures"
-          file_pattern: "public/data/**.json"
+          file_pattern: "static/data/**.json"
