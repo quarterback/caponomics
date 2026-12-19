@@ -12,14 +12,15 @@ Live at **https://ballot.capbuffet.com/** (Vercel project with root directory `b
 
 ```bash
 npm install
-npm run dev        # dev server (Vite)
-npm run build      # static build → dist/
+npm run dev        # dev server
+npm run build      # static build in dist/
 npm test           # engine unit tests (Vitest)
+npm run check      # type check
 ```
 
-Fully client-side (React + TypeScript + Vite), same toolchain and theme as Cap Buffet. This folder is
-self-contained, so it can be lifted into its own repository or deployed by pointing Vercel/Netlify's
-root directory at `ballot-buffet/`.
+A client-side SvelteKit app with the static adapter, on the same design system as Cap Buffet
+(`src/lib/ds/`, copied unchanged from the repo root). This folder is self-contained, so it can be
+lifted into its own repository or deployed by pointing Vercel or Netlify at `ballot-buffet/`.
 
 ## What you can change
 
@@ -38,8 +39,9 @@ Seats are set on the contest, so any rule can be run as a 3-seat district or a s
 
 ## Presets
 
-Portland 2024 · Meek · Warren · Last-parcel Gregory · BTR-WIGM · STV-B · Hare-Mandate STV ·
-2+1 Hybrid · Rank-decay transfers · MCPC · Sequential Mandate RCV · First-choice plurality.
+Portland 2024, Meek method, Warren method, Last-parcel Gregory, Bottom-two runoff, Borda elimination,
+Hare threshold with a separate count, Two-plus-one hybrid, Rank-decay transfers,
+Most-supported group (MCPC), A separate count for each seat, First-choice plurality.
 
 ## Ballot sets
 
@@ -49,15 +51,15 @@ district loads when you choose it. The Portland preset elects the certified winn
 
 | District | Valid ballots | Candidates | Distinct rankings |
 | --- | --- | --- | --- |
-| 1 | 42,972 | 16 and write-ins | 18,970 |
-| 2 | 77,209 | 22 and write-ins | 41,191 |
-| 3 | 84,569 | 30 and write-ins | 40,736 |
-| 4 | 76,776 | 30 and write-ins | 38,281 |
+| 1 | 42,871 | 16 and write-ins | 18,894 |
+| 2 | 77,157 | 22 and write-ins | 41,108 |
+| 3 | 84,515 | 30 and write-ins | 40,703 |
+| 4 | 76,717 | 30 and write-ins | 38,257 |
 
 To add another contest, download its cast vote record from the county and run:
 
 ```bash
-python3 scripts/convert_cvr.py <cvr.csv> public/data/<name>.json "<display name>"
+python3 scripts/convert_cvr.py <cvr.csv> static/data/<name>.json "<display name>"
 ```
 
 Then add an entry to `REAL_SETS` in `src/engine/real.ts`. The script header explains how ballots
@@ -103,13 +105,25 @@ advice.
 
 - The generated district is synthetic. The real sets are a re-tally: voters ranked as they did
   under the current rules, and would not necessarily rank the same way under different ones.
-- The real counts match the certified winners. They have not been checked round by round against
-  the county's certified report, and 14,311 rows in each county file carry a status flag of -1
-  whose meaning is not confirmed. Those rows are included.
+- The real counts elect the certified winners in all four districts. Valid-ballot totals,
+  thresholds and first-round write-in totals match the certified count in all four (a test pins
+  them), and District 1's final tallies match to the cent. Later rounds in Districts 2 to 4 were
+  checked against a transcription of the county's tables, not the county's own files.
+- The county's files are linked from its "Turnout and statistics, November 2024 general election"
+  page on multco.us. They are 100 to 160 MB each and are not kept in this repo.
+- The count stops when the last seat is filled. The certified report also moves the last winners'
+  extra votes, so it shows one more round in Districts 2, 3 and 4.
+- With one seat, the Portland preset still uses the multi-seat rules, not the single-seat majority
+  rule in the code. The winner is the same.
+- "Votes that ran out" covers the main count only. Separate counts for held-out seats are not
+  included, so that figure is not comparable across those systems.
 - Ties are broken deterministically (fewest first choices, then ballot order); Portland draws lots.
 - Meek/Warren use floating-point iteration to a tolerance, not a certified reference implementation.
 - BTR and Borda elimination use the ballots still in play at their current value.
-- MCPC enumerates every committee up to 60,000 combinations, then falls back to a greedy build.
+- MCPC tests every group of winners when the work is small enough (up to 60,000 groups, and 50
+  million group-ballot checks), then builds the group one seat at a time.
+- Only ties for last place in a lowest-vote count add a note. Other ties are broken the same fixed
+  way without one.
 - CPO-STV, Schulze STV, Wright and whole-ballot sampling methods are not implemented.
 
 ## Layout

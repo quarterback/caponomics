@@ -13,6 +13,12 @@
 
 import type { Ballot, CandStatus, CountResult, Profile, Round, System, Winner } from './types'
 
+/** AP style: spell out whole numbers under 10. */
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+const word = (n: number) => (Number.isInteger(n) && n >= 0 && n < 10 ? WORDS[n]! : String(n))
+/** "their first choice" or "their top three choices". */
+const topN = (n: number) => (n === 1 ? 'as their first choice' : `in their top ${word(n)} choices`)
+
 const EPS = 1e-9
 const trunc4 = (x: number) => Math.floor(x * 10000 + 1e-7) / 10000
 
@@ -164,17 +170,23 @@ function stvCount(ballots: Ballot[], ids: string[], system: System, seats: numbe
       phase: 'STV count',
       tallies: { ...t },
       status: { ...status },
-      exhausted,
-      lost,
+      // Tallies are taken at the start of the round, so these are too. Every column then
+      // adds up to the total.
+      exhausted: ex0,
+      lost: lost0,
       elected,
       eliminated,
       note,
     })
 
   let round = 0
+  let ex0 = 0
+  let lost0 = 0
   while (winners.length < stvSeats && round < 500) {
     round++
     const t = tallies()
+    ex0 = exhausted
+    lost0 = lost
     const seatsLeft = stvSeats - winners.length
     const hs = hopefuls()
     if (!hs.length) break
@@ -194,6 +206,20 @@ function stvCount(ballots: Ballot[], ids: string[], system: System, seats: numbe
     // one left to receive them, moving them on would only count them as run out.
     if (winners.length >= stvSeats) {
       snapshot(round, t, reached, [], `${reached.join(', ')} reach${reached.length > 1 ? '' : 'es'} the threshold`)
+      break
+    }
+
+    // City Code 2.08.030 C.2.a: when the candidates still in the count are no more than
+    // the seats left, they all win, before any extra votes move. Moving a winner's extra
+    // votes first would pad the last candidates' totals.
+    const rest = hopefuls()
+    if (system.completion === 'elect-remaining' && rest.length > 0 && rest.length <= stvSeats - winners.length) {
+      for (const c of rest) {
+        status[c] = 'elected'
+        winners.push({ id: c, how: 'remaining', round, tally: t[c]! })
+      }
+      const first = reached.length ? `${reached.join(', ')} reach${reached.length > 1 ? '' : 'es'} the threshold. ` : ''
+      snapshot(round, t, [...reached, ...rest], [], `${first}${rest.join(', ')} win${rest.length > 1 ? '' : 's'} the remaining seat${rest.length > 1 ? 's' : ''} below the threshold`)
       break
     }
 
@@ -219,7 +245,7 @@ function stvCount(ballots: Ballot[], ids: string[], system: System, seats: numbe
         }
         snapshot(round, t, hs, [], `${hs.join(', ')} win${hs.length > 1 ? '' : 's'} the remaining seat${hs.length > 1 ? 's' : ''} below the threshold`)
       } else {
-        snapshot(round, t, [], [], `No other candidate can reach the threshold. A separate count fills ${seatsLeft} seat${seatsLeft > 1 ? 's' : ''}`)
+        snapshot(round, t, [], [], `No other candidate can reach the threshold. A separate count fills ${word(seatsLeft)} seat${seatsLeft > 1 ? 's' : ''}`)
       }
       break
     }
@@ -262,7 +288,7 @@ function stvCount(ballots: Ballot[], ids: string[], system: System, seats: numbe
 
   if (ties.length) {
     notes.push(
-      `The tool broke ${ties.length} tie${ties.length > 1 ? 's' : ''} for last place (round${ties.length > 1 ? 's' : ''} ${ties.join(', ')}) by first choices, then by ballot order. Portland draws lots, so its result could differ.`,
+      `Ballot Buffet broke ${word(ties.length)} tie${ties.length > 1 ? 's' : ''} for last place, in round${ties.length > 1 ? 's' : ''} ${ties.join(', ')}. It used first choices, then ballot order. Portland draws lots, so its result could differ.`,
     )
   }
 
@@ -295,7 +321,7 @@ function stvCount(ballots: Ballot[], ids: string[], system: System, seats: numbe
       winners.push({ id: res.winner, how: 'finisher', round, tally: res.tally })
     }
     notes.push(
-      `A separate count filled ${open} seat${open > 1 ? 's' : ''}. Every ballot counted at full value there, so a majority of voters can win each of those seats.`,
+      `A separate count filled ${word(open)} seat${open > 1 ? 's' : ''}. Every ballot counted at full value there, so a majority of voters can win each of those seats.`,
     )
   }
 
@@ -442,7 +468,8 @@ function meekCount(ballots: Ballot[], ids: string[], system: System, seats: numb
     status[loser] = 'eliminated'
     keep[loser] = 0
   }
-  settle()
+  // No settle after the last seat. With no one left to receive them, sharing the last
+  // winners' extra votes again would only count them as run out.
   return {
     winners,
     rounds,
@@ -474,7 +501,7 @@ function mcpcCount(ballots: Ballot[], ids: string[], system: System, seats: numb
   const notes: string[] = []
   if (asked > feasible + EPS) {
     notes.push(
-      `No group of ${seats} winners meets the ${(asked * 100).toFixed(1)}% support you set. The tool lowered it to ${(feasible * 100).toFixed(1)}%, the highest these candidates can meet.`,
+      `No group of ${word(seats)} winners meets the ${(asked * 100).toFixed(1)}% support you set. Ballot Buffet lowered it to ${(feasible * 100).toFixed(1)}%, the highest these candidates can meet.`,
     )
   }
 
@@ -499,7 +526,8 @@ function mcpcCount(ballots: Ballot[], ids: string[], system: System, seats: numb
   let best: number[] = []
   let bestScore: [number, number] = [-1, -1]
   const combos = binom(pool.length, seats)
-  if (combos <= 60000) {
+  // Every group is scored against every ballot, so the limit counts both.
+  if (combos <= 60000 && combos * tops.length <= 5e7) {
     const pick: number[] = []
     const rec = (start: number) => {
       if (pick.length === seats) {
@@ -519,7 +547,7 @@ function mcpcCount(ballots: Ballot[], ids: string[], system: System, seats: numb
     rec(0)
   } else {
     // Too many committees to enumerate: build greedily (sequential PAV).
-    notes.push('There are too many candidates to test every group. The tool built the group one seat at a time.')
+    notes.push('There are too many candidates to test every group. Ballot Buffet built the group one seat at a time.')
     while (best.length < seats) {
       let add = -1
       let s: [number, number] = [-1, -1]
@@ -541,7 +569,7 @@ function mcpcCount(ballots: Ballot[], ids: string[], system: System, seats: numb
     .map((i) => ({ id: ids[i]!, how: 'committee' as const, round: 1, tally: share[i]! * total }))
   const reps = tops.reduce((s, b) => s + (b.c.some((c) => best.includes(c)) ? b.n : 0), 0)
   notes.push(
-    `A voter supports the candidates in their top ${depth}. ${((reps / total) * 100).toFixed(1)}% of voters support at least one winner.`,
+    `A voter supports the candidates they rank ${topN(depth)}. ${((reps / total) * 100).toFixed(1)}% of voters support at least one winner.`,
   )
   const status: Record<string, CandStatus> = Object.fromEntries(ids.map((id) => [id, 'hopeful']))
   const round: Round = {
@@ -553,7 +581,7 @@ function mcpcCount(ballots: Ballot[], ids: string[], system: System, seats: numb
     lost: 0,
     elected: winners.map((w) => w.id),
     eliminated: [],
-    note: `The figures are voters who rank each candidate in their top ${depth}. Each winner needs ${(mu * 100).toFixed(1)}%, which is ${fmt(mu * total)} voters`,
+    note: `The figures are voters who rank each candidate ${topN(depth)}. Each winner needs ${(mu * 100).toFixed(1)}%, which is ${fmt(mu * total)} voters`,
   }
   return {
     winners,
@@ -592,7 +620,7 @@ function sntvCount(ballots: Ballot[], ids: string[], seats: number, total: numbe
         lost: 0,
         elected: top,
         eliminated: [],
-        note: `The ${seats} candidate${seats > 1 ? 's' : ''} with the most first choices win${seats > 1 ? '' : 's'}. The count ignores later choices`,
+        note: `The ${seats > 1 ? `${word(seats)} candidates` : 'candidate'} with the most first choices win${seats > 1 ? '' : 's'}. The count ignores later choices`,
       },
     ],
     quota: null,
