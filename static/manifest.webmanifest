@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Cap Buffet",
   "short_name": "Cap Buffet",
-  "description": "Build a salary cap system and see what it does to every team in a league.",
+  "description": "Build a salary cap system and see which teams break it. Plan an expansion draft or a cup format too.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

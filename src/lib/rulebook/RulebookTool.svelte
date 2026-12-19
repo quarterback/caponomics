@@ -30,6 +30,7 @@
   let copied = $state(false)
   let addOpen = $state(false)
   let importOpen = $state(false)
+  let presetsOpen = $state(false)
   let importText = $state('')
   let importError = $state('')
   let loadError = $state('')
@@ -46,6 +47,11 @@
       label: adapter.categoryLabel[c] ?? c,
       items: adapter.catalog.filter((d) => d.category === c).map((d) => ({ kind: d.kind, name: sentenceCase(d.label), blurb: d.blurb })),
     })),
+  )
+
+  /** Chips show the starting points written for this league, the one in use, and the blank one. */
+  const chipPresets = $derived(
+    adapter.presets.filter((p) => p.id === preset || (league && adapter.presetLeague(p.id) === league.meta.id) || adapter.presetLeague(p.id) === null),
   )
 
   async function choosePreset(id: string) {
@@ -161,14 +167,17 @@
 <Header brand={BRAND} tabs={TABS} active={adapter.tab} onshare={share} {copied} items={menu} />
 
 {#if loadError}
-  <main class="wrap"><p class="err">Cap Buffet couldn’t load its data: {loadError}. Reload the page to try again.</p></main>
+  <main class="wrap">
+    <p class="err">Cap Buffet couldn’t load its data: {loadError}. Reload the page to try again.</p>
+    <button type="button" class="btn" onclick={() => location.reload()}>Reload</button>
+  </main>
 {:else if !model || !summary || !league}
   <main class="wrap"><p class="muted">Loading…</p></main>
 {:else}
   {#if summary.stats.length}
-    <dl class="score">
+    <dl class="score verdict">
       {#each summary.stats as s (s.label)}
-        <div><dt>{s.label}</dt><dd class="num">{s.value}</dd></div>
+        <div><dt>{s.label}</dt><dd class="cond">{s.value}</dd></div>
       {/each}
     </dl>
   {/if}
@@ -177,12 +186,15 @@
     <section aria-labelledby="ctx-h">
       <h1 id="ctx-h">{model.name}</h1>
       <div class="pickers">
-        <div>
-          <label class="label" for="rb-preset">Starting point</label>
-          <select id="rb-preset" class="select" value={preset} onchange={(e) => choosePreset(e.currentTarget.value)}>
-            {#if !adapter.presets.some((p) => p.id === preset)}<option value="">A shared {adapter.noun}</option>{/if}
-            {#each adapter.presets as p (p.id)}<option value={p.id}>{p.name}</option>{/each}
-          </select>
+        <div class="sysrow">
+          <p class="label" id="rb-preset-l">Starting point</p>
+          <div class="chips" role="group" aria-labelledby="rb-preset-l">
+            {#if !adapter.presets.some((p) => p.id === preset)}<button type="button" class="chip" aria-pressed="true">A shared {adapter.noun}</button>{/if}
+            {#each chipPresets as p (p.id)}
+              <button type="button" class="chip" aria-pressed={preset === p.id} onclick={() => choosePreset(p.id)}>{p.name}</button>
+            {/each}
+            <button type="button" class="chip chip--more" onclick={() => (presetsOpen = true)}>All starting points</button>
+          </div>
         </div>
         <div>
           <label class="label" for="rb-league">League</label>
@@ -293,6 +305,14 @@
   <Toast message="Rule removed." action="Undo" onaction={undo} ondismiss={() => (removed = null)} />
 {/if}
 
+<Sheet bind:open={presetsOpen} title="All starting points">
+  <ul class="plain">
+    {#each adapter.presets as p (p.id)}
+      <li><button type="button" class="pick" aria-pressed={preset === p.id} onclick={() => { choosePreset(p.id); presetsOpen = false }}>{p.name}</button></li>
+    {/each}
+  </ul>
+</Sheet>
+
 <Sheet bind:open={importOpen} title="Open a saved file">
   <label class="label" for="rb-imp">Paste the contents of a saved {adapter.noun} file</label>
   <textarea id="rb-imp" class="input ta" bind:value={importText} rows="8"></textarea>
@@ -305,9 +325,13 @@
   .muted { color: var(--muted); }
   .small { font-size: var(--t-sm); }
   .err { color: var(--cap); }
-  .score { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 0; padding: 14px clamp(16px, 3vw, 32px); background: var(--score-bg); color: var(--score-ink); }
-  .score dt { font-size: var(--t-xs); opacity: 0.9; }
-  .score dd { margin: 0; font-size: var(--t-xl); font-weight: 600; line-height: 1.15; }
+  .score { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 0; }
+  .score dt { font-size: var(--t-sm); font-weight: 600; }
+  .score dd { margin: 0; font-size: 2.25rem; line-height: 1; }
+  .sysrow { grid-column: 1 / -1; }
+  .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .pick { display: block; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font: inherit; text-align: left; cursor: pointer; }
+  .pick[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
   h1 { margin: 0 0 12px; font-size: var(--t-xl); line-height: 1.2; }
   h2 { margin: 0; font-size: var(--t-lg); }
   .pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 12px 16px; }
@@ -344,6 +368,6 @@
   @media (max-width: 560px) {
     .pickers { grid-template-columns: minmax(0, 1fr); }
     .score { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
-    .score dd { font-size: var(--t-lg); }
+    .score dd { font-size: 1.75rem; }
   }
 </style>

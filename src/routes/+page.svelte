@@ -21,6 +21,8 @@
   import TeamTable from '../lib/cap/TeamTable.svelte'
   import type { StageTeam } from '../lib/cap/types'
   import type { MenuItem } from '../lib/ds/types'
+  import TeamTile from '../lib/ds/TeamTile.svelte'
+  import { loadIdentity, type Identity } from '../lib/ds/identity'
 
   let copied = $state(false)
   let addOpen = $state(false)
@@ -31,6 +33,8 @@
   let currencyOpen = $state(false)
   let aboutOpen = $state(false)
   let tableOpen = $state(false)
+  let systemsOpen = $state(false)
+  let identity = $state<Identity | null>(null)
 
   onMount(() => {
     const h = location.hash
@@ -38,7 +42,11 @@
     if (/(?:^|[#&])x=/.test(h)) return void goto('/expansion' + h, { replaceState: true })
     if (/(?:^|[#&])c=/.test(h)) return void goto('/cup' + h, { replaceState: true })
     cap.init(h)
+    loadIdentity().then((i) => (identity = i))
   })
+
+  const leagueId = $derived(cap.loaded?.meta.id ?? '')
+  const teamLook = (team: string) => ({ color: identity?.color(leagueId, team) ?? null, logo: identity?.logo(leagueId, team) ?? null })
 
   const ruleset = $derived(cap.ruleset)
   const summary = $derived(cap.summary)
@@ -60,6 +68,7 @@
         legal: t.legal,
         worst,
         status: t.legal ? 'inside the rules' : `breaks ${errs.map((r) => rulesById[r.module] ?? r.module).join(' and ')}`.toLowerCase(),
+        ...teamLook(t.teamId),
       }
     }),
   )
@@ -73,16 +82,36 @@
     minimumSalary: 'pay below the minimum',
     positionCap: 'over a position limit',
   }
-  const breakdown = $derived.by(() => {
+
+  const ceilingLine = $derived(lines.filter((l) => l.kind === 'ceiling').sort((a, b) => a.value - b.value)[0] ?? null)
+  const floorLine = $derived(lines.filter((l) => l.kind === 'floor').sort((a, b) => b.value - a.value)[0] ?? null)
+  const taxLineValue = $derived(lines.filter((l) => l.kind === 'tax').sort((a, b) => a.value - b.value)[0]?.value ?? null)
+
+  /** Verdict strips: the teams breaking each rule, shown as their tiles. */
+  const groups = $derived.by(() => {
     if (!summary) return []
-    const byKind = new Map<string, number>()
+    const byKind = new Map<string, string[]>()
     for (const t of summary.teams)
-      for (const k of new Set(t.report.reasons.filter((r) => r.severity === 'error').map((r) => r.module)))
-        byKind.set(k, (byKind.get(k) ?? 0) + 1)
-    const out = [...byKind].map(([k, n]) => `${n} ${PHRASE[k] ?? `break the ${(rulesById[k] ?? k).toLowerCase()} rule`}`)
-    if (summary.inTaxCount) out.push(`${summary.inTaxCount} pay ${moneyWords(summary.totalTax, currency)} in tax`)
-    return out
+      for (const k of new Set(t.report.reasons.filter((r) => r.severity === 'error').map((r) => r.module))) byKind.set(k, [...(byKind.get(k) ?? []), t.teamId])
+    const order = (k: string) => (k === 'hardCap' ? 0 : k === 'salaryFloor' ? 1 : 2)
+    return [...byKind]
+      .sort((a, b) => order(a[0]) - order(b[0]))
+      .map(([k, ids]) => {
+        const n = ids.length
+        const label =
+          k === 'hardCap' && ceilingLine
+            ? `${n} over the ${moneyWords(ceilingLine.value, currency)} cap`
+            : k === 'salaryFloor' && floorLine
+              ? `${n} under the ${moneyWords(floorLine.value, currency)} floor`
+              : `${n} ${PHRASE[k] ?? `break the ${(rulesById[k] ?? k).toLowerCase()} rule`}`
+        const teams = ids.map((id) => summary.teams.find((t) => t.teamId === id)!).sort((a, b) => b.payroll - a.payroll)
+        return { kind: k, label, teams }
+      })
   })
+  const taxText = $derived(summary && summary.inTaxCount ? `${summary.inTaxCount} pay ${moneyWords(summary.totalTax, currency)} in tax.` : '')
+
+  /** Starting points shown as chips: the systems for this league, then a way to see them all. */
+  const chipSystems = $derived(SYSTEMS.filter((s) => s.league === leagueId || s.id === cap.system?.meta.id || s.league === null))
 
   const selectedRow = $derived(summary?.teams.find((t) => t.teamId === cap.selectedTeamId) ?? summary?.teams[0])
   const players = $derived(
@@ -164,24 +193,49 @@
 <Header brand={BRAND} tabs={TABS} active="cap" onshare={share} {copied} items={menu} />
 
 {#if cap.error}
-  <main class="wrap"><p class="err">Cap Buffet couldn’t load its data: {cap.error}. Reload the page to try again.</p></main>
+  <main class="wrap">
+    <p class="err">Cap Buffet couldn’t load its data: {cap.error}. Reload the page to try again.</p>
+    <button type="button" class="btn" onclick={() => location.reload()}>Reload</button>
+  </main>
 {:else if cap.loading || !ruleset || !summary || !loaded}
   <main class="wrap"><p class="loading">Loading the league…</p></main>
 {:else}
-  <div class="score" class:done aria-live="polite">
-    <p class="big"><span class="num n">{summary.illegalCount}</span> <span>of {summary.teamCount} teams break the rules</span></p>
-    {#if breakdown.length}<p class="detail">{breakdown.join('. ')}.</p>{/if}
+  <div class="score verdict" class:done aria-live="polite">
+    <p class="big"><span class="verdict-num">{summary.illegalCount}</span> <span>of {summary.teamCount} teams break the rules</span></p>
   </div>
+  {#if groups.length || taxText}
+    <div class="strips verdict" class:done>
+      {#each groups as g (g.kind)}
+        <div class="group">
+          <p class="glabel">{g.label}</p>
+          <ul class="strip">
+            {#each g.teams as t (t.teamId)}
+              {@const look = teamLook(t.teamId)}
+              <li>
+                <button type="button" class="stile" aria-label="{t.teamName}, {moneyWords(t.payroll, currency)}" aria-pressed={t.teamId === cap.selectedTeamId} onclick={() => (cap.selectedTeamId = t.teamId)}>
+                  <TeamTile code={t.teamId} color={look.color} logo={look.logo} />
+                </button>
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/each}
+      {#if taxText}<p class="glabel tax">{taxText}</p>{/if}
+    </div>
+  {/if}
 
   <main class="wrap">
     <section class="ctx" aria-labelledby="ctx-h">
       <h1 id="ctx-h">{ruleset.name}</h1>
       <div class="pickers">
-        <div>
-          <label class="label" for="pick-sys">Cap system</label>
-          <select id="pick-sys" class="select" value={cap.system?.meta.id} onchange={(e) => cap.chooseSystem(e.currentTarget.value)}>
-            {#each SYSTEMS as s (s.id)}<option value={s.id}>{s.label}</option>{/each}
-          </select>
+        <div class="sysrow">
+          <p class="label" id="sys-l">Cap system</p>
+          <div class="chips" role="group" aria-labelledby="sys-l">
+            {#each chipSystems as s (s.id)}
+              <button type="button" class="chip" aria-pressed={cap.system?.meta.id === s.id} onclick={() => cap.chooseSystem(s.id)}>{s.label}</button>
+            {/each}
+            <button type="button" class="chip chip--more" onclick={() => (systemsOpen = true)}>All systems</button>
+          </div>
         </div>
         <div>
           <label class="label" for="pick-league">League</label>
@@ -206,9 +260,12 @@
         <TeamTable
           rows={summary.teams}
           {currency}
-          showCap={capValue !== null}
-          showTax={summary.inTaxCount > 0 || ruleset.modules.some((m) => m.enabled && m.kind === 'luxuryTax')}
-          showFloor={ruleset.modules.some((m) => m.enabled && m.kind === 'salaryFloor')}
+          capValue={ceilingLine?.value ?? capValue}
+          floorValue={ruleset.modules.some((m) => m.enabled && m.kind === 'salaryFloor') ? (floorLine?.value ?? null) : null}
+          taxLine={taxLineValue}
+          maxPay={range.max}
+          rules={ruleset.modules}
+          identity={teamLook}
           selected={cap.selectedTeamId}
           onselect={(id) => (cap.selectedTeamId = id)} />
       {/if}
@@ -237,7 +294,7 @@
 
       <aside class="side">
         {#if selectedRow}
-          <TeamPanel row={selectedRow} {lines} max={range.max} {currency} players={loaded.league.players} estimated={loaded.estimatedTeams.includes(selectedRow.teamId)} {rulesById} />
+          <TeamPanel row={selectedRow} {lines} max={range.max} {currency} players={loaded.league.players} estimated={loaded.estimatedTeams.includes(selectedRow.teamId)} {rulesById} {...teamLook(selectedRow.teamId)} />
         {/if}
         <section class="chal" aria-labelledby="chal-h">
           <h2 id="chal-h">Challenge</h2>
@@ -262,6 +319,18 @@
   {#if importError}<p class="err">{importError}</p>{/if}
   <p class="help">A shared link opens on its own; you don’t need to paste it here.</p>
   <button type="button" class="btn btn--primary" onclick={doImport}>Open this system</button>
+</Sheet>
+
+<Sheet bind:open={systemsOpen} title="All systems">
+  <ul class="plain">
+    {#each SYSTEMS as s (s.id)}
+      <li>
+        <button type="button" class="pick" aria-pressed={cap.system?.meta.id === s.id} onclick={() => { cap.chooseSystem(s.id); systemsOpen = false }}>
+          <strong>{s.label}</strong><span>{STATUS_LABEL[s.status]}</span>
+        </button>
+      </li>
+    {/each}
+  </ul>
 </Sheet>
 
 <Sheet bind:open={remixOpen} title="Try a remix">
@@ -297,11 +366,17 @@
   .wrap { max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 32px) 64px; }
   .loading, .err { color: var(--muted); }
   .err { color: var(--cap); }
-  .score { position: sticky; top: 0; z-index: 10; padding: 14px clamp(16px, 3vw, 32px); background: var(--score-bg); color: var(--score-ink); transition: background 0.3s ease; }
-  .score.done { background: var(--ok); }
-  .big { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 1.25rem; font-weight: 500; }
-  .n { font-size: 3rem; line-height: 1; font-weight: 600; }
-  .detail { margin: 6px 0 0; font-size: var(--t-sm); opacity: 0.92; }
+  .score { position: sticky; top: 0; z-index: 10; padding-block-end: 10px; }
+  .score.done, .strips.done { background: var(--ok); }
+  .big { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: var(--t-lg); font-weight: 500; }
+  .strips { display: grid; gap: 10px; padding-block: 0 16px; }
+  .group { display: grid; gap: 6px; }
+  .glabel { margin: 0; font-size: var(--t-sm); font-weight: 600; }
+  .strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .stile { display: inline-flex; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
+  .stile[aria-pressed='true'] { box-shadow: 0 0 0 3px #ffffff; }
+  .sysrow { grid-column: 1 / -1; }
+  .pick[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
   .ctx h1 { margin: 0 0 12px; font-size: var(--t-xl); line-height: 1.2; }
   .pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 12px 16px; }
   .status { margin: 10px 0 0; font-size: var(--t-sm); color: var(--muted); max-width: 70em; }
@@ -326,7 +401,6 @@
   }
   @media (max-width: 560px) {
     .pickers { grid-template-columns: minmax(0, 1fr); }
-    .n { font-size: 2.25rem; }
     .big { font-size: 1.0625rem; }
   }
 </style>

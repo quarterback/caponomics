@@ -91,3 +91,10 @@ export function ruleSentence(m: ModuleInstance): Part[] {
 export function sentenceKeys(m: ModuleInstance): Set<string> {
   return new Set(ruleSentence(m).flatMap((p) => (p.t === 'value' ? [p.key] : [])))
 }
+
+/** The rule's sentence as plain text, for formula cards. */
+export function ruleText(m: ModuleInstance, money: (v: number) => string): string {
+  return ruleSentence(m)
+    .map((p) => (p.t === 'text' ? p.text : p.kind === 'money' ? money(p.value) : p.kind === 'percent' ? `${p.value}%` : String(p.value)))
+    .join('')
+}

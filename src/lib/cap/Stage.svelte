@@ -8,6 +8,7 @@
   import { moneyShort, moneyWords } from '../format'
   import type { ChartLine } from './lines'
   import type { StageTeam } from './types'
+  import TeamTile from '../ds/TeamTile.svelte'
 
   type Range = { min: number; max: number; ticks: number[] }
 
@@ -35,8 +36,11 @@
 
   const r = $derived(frozen ?? range)
   const x = (v: number) => ((v - r.min) / Math.max(1, r.max - r.min)) * width
-  const size = $derived(width < 560 ? 28 : 36)
-  const rowH = $derived(size + 6)
+  const small = $derived(width < 560)
+  // Team tiles: code on team color. Width allows a three-letter code.
+  const tokW = $derived(small ? 42 : 50)
+  const tokH = $derived(small ? 22 : 30)
+  const rowH = $derived(tokH + 10)
 
   const layout = $derived.by(() => {
     // Handle labels: stack into rows so neighbours never overlap.
@@ -59,8 +63,8 @@
       const last: number[] = []
       const pos = new Map<string, { px: number; lane: number }>()
       for (const t of [...list].sort((a, b) => a.payroll - b.payroll)) {
-        const px = Math.min(Math.max(size / 2, x(t.payroll)), width - size / 2)
-        let lane = last.findIndex((l) => px - l >= size + 4)
+        const px = Math.min(Math.max(tokW / 2, x(t.payroll)), width - tokW / 2)
+        let lane = last.findIndex((l) => px - l >= tokW + 4)
         if (lane < 0) {
           lane = last.length
           last.push(px)
@@ -146,10 +150,7 @@
       aria-pressed={t.id === selected}
       style:left="{left}px"
       style:top="{top}px"
-      style:width="{size}px"
-      style:height="{size}px"
-      style:font-size="{size < 32 ? 10 : 11}px"
-      onclick={() => onselect(t.id)}>{t.id}</button>
+      onclick={() => onselect(t.id)}><TeamTile code={t.id} color={t.color} logo={t.logo} size={small ? 'sm' : 'md'} /></button>
   {/each}
 
   {#each layout.handles as h (h.line.id + h.line.kind)}
@@ -195,16 +196,17 @@
   .tok {
     position: absolute;
     display: flex; align-items: center; justify-content: center;
-    margin: 0; padding: 0; border: 0; border-radius: 50%;
+    margin: 0; padding: 0 0 4px; border: 0; background: none;
     transform: translateX(-50%);
-    background: var(--ink); color: #fff; font-weight: 600; letter-spacing: 0.01em;
-    box-shadow: 0 0 0 2px var(--bg);
     cursor: pointer; z-index: 2;
-    transition: left 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), top 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.35s ease, box-shadow 0.2s ease;
+    transition: left 0.2s ease-out, top 0.2s ease-out;
   }
-  .tok.bad { background: var(--bg); color: var(--cap); box-shadow: inset 0 0 0 3px var(--cap); transform: translateX(-50%) rotate(-12deg); }
-  .tok.bad.floor { color: var(--floor); box-shadow: inset 0 0 0 3px var(--floor); }
-  .tok.sel { outline: 3px solid var(--ink); outline-offset: 3px; z-index: 3; }
+  /* A rule-breaking team carries a bar under its tile in the rule's color, so state
+     never rests on position or color alone: the band above it names the state. */
+  .tok.bad { box-shadow: inset 0 -3px 0 var(--cap); }
+  .tok.bad.floor { box-shadow: inset 0 -3px 0 var(--floor); }
+  .tok.sel { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 3; }
+  @media (prefers-reduced-motion: reduce) { .tok { transition: none; } }
   .handle {
     position: absolute; height: 40px; padding: 0 10px; border: 0; border-radius: var(--radius);
     background: var(--accent); color: #fff; font-size: var(--t-xs); font-weight: 600; white-space: nowrap;

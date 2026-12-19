@@ -75,10 +75,15 @@ export const multiTeamFormat: ExpansionModuleDef = {
     if (ctx.teamsAdded < 2) return ['This rule applies only when two or more teams join at once. Set “New teams joining at once” to 2 or more.']
     const lines = [
       str(p, 'pool', 'shared') === 'shared'
-        ? `All ${ctx.teamsAdded} expansion teams draft from one shared unprotected pool and take turns picking.`
-        : `The ${ctx.teamsAdded} expansion teams hold separate drafts in sequence. Existing teams protect again between drafts.`,
+        ? `${ctx.teamsAdded === 2 ? 'Both' : `All ${spell(ctx.teamsAdded)}`} expansion teams draft from one shared unprotected pool and take turns picking.`
+        : `The ${spell(ctx.teamsAdded)} expansion teams hold separate drafts in sequence. Existing teams protect again between drafts.`,
     ]
     if (bool(p, 'firstPickRotates', true)) lines.push('A different new team picks first each round.')
     return lines
   },
+}
+
+/** AP style: zero through nine in words. */
+function spell(n: number): string {
+  return ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n)
 }

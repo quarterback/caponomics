@@ -5,6 +5,7 @@
   import { count, moneyShort, moneyWords } from '../format'
   import type { ChartLine } from './lines'
   import { ruleTitle } from './sentences'
+  import TeamTile from '../ds/TeamTile.svelte'
 
   let {
     row,
@@ -14,6 +15,8 @@
     players,
     estimated,
     rulesById,
+    color = null,
+    logo = null,
   }: {
     row: TeamRow
     lines: ChartLine[]
@@ -22,6 +25,8 @@
     players: Record<string, Player>
     estimated: boolean
     rulesById: Record<string, string>
+    color?: string | null
+    logo?: string | null
   } = $props()
 
   let sheetOpen = $state(false)
@@ -37,7 +42,7 @@
 </script>
 
 <section class="panel" aria-labelledby="team-h">
-  <h2 id="team-h">{row.teamName}</h2>
+  <h2 id="team-h" class="th"><TeamTile code={row.teamId} {color} {logo} />{row.teamName}</h2>
   <p class="k">Payroll</p>
   <p class="pay num">{moneyWords(row.payroll, currency)}</p>
   <div class="meter" aria-hidden="true">
@@ -54,9 +59,9 @@
   </ul>
 
   {#if row.legal}
-    <p class="verdict ok">Inside the rules.</p>
+    <p class="state ok">Inside the rules.</p>
   {:else}
-    <p class="verdict bad">Breaks {errors.length === 1 ? 'one rule' : `${count(errors.length)} rules`}.</p>
+    <p class="state bad">Breaks {errors.length === 1 ? 'one rule' : `${count(errors.length)} rules`}.</p>
   {/if}
   {#if errors.length || notes.length || row.report.penalties.length}
     <ul class="reasons">
@@ -93,6 +98,7 @@
 </section>
 
 <style>
+  .th { display: flex; align-items: center; gap: 10px; }
   .panel { padding: 20px 22px; border-radius: 8px; background: var(--surface); }
   h2 { margin: 0; font-size: var(--t-lg); line-height: 1.2; }
   .k { margin: 14px 0 0; font-size: var(--t-sm); color: var(--muted); }
@@ -107,9 +113,9 @@
   .dist { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; font-size: var(--t-sm); }
   .sw { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; vertical-align: 0; }
   .sw.k-cap { background: var(--accent); }
-  .verdict { margin: 16px 0 6px; font-size: var(--t-md); font-weight: 600; }
-  .verdict.ok { color: var(--ok); }
-  .verdict.bad { color: var(--cap); }
+  .state { margin: 16px 0 6px; font-size: var(--t-md); font-weight: 600; }
+  .state.ok { color: var(--ok); }
+  .state.bad { color: var(--cap); }
   .reasons { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--t-sm); }
   .reasons .err strong { color: var(--cap); }
   .est { margin: 12px 0 0; font-size: var(--t-sm); color: var(--muted); }

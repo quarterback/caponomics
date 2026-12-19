@@ -5,4 +5,6 @@ export interface StageTeam {
   legal: boolean
   worst: 'floor' | 'cap' | null
   status: string
+  color: string | null
+  logo: string | null
 }

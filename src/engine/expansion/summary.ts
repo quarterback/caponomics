@@ -50,7 +50,7 @@ function statList(model: ExpansionModel, existingTeams: number | null): ModelSta
 
   const quota = findParams(model, 'selectionQuota')
   if (quota) {
-    const word = str(quota, 'perTeam', 'exactly') === 'exactly' ? '' : '≤ '
+    const word = str(quota, 'perTeam', 'exactly') === 'exactly' ? '' : 'Up to '
     stats.push({ label: 'Picks per existing team', value: `${word}${num(quota, 'count', 1)}` })
   }
 
@@ -79,7 +79,7 @@ function statList(model: ExpansionModel, existingTeams: number | null): ModelSta
     const exact = str(quota, 'perTeam', 'exactly') === 'exactly' && !loss
     stats.push({
       label: 'Selections per new team',
-      value: `${exact ? '' : '≤ '}${upper}`,
+      value: `${exact ? '' : 'Up to '}${upper}`,
     })
   }
 
