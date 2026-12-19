@@ -70,3 +70,9 @@ export function apDate(iso: string | undefined): string {
   if (!y || !m) return iso
   return d ? `${months[m - 1]} ${d}, ${y}` : `${months[m - 1]} ${y}`
 }
+
+/** Joins names AP style: "A", "A and B", "A, B and C". */
+export function andList(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? ''
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
+}

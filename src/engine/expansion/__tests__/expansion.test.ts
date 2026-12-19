@@ -115,3 +115,16 @@ describe('expansion serialization defenses', () => {
     expect(decodeModelFromHash('%%%not-base64%%%')).toBeNull()
   })
 })
+
+describe('named new teams', () => {
+  it('opens on Seattle and Las Vegas joining the NBA', () => {
+    const p = EXPANSION_PRESET_MAP['exp-nba-2029']!
+    expect(p.teamsAdded).toBe(2)
+    expect(p.newTeams).toEqual(['Seattle', 'Las Vegas'])
+  })
+  it('keeps team names through a save and load', () => {
+    const m = deserializeModel(serializeModel(EXPANSION_PRESET_MAP['exp-nba-2029']!))
+    expect(m.newTeams).toEqual(['Seattle', 'Las Vegas'])
+    expect(deserializeModel({ teamsAdded: 1, newTeams: [3] }).newTeams).toBeUndefined()
+  })
+})

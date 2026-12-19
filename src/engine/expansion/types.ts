@@ -32,6 +32,8 @@ export interface ExpansionModel {
   currency?: Currency
   /** How many new franchises join at once (1 or 2 historically; go wild). */
   teamsAdded: number
+  /** Names of the new teams, in order. Shown only when the list matches teamsAdded. */
+  newTeams?: string[]
   modules: ModuleInstance[]
   meta?: {
     notes?: string

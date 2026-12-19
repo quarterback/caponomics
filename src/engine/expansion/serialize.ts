@@ -49,6 +49,9 @@ export function deserializeModel(input: string | unknown): ExpansionModel {
         ? (raw.currency as ExpansionModel['currency'])
         : 'USD',
     teamsAdded,
+    ...(Array.isArray(raw.newTeams) && raw.newTeams.every((t) => typeof t === 'string')
+      ? { newTeams: raw.newTeams.map((t) => t.trim()).filter(Boolean).slice(0, 8) }
+      : {}),
     modules,
     meta: raw.meta,
   }

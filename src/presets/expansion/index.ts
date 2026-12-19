@@ -16,9 +16,27 @@ function x(kind: string, params: Record<string, unknown> = {}): ModuleInstance {
   return { id: `${kind}-${++counter}`, kind, enabled: true, params: { ...base, ...params } }
 }
 
-function model(id: string, name: string, sport: string, teamsAdded: number, modules: ModuleInstance[]): ExpansionModel {
-  return { schemaVersion: 1, id, name, sport, currency: 'USD', teamsAdded, modules }
+function model(id: string, name: string, sport: string, teamsAdded: number, modules: ModuleInstance[], newTeams?: string[]): ExpansionModel {
+  return { schemaVersion: 1, id, name, sport, currency: 'USD', teamsAdded, ...(newTeams ? { newTeams } : {}), modules }
 }
+
+// ─── NBA 2029 — Seattle and Las Vegas ───────────────────────────────────────
+// The two teams the league expects to add for 2029-30, set up with the NBA's
+// standing two-team rules from 1995 so people can swap in rules from other
+// leagues. The league's reported 2029 proposal leans on draft picks, which this
+// tool doesn't model, so it rides along as a note.
+const nba2029 = model('exp-nba-2029', 'NBA 2029: Seattle and Las Vegas', 'basketball', 2, [
+  x('protectionScheme', { mode: 'flat', flatCount: 8 }),
+  x('exposureMinimums', { quotas: [{ pos: 'player', count: 1 }], underContract: false, minGames: 0, minGamesTwoSeasons: 0 }),
+  x('selectionQuota', { perTeam: 'atMost', count: 1 }),
+  x('lossLimit', { maxLost: 1 }),
+  x('multiTeamFormat', { pool: 'shared', firstPickRotates: true }),
+  x('expansionCapRamp', { year1Pct: 66, year2Pct: 75 }),
+  x('houseRule', {
+    title: 'Reported 2029 proposal',
+    note: 'In December 2026, ESPN reported a league proposal that would let each existing team protect its whole roster by sending three second-round picks to the new team. It would also place the new teams at Nos. 4 and 5 in the 2029 draft, end the old rule that let new teams waive drafted contracts without a cap charge, and give each new team a second mid-level exception in its first season. Nothing is final.',
+  }),
+], ['Seattle', 'Las Vegas'])
 
 // ─── NHL 2021 — Seattle Kraken (rules identical to Vegas 2017) ───────────────
 // The modern reference model: positional protection choice, activity-tested
@@ -44,7 +62,7 @@ const nhlKraken = model('exp-nhl-2021', 'NHL 2021: Seattle Kraken', 'hockey', 1,
   x('financialWindow', { mode: 'pctWindow', floorPct: 60, ceilingPct: 100 }),
   x('preDraftWindow', { days: 3, countsAsPick: true, maxPerTeam: 1 }),
   x('sideDeals', { allowed: true }),
-])
+], ['Seattle'])
 
 // ─── WNBA 2024 — Golden State Valkyries ──────────────────────────────────────
 const wnba2024 = model('exp-wnba-2024', 'WNBA 2024: Golden State', 'basketball', 1, [
@@ -55,7 +73,7 @@ const wnba2024 = model('exp-wnba-2024', 'WNBA 2024: Golden State', 'basketball',
     cappedStatus: 'pending unrestricted free agent',
     offLimits: 'players who have been on a Core contract for 2 or more seasons',
   }),
-])
+], ['Golden State'])
 
 // ─── WNBA 2026 — Toronto Tempo & Portland Fire ───────────────────────────────
 // The two-team template: tighter protection, a per-team loss cap, and two
@@ -67,7 +85,7 @@ const wnba2026 = model('exp-wnba-2026', 'WNBA 2026: Toronto and Portland', 'bask
   x('rounds', { count: 2, order: 'alternating' }),
   x('multiTeamFormat', { pool: 'shared', firstPickRotates: true }),
   x('specialStatusRules', { maxSpecial: 1, cappedStatus: 'pending unrestricted free agent' }),
-])
+], ['Toronto', 'Portland'])
 
 // ─── NBA — standing rules (last used: Charlotte, 2004) ───────────────────────
 const nba2004 = model('exp-nba-2004', 'NBA 2004: Charlotte', 'basketball', 1, [
@@ -81,7 +99,7 @@ const nba2004 = model('exp-nba-2004', 'NBA 2004: Charlotte', 'basketball', 1, [
     conversion: 'a selected pending restricted free agent immediately becomes an unrestricted free agent',
   }),
   x('expansionCapRamp', { year1Pct: 66, year2Pct: 75 }),
-])
+], ['Charlotte'])
 
 // ─── NFL 2002 — Houston Texans ───────────────────────────────────────────────
 const nfl2002 = model('exp-nfl-2002', 'NFL 2002: Houston', 'football', 1, [
@@ -96,7 +114,7 @@ const nfl2002 = model('exp-nfl-2002', 'NFL 2002: Houston', 'football', 1, [
     title: 'Pool exclusions',
     note: 'Teams may not expose kickers, punters, pending unrestricted or restricted free agents, or players who went on injured reserve during training camp.',
   }),
-])
+], ['Houston'])
 
 // ─── MLS — modern format (San Diego 2024; unchanged since 2016) ──────────────
 const mls2024 = model('exp-mls-2024', 'MLS 2024: San Diego', 'soccer', 1, [
@@ -107,7 +125,7 @@ const mls2024 = model('exp-mls-2024', 'MLS 2024: San Diego', 'soccer', 1, [
   x('lossLimit', { maxLost: 1, elimination: true }),
   x('compensation', { amount: 50_000, unit: 'general allocation money' }),
   x('pickRights', { tradable: true, renegotiation: true, noTradeBack: false }),
-])
+], ['San Diego'])
 
 // ─── MLB 1997 — Arizona & Tampa Bay ──────────────────────────────────────────
 // The multi-round accordion: two teams, three rounds, re-protection between.
@@ -118,7 +136,7 @@ const mlb1997 = model('exp-mlb-1997', 'MLB 1997: Arizona and Tampa Bay', 'baseba
   x('rosterTargets', { minSize: 35, maxSize: 35 }),
   x('rounds', { count: 3, reProtect: 3, order: 'alternating' }),
   x('multiTeamFormat', { pool: 'shared', firstPickRotates: true }),
-])
+], ['Arizona', 'Tampa Bay'])
 
 // ─── MLB 1992 — Colorado & Florida ───────────────────────────────────────────
 // Same accordion template five years earlier — the first time both leagues'
@@ -133,7 +151,7 @@ const mlb1992 = model('exp-mlb-1992', 'MLB 1992: Colorado and Florida', 'basebal
     title: 'One pooled draft',
     note: 'All 26 existing clubs from both leagues exposed players into one pool. This was the first MLB expansion draft to do so.',
   }),
-])
+], ['Colorado', 'Florida'])
 
 // ─── NBA 1995 — Toronto & Vancouver ──────────────────────────────────────────
 // The NBA's shared-pool two-team draft: protect 8, each incumbent loses at
@@ -149,7 +167,7 @@ const nba1995 = model('exp-nba-1995', 'NBA 1995: Toronto and Vancouver', 'basket
     title: 'Lottery restriction',
     note: 'The expansion teams could not win the No. 1 overall lottery pick in their early seasons. This rule sat outside the expansion draft.',
   }),
-])
+], ['Toronto', 'Vancouver'])
 
 // ─── NBA 1988–89 — Charlotte, Miami, Orlando, Minnesota ─────────────────────
 // The staggered wave: four teams over two consecutive years, run as two
@@ -164,7 +182,7 @@ const nba1988 = model('exp-nba-1988', 'NBA 1988-89: the four-team wave', 'basket
     title: 'Staggered entry',
     note: 'The league ran two separate two-team drafts a year apart: Charlotte and Miami in 1988, then Orlando and Minnesota in 1989. Existing teams made new protection lists between the drafts.',
   }),
-])
+], ['Charlotte', 'Miami', 'Orlando', 'Minnesota'])
 
 // ─── caponomics originals — proof of mix-and-match ───────────────────────────
 // The Hydra Protocol: an invented maximal-chaos model. Two teams, thin
@@ -199,6 +217,7 @@ const mercy = model('exp-mercy', 'Mercy Draft (an original)', 'any', 1, [
 const blank = model('exp-blank', 'Start from scratch', 'any', 1, [])
 
 export const EXPANSION_PRESETS: ExpansionModel[] = [
+  nba2029,
   nhlKraken,
   wnba2026,
   wnba2024,
@@ -218,4 +237,4 @@ export const EXPANSION_PRESET_MAP: Record<string, ExpansionModel> = Object.fromE
   EXPANSION_PRESETS.map((p) => [p.id, p]),
 )
 
-export const DEFAULT_EXPANSION_PRESET_ID = 'exp-nhl-2021'
+export const DEFAULT_EXPANSION_PRESET_ID = 'exp-nba-2029'

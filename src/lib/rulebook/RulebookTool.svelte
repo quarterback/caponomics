@@ -8,7 +8,7 @@
   import type { BaseModel, RulebookAdapter } from './types'
   import type { MenuItem } from '../ds/types'
   import { LEAGUES, LEAGUE_GROUPS, loadLeague, type LoadedLeague } from '../data/leagues'
-  import { count, countStart, sentenceCase } from '../format'
+  import { andList, count, countStart, sentenceCase } from '../format'
   import Header from '../ds/Header.svelte'
   import { BRAND, TABS } from '../site'
   import Sheet from '../ds/Sheet.svelte'
@@ -34,6 +34,7 @@
   let importError = $state('')
   let loadError = $state('')
 
+  const newTeams = $derived(((model as { newTeams?: unknown }).newTeams as string[] | undefined) ?? [])
   const teams = $derived(league?.league.teams.length ?? 30)
   const summary = $derived(model ? adapter.summarize(model, teams) : null)
   const other = $derived(compareId ? adapter.presets.find((p) => p.id === compareId) ?? null : null)
@@ -194,8 +195,9 @@
       </div>
       {#if adapter.tab === 'expansion' && typeof model.teamsAdded === 'number'}
         <p class="lead">
+          The {league.meta.label}’s {teams} existing teams add
           <Scrub value={model.teamsAdded} kind="number" label="New teams" min={1} max={8} onchange={(v) => mutate((m) => void (m.teamsAdded = v))} />
-          {model.teamsAdded === 1 ? 'new team joins' : 'new teams join'} the {league.meta.label}’s {teams} existing teams.
+          {model.teamsAdded === 1 ? 'new team' : 'new teams'}{#if newTeams.length && newTeams.length === model.teamsAdded}: {andList(newTeams)}{/if}.
         </p>
       {:else}
         <p class="muted small">Totals use the {league.meta.label}’s {teams} teams.{forked ? ' You’ve changed this from the version you loaded.' : ''}</p>
